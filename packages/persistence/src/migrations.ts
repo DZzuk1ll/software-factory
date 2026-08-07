@@ -1,5 +1,14 @@
-import type { DatabaseSync } from "node:sqlite";
 import { z } from "zod";
+
+export interface MigrationStatement {
+  all(): readonly unknown[];
+  run(...parameters: readonly (number | string)[]): void;
+}
+
+export interface MigrationDatabase {
+  exec(sql: string): void;
+  prepare(sql: string): MigrationStatement;
+}
 
 interface Migration {
   readonly version: number;
@@ -86,23 +95,34 @@ const migrations: readonly Migration[] = [
       BEGIN SELECT RAISE(ABORT, 'events are append-only'); END;
     `,
   },
+  {
+    version: 2,
+    sql: `
+      CREATE TABLE factory_state (
+        id INTEGER PRIMARY KEY CHECK (id = 1),
+        revision INTEGER NOT NULL,
+        document_json TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+    `,
+  },
 ];
 
-export function migrate(database: DatabaseSync): void {
+export function migrate(database: MigrationDatabase): void {
   database.exec(`
     CREATE TABLE IF NOT EXISTS schema_migrations (
       version INTEGER PRIMARY KEY,
       applied_at TEXT NOT NULL
     );
   `);
-  const applied = new Set(
-    database
-      .prepare("SELECT version FROM schema_migrations ORDER BY version")
-      .all()
-      .map((row) => z.object({ version: z.number().int().positive() }).parse(row).version),
-  );
   database.exec("BEGIN IMMEDIATE");
   try {
+    const applied = new Set(
+      database
+        .prepare("SELECT version FROM schema_migrations ORDER BY version")
+        .all()
+        .map((row) => z.object({ version: z.number().int().positive() }).parse(row).version),
+    );
     for (const migration of migrations) {
       if (applied.has(migration.version)) continue;
       database.exec(migration.sql);

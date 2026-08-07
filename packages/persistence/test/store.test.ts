@@ -25,7 +25,7 @@ describe("PersistenceStore", () => {
   test("opens in WAL mode and applies forward-only migrations once", () => {
     const store = openStore();
     expect(store.journalMode()).toBe("wal");
-    expect(store.appliedMigrations()).toEqual([1]);
+    expect(store.appliedMigrations()).toEqual([1, 2]);
     store.close();
   });
 
