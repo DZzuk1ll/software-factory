@@ -13,6 +13,8 @@
     "lint:imports": "depcruise --config .dependency-cruiser.json apps packages prototypes tooling vitest.config.ts",
     "test": "vitest run",
     "build": "tsc -p tsconfig.build.json --pretty false",
+    "alpha:verify": "tsx tooling/product/verify-alpha.ts",
+    "alpha:dev": "pnpm --parallel --filter @sssf/daemon --filter @sssf/web run dev",
     "prototype:p1": "tsx prototypes/p1-side-effects/src/harness.ts",
     "prototypes:verify": "tsx tooling/prototypes/verify-evidence.ts",
     "check": "pnpm typecheck && pnpm lint && pnpm lint:imports && pnpm test && pnpm build"

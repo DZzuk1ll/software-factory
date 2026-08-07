@@ -5,6 +5,7 @@
   "type": "module",
   "exports": "./src/index.ts",
   "scripts": {
+    "dev": "pnpm product:dev",
     "product:dev": "tsx src/product-server-main.ts",
     "test": "vitest run --config vitest.config.ts"
   },
