@@ -39,9 +39,18 @@ importers:
       '@sssf/persistence':
         specifier: workspace:*
         version: link:../../packages/persistence
+      '@sssf/pi-runtime':
+        specifier: workspace:*
+        version: link:../../packages/pi-runtime
       '@sssf/project-profile':
         specifier: workspace:*
         version: link:../../packages/project-profile
+      '@sssf/shared':
+        specifier: workspace:*
+        version: link:../../packages/shared
+      '@sssf/workspace':
+        specifier: workspace:*
+        version: link:../../packages/workspace
       zod:
         specifier: 4.4.3
         version: 4.4.3

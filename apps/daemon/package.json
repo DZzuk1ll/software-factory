@@ -11,7 +11,10 @@
   "dependencies": {
     "@sssf/domain": "workspace:*",
     "@sssf/persistence": "workspace:*",
+    "@sssf/pi-runtime": "workspace:*",
     "@sssf/project-profile": "workspace:*",
+    "@sssf/shared": "workspace:*",
+    "@sssf/workspace": "workspace:*",
     "zod": "4.4.3"
   },
   "devDependencies": {
