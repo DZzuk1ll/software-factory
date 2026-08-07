@@ -1,10 +1,11 @@
 import { z } from "zod";
+import { EntityIdSchema, InstantSchema } from "./primitives.js";
+
+export { EntityIdSchema, InstantSchema } from "./primitives.js";
 
 export const PROTOCOL_VERSION = 1 as const;
 
-export const EntityIdSchema = z.uuid();
 export const ContentIdSchema = z.string().regex(/^sha256:[a-f0-9]{64}$/u);
-export const InstantSchema = z.iso.datetime();
 export const MessageTypeSchema = z.string().regex(/^[a-z][a-z0-9-]*(?:\.[a-z][a-z0-9-]*)+$/u);
 export const ErrorCodeSchema = MessageTypeSchema;
 

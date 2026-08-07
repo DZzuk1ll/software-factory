@@ -11,7 +11,7 @@ export interface GitCommand {
 
 export interface GitWorktree {
   readonly path: string;
-  readonly head: string;
+  readonly head?: string;
   readonly branch?: string;
 }
 
@@ -87,10 +87,9 @@ export class GitRepository {
   }
 
   async worktreeList(): Promise<{ readonly worktrees: readonly GitWorktree[] }> {
-    const output = await this.execute(["worktree", "list", "--porcelain"]);
+    const output = await this.execute(["worktree", "list", "--porcelain", "-z"]);
     const worktrees = output
-      .trim()
-      .split("\n\n")
+      .split("\0\0")
       .filter((entry) => entry.length > 0)
       .map((entry) => this.decodeWorktree(entry));
     return { worktrees };
@@ -107,14 +106,16 @@ export class GitRepository {
   }
 
   private decodeWorktree(entry: string): GitWorktree {
-    const lines = entry.split("\n");
+    const lines = entry.split("\0");
     const path = lines.find((line) => line.startsWith("worktree "))?.slice("worktree ".length);
     const head = lines.find((line) => line.startsWith("HEAD "))?.slice("HEAD ".length);
     const branch = lines.find((line) => line.startsWith("branch "))?.slice("branch ".length);
-    if (path === undefined || head === undefined) throw new Error("Invalid git worktree list output.");
-    return branch === undefined
-      ? { path: resolve(path), head: OidSchema.parse(head) }
-      : { path: resolve(path), head: OidSchema.parse(head), branch };
+    if (path === undefined) throw new Error("Invalid git worktree list output.");
+    return {
+      path: resolve(path),
+      ...(head === undefined ? {} : { head: OidSchema.parse(head) }),
+      ...(branch === undefined ? {} : { branch }),
+    };
   }
 
   private async execute(args: readonly string[]): Promise<string> {

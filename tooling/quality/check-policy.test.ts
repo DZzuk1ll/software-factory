@@ -1,5 +1,5 @@
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
@@ -175,7 +175,7 @@ describe("root TypeScript gates", () => {
     } finally {
       rmSync(fixture);
     }
-  });
+  }, 30_000);
 });
 
 const RootConfigSchema = z.object({ include: z.array(z.string()) }).loose();

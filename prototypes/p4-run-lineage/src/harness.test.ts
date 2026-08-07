@@ -1,16 +1,16 @@
-import { fork, spawnSync, type ChildProcess } from "node:child_process";
-import { copyFileSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import { type ChildProcess, fork, spawnSync } from "node:child_process";
+import { copyFileSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve, sep } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { canonicalJson } from "../../../packages/prototype-kit/src/index.js";
 import { afterEach, describe, expect, it } from "vitest";
+import { canonicalJson } from "../../../packages/prototype-kit/src/index.js";
 import { auditRunGraph } from "./audit.js";
 import { amendmentId, contentId, eventId, manifestId } from "./content-id.js";
 import { CrashWorkerCommittedMessageSchema } from "./crash-worker.js";
 import { LIVE_EDIT_MATRIX_SCENARIOS, runLiveEditVersionMatrix } from "./harness.js";
-import { RunService, type CreateChildRunInput } from "./run-service.js";
+import { type CreateChildRunInput, RunService } from "./run-service.js";
 import type { RunEvent } from "./schema.js";
 import { LineageStore } from "./store.js";
 import { VersionService } from "./version-service.js";
@@ -24,6 +24,7 @@ const bootstrapRunId = "00000000-0000-4000-8000-000000000009";
 const parentRunId = "00000000-0000-4000-8000-000000000001";
 const otherRootRunId = "00000000-0000-4000-8000-000000000099";
 const workerPath = fileURLToPath(new URL("./crash-worker.ts", import.meta.url));
+const TemporaryDirectoryEnvironment = "TMPDIR";
 const createdDirectories: string[] = [];
 const liveWorkers = new Set<ChildProcess>();
 
@@ -34,8 +35,8 @@ function createDatabasePath(prefix = "sssf-stage0-p4-harness-"): string {
   return join(directory, "lineage.sqlite");
 }
 
-function defaultMatrixArtifactRoots(): readonly string[] {
-  return readdirSync(tmpdir(), { withFileTypes: true })
+function defaultMatrixArtifactRoots(root = tmpdir()): readonly string[] {
+  return readdirSync(root, { withFileTypes: true })
     .filter((entry) => entry.isDirectory() && entry.name.startsWith("sssf-stage0-p4-matrix-artifacts-"))
     .map(({ name }) => name)
     .sort();
@@ -506,14 +507,20 @@ describe("live-edit version matrix", () => {
   it("removes its default artifact root when a scenario fails", async () => {
     const workspace = mkdtempSync(join(tmpdir(), "sssf-stage0-p4-default-failure-"));
     createdDirectories.push(workspace);
-    const rootsBefore = defaultMatrixArtifactRoots();
-
-    await expect(runLiveEditVersionMatrix({
-      iterations: 1,
-      crashWorkerPath: join(workspace, "missing-crash-worker.js"),
-    })).rejects.toThrow();
-
-    expect(defaultMatrixArtifactRoots()).toEqual(rootsBefore);
+    const previousTemporaryRoot = process.env[TemporaryDirectoryEnvironment];
+    process.env[TemporaryDirectoryEnvironment] = workspace;
+    try {
+      expect(tmpdir()).toBe(workspace);
+      expect(defaultMatrixArtifactRoots(workspace)).toEqual([]);
+      await expect(runLiveEditVersionMatrix({
+        iterations: 1,
+        crashWorkerPath: join(workspace, "missing-crash-worker.js"),
+      })).rejects.toThrow();
+      expect(defaultMatrixArtifactRoots(workspace)).toEqual([]);
+    } finally {
+      if (previousTemporaryRoot === undefined) delete process.env[TemporaryDirectoryEnvironment];
+      else process.env[TemporaryDirectoryEnvironment] = previousTemporaryRoot;
+    }
   });
 
   it("uses the sibling crash worker when invoked from built harness output", () => {

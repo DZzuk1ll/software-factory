@@ -190,7 +190,14 @@ const DEPENDENCY_POLICY = {
       to: { path: "(\\.test|\\.type-test)\\.ts$" },
     },
   ],
-  options: { tsConfig: { fileName: "tsconfig.json" }, doNotFollow: { path: "node_modules" } },
+  options: {
+    tsConfig: { fileName: "tsconfig.json" },
+    enhancedResolveOptions: {
+      exportsFields: ["exports"],
+      conditionNames: ["import", "require", "node", "default", "types"],
+    },
+    doNotFollow: { path: "node_modules" },
+  },
 } as const;
 
 const TsConfigSchema = z

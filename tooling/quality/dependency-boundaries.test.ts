@@ -1,8 +1,10 @@
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join, relative } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+
+const DEPCRUISE = resolve(import.meta.dirname, "../../node_modules/.bin/depcruise");
 
 describe("prototype dependency boundaries", () => {
   it("allows prototype-kit and rejects tooling, other packages, and other prototypes", () => {
@@ -116,8 +118,8 @@ function writeEntry(directory: string, name: string, target: string): string {
 
 function cruise(root: string, policy: string, entry: string): ReturnType<typeof spawnSync> {
   return spawnSync(
-    "pnpm",
-    ["exec", "depcruise", "--config", policy, relative(root, entry)],
+    DEPCRUISE,
+    ["--config", policy, relative(root, entry)],
     { cwd: root, encoding: "utf8" },
   );
 }

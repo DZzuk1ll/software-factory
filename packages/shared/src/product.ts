@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { EntityIdSchema, InstantSchema } from "./index.js";
+import { EntityIdSchema, InstantSchema } from "./primitives.js";
 
 export const ThinkingLevelSchema = z.enum(["off", "minimal", "low", "medium", "high", "xhigh", "max"]);
 export const ModelSelectionSchema = z.union([z.literal("inherit"), z.string().regex(/^[a-z0-9-]+\/.+/u)]);

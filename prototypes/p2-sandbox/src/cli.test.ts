@@ -1,5 +1,4 @@
 import { access, chmod, mkdir, mkdtemp, readdir, readFile, realpath, rm, stat, symlink, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { describe, expect, it } from "vitest";
@@ -24,6 +23,7 @@ import {
   runTrustedGitAt,
   writeP2EvidenceReport,
 } from "./cli.js";
+import { createCanonicalTemporaryDirectory } from "./test-paths.js";
 
 const Report: EvidenceReport = {
   schemaVersion: 1,
@@ -286,7 +286,7 @@ describe("P2 evidence CLI", () => {
   });
 
   it("rejects a symlink in the ignored raw artifact chain without writing through it", async () => {
-    const root = await mkdtemp(join(tmpdir(), "sssf-stage0-p2-safe-root-test-"));
+    const root = await createCanonicalTemporaryDirectory("sssf-stage0-p2-safe-root-test-");
     const workspace = join(root, "workspace");
     const external = join(root, "external");
     await Promise.all([mkdir(join(workspace, "artifacts"), { recursive: true }), mkdir(external)]);
@@ -306,7 +306,7 @@ describe("P2 evidence CLI", () => {
   });
 
   it("atomically writes schema-valid evidence without following a pre-existing temporary symlink", async () => {
-    const root = await mkdtemp(join(tmpdir(), "sssf-stage0-p2-evidence-writer-test-"));
+    const root = await createCanonicalTemporaryDirectory("sssf-stage0-p2-evidence-writer-test-");
     const evidenceDirectory = join(root, "evidence");
     const evidencePath = join(evidenceDirectory, "p2.json");
     const externalPath = join(root, "external.json");
@@ -360,7 +360,7 @@ describe("P2 evidence CLI", () => {
   });
 
   it("overrides a malicious repository-local fsmonitor for trusted status", async () => {
-    const root = await mkdtemp(join(tmpdir(), "sssf-stage0-p2-trusted-git-test-"));
+    const root = await createCanonicalTemporaryDirectory("sssf-stage0-p2-trusted-git-test-");
     try {
       await createTrackedP2Fixture(root);
       const monitorPath = join(root, "malicious-fsmonitor.sh");
@@ -390,7 +390,7 @@ describe("P2 evidence CLI", () => {
   });
 
   it("rejects helper bytes that differ from HEAD even when trusted status appears clean", async () => {
-    const root = await mkdtemp(join(tmpdir(), "sssf-stage0-p2-source-tree-test-"));
+    const root = await createCanonicalTemporaryDirectory("sssf-stage0-p2-source-tree-test-");
     try {
       const { commitSha, helperPath } = await createTrackedP2Fixture(root);
       await fixtureGit(root, ["update-index", "--assume-unchanged", "prototypes/p2-sandbox/src/helper.ts"]);
@@ -405,7 +405,7 @@ describe("P2 evidence CLI", () => {
   });
 
   it("rejects index drift even when working bytes still match HEAD", async () => {
-    const root = await mkdtemp(join(tmpdir(), "sssf-stage0-p2-index-tree-test-"));
+    const root = await createCanonicalTemporaryDirectory("sssf-stage0-p2-index-tree-test-");
     try {
       const { commitSha, helperPath } = await createTrackedP2Fixture(root);
       await writeFile(helperPath, 'export const marker = "staged";\n', "utf8");
@@ -419,7 +419,7 @@ describe("P2 evidence CLI", () => {
   });
 
   it("does not execute repository filters while binding modified raw bytes", async () => {
-    const root = await mkdtemp(join(tmpdir(), "sssf-stage0-p2-filter-test-"));
+    const root = await createCanonicalTemporaryDirectory("sssf-stage0-p2-filter-test-");
     try {
       const { commitSha, helperPath } = await createTrackedP2Fixture(root);
       const filterPath = join(root, "malicious-filter.sh");
@@ -445,7 +445,7 @@ describe("P2 evidence CLI", () => {
   });
 
   it("rejects an ignored shadow module that trusted status does not expose", async () => {
-    const root = await mkdtemp(join(tmpdir(), "sssf-stage0-p2-shadow-source-test-"));
+    const root = await createCanonicalTemporaryDirectory("sssf-stage0-p2-shadow-source-test-");
     try {
       const { commitSha } = await createTrackedP2Fixture(root);
       const shadowPath = join(root, "prototypes", "p2-sandbox", "src", "helper.js");
@@ -461,7 +461,7 @@ describe("P2 evidence CLI", () => {
   });
 
   it("rejects an ignored prototype-kit shadow module outside the P2 source root", async () => {
-    const root = await mkdtemp(join(tmpdir(), "sssf-stage0-p2-kit-shadow-test-"));
+    const root = await createCanonicalTemporaryDirectory("sssf-stage0-p2-kit-shadow-test-");
     try {
       const { commitSha } = await createTrackedP2Fixture(root);
       const shadowPath = join(root, "packages", "prototype-kit", "src", "index.js");
@@ -504,7 +504,7 @@ describe("P2 evidence CLI", () => {
   });
 
   it("retains the exact freshly compiled runner and its hash after temporary compilation cleanup", async () => {
-    const root = await mkdtemp(join(tmpdir(), "sssf-stage0-p2-retained-runner-test-"));
+    const root = await createCanonicalTemporaryDirectory("sssf-stage0-p2-retained-runner-test-");
     const sourcePath = join(root, "attack-runner.ts");
     const rawRoot = join(root, "raw");
     await mkdir(rawRoot);

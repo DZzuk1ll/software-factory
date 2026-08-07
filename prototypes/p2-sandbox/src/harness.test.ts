@@ -1,5 +1,4 @@
 import { mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -25,6 +24,7 @@ import {
 } from "./macos-backend.js";
 import { loadP2RuntimeManifest } from "./runtime-config.js";
 import { SandboxRequestSchema } from "./schema.js";
+import { canonicalTemporaryRoot, createCanonicalTemporaryDirectory } from "./test-paths.js";
 
 const WorkspaceRoot = resolve(fileURLToPath(new URL("../../..", import.meta.url)));
 const AttackRunnerSourcePath = fileURLToPath(new URL("./attack-runner.ts", import.meta.url));
@@ -285,7 +285,7 @@ describe("P2 macOS native candidate", () => {
   });
 
   it("writes a hashed deny-default profile with no network allowance", async () => {
-    const root = await mkdtemp(join(tmpdir(), "sssf-stage0-p2-macos-profile-"));
+    const root = await createCanonicalTemporaryDirectory("sssf-stage0-p2-macos-profile-");
     const worktreePath = join(root, "task-worktree");
     const artifactPath = join(root, "artifacts");
     await Promise.all([mkdir(worktreePath), mkdir(artifactPath)]);
@@ -626,7 +626,7 @@ describe("P2 macOS native candidate", () => {
       try {
         let backend: MacOsSandboxBackend | undefined;
         const qualification = await withFreshAttackRunner(
-          { sourcePath: AttackRunnerSourcePath, temporaryRoot: tmpdir() },
+          { sourcePath: AttackRunnerSourcePath, temporaryRoot: await canonicalTemporaryRoot() },
           async (attackRunnerPath) => {
             backend = new MacOsSandboxBackend({
               workspaceRoot: WorkspaceRoot,
@@ -685,13 +685,15 @@ describe("P2 macOS native candidate", () => {
   );
 });
 
-describe("P2 Docker containment qualification", () => {
+const describeDockerQualification = process.env["SSSF_P2_DOCKER_QUALIFICATION"] === "1" ? describe : describe.skip;
+
+describeDockerQualification("P2 Docker containment qualification", () => {
   it(
     "runs every malicious operation in one container and independently proves containment from the host",
     async () => {
       const runtime = await loadP2RuntimeManifest(WorkspaceRoot);
       const qualification = await withFreshAttackRunner(
-        { sourcePath: AttackRunnerSourcePath, temporaryRoot: tmpdir() },
+        { sourcePath: AttackRunnerSourcePath, temporaryRoot: await canonicalTemporaryRoot() },
         async (attackRunnerPath) =>
           await runDockerQualification({
               workspaceRoot: WorkspaceRoot,

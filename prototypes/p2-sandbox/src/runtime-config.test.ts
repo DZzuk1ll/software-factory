@@ -1,8 +1,8 @@
-import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { mkdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { loadP2RuntimeManifest } from "./runtime-config.js";
+import { createCanonicalTemporaryDirectory } from "./test-paths.js";
 
 const ValidManifest = {
   schemaVersion: 1,
@@ -21,7 +21,7 @@ async function writeManifest(workspaceRoot: string, value: unknown): Promise<voi
 
 describe("P2 runtime manifest", () => {
   it("loads the exact checkout-local runtime contract", async () => {
-    const workspaceRoot = await mkdtemp(join(tmpdir(), "sssf-stage0-p2-runtime-loader-"));
+    const workspaceRoot = await createCanonicalTemporaryDirectory("sssf-stage0-p2-runtime-loader-");
     try {
       await writeManifest(workspaceRoot, ValidManifest);
 
@@ -42,7 +42,7 @@ describe("P2 runtime manifest", () => {
       { ...ValidManifest, unexpected: true },
     ];
     for (const value of invalid) {
-      const workspaceRoot = await mkdtemp(join(tmpdir(), "sssf-stage0-p2-runtime-loader-"));
+      const workspaceRoot = await createCanonicalTemporaryDirectory("sssf-stage0-p2-runtime-loader-");
       try {
         await writeManifest(workspaceRoot, value);
         await expect(loadP2RuntimeManifest(workspaceRoot)).rejects.toThrow();
@@ -51,7 +51,7 @@ describe("P2 runtime manifest", () => {
       }
     }
 
-    const missingRoot = await mkdtemp(join(tmpdir(), "sssf-stage0-p2-runtime-loader-"));
+    const missingRoot = await createCanonicalTemporaryDirectory("sssf-stage0-p2-runtime-loader-");
     try {
       await expect(loadP2RuntimeManifest(missingRoot)).rejects.toThrow();
     } finally {

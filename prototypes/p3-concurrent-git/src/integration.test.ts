@@ -282,6 +282,18 @@ function defineTests(): void {
   });
 
   describe("concurrent Git fixture", () => {
+    it("decodes NUL porcelain output for a bare repository", async () => {
+      const fixture = await createFixture();
+
+      expect(await fixture.origin.worktreeList()).toEqual({
+        worktrees: [{ path: fixture.originPath }],
+      });
+      expect(fixture.commands.at(-1)).toEqual({
+        args: ["worktree", "list", "--porcelain", "-z"],
+        cwd: fixture.originPath,
+      });
+    });
+
     it("uses separate indexes and refs for each physical worktree", async () => {
       const fixture = await createFixture();
 

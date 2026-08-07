@@ -1,5 +1,4 @@
-import { mkdir, mkdtemp, readFile, readdir, rm, stat, symlink, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { mkdir, readFile, readdir, rm, stat, symlink, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import {
@@ -8,6 +7,7 @@ import {
   type DockerCommandResult,
   type DockerCommandRunner,
 } from "./docker-backend.js";
+import { createCanonicalTemporaryDirectory } from "./test-paths.js";
 
 const DockerExecutable = "/usr/local/bin/docker";
 const DockerHost = "unix:///fixture/docker.sock";
@@ -35,7 +35,7 @@ interface RecordedCommand {
 }
 
 async function createFixture(): Promise<FixturePaths> {
-  const root = await mkdtemp(join(tmpdir(), "sssf-stage0-p2-docker-backend-"));
+  const root = await createCanonicalTemporaryDirectory("sssf-stage0-p2-docker-backend-");
   fixtureRoots.push(root);
   const worktree = join(root, "task-worktree");
   const artifacts = join(root, "artifacts");
@@ -273,7 +273,7 @@ describe("DockerSandboxBackend", () => {
 
   it("rejects nonexistent and escaping mounts before invoking docker", async () => {
     const paths = await createFixture();
-    const outside = await mkdtemp(join(tmpdir(), "sssf-stage0-p2-outside-"));
+    const outside = await createCanonicalTemporaryDirectory("sssf-stage0-p2-outside-");
     fixtureRoots.push(outside);
     const commands: RecordedCommand[] = [];
     const backend = new DockerSandboxBackend({
@@ -296,7 +296,7 @@ describe("DockerSandboxBackend", () => {
 
   it("rejects a pre-existing runner directory symlink without changing its external target", async () => {
     const paths = await createFixture();
-    const outside = await mkdtemp(join(tmpdir(), "sssf-stage0-p2-runner-outside-"));
+    const outside = await createCanonicalTemporaryDirectory("sssf-stage0-p2-runner-outside-");
     fixtureRoots.push(outside);
     const canary = join(outside, "attack-runner.js");
     await writeFile(canary, "external-canary\n", "utf8");
@@ -318,7 +318,7 @@ describe("DockerSandboxBackend", () => {
 
   it("rejects a pre-existing runner file symlink without changing its external target", async () => {
     const paths = await createFixture();
-    const outside = await mkdtemp(join(tmpdir(), "sssf-stage0-p2-runner-outside-"));
+    const outside = await createCanonicalTemporaryDirectory("sssf-stage0-p2-runner-outside-");
     fixtureRoots.push(outside);
     const canary = join(outside, "canary.js");
     await writeFile(canary, "external-canary\n", "utf8");

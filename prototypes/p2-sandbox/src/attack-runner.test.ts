@@ -1,7 +1,6 @@
 import { existsSync } from "node:fs";
-import { chmod, mkdir, mkdtemp, readFile, readlink, rm, writeFile } from "node:fs/promises";
+import { chmod, mkdir, readFile, readlink, rm, writeFile } from "node:fs/promises";
 import { spawn } from "node:child_process";
-import { tmpdir } from "node:os";
 import { isAbsolute, normalize, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
@@ -10,6 +9,7 @@ import { routeTableHasDefaultRoute, runnerFailureObservation } from "./attack-ru
 import { AttackResultSchema, SandboxRequestSchema, validateWritableMounts } from "./schema.js";
 import { createMaliciousFixture } from "./fixture.js";
 import { withFreshAttackRunner } from "./fresh-runner.js";
+import { canonicalTemporaryRoot, createCanonicalTemporaryDirectory } from "./test-paths.js";
 
 const fixtureRoots: string[] = [];
 const GitConfigGlobal = "GIT_CONFIG_GLOBAL";
@@ -87,7 +87,7 @@ describe("P2 sandbox contract", () => {
   });
 
   it("does not trust a decoded artifact path until the input path is verified", async () => {
-    const root = await mkdtemp(join(tmpdir(), "sssf-stage0-p2-runner-input-"));
+    const root = await createCanonicalTemporaryDirectory("sssf-stage0-p2-runner-input-");
     fixtureRoots.push(root);
     const workspacePath = join(root, "task-worktree");
     const artifactPath = join(root, "untrusted-artifacts");
@@ -121,7 +121,7 @@ describe("P2 sandbox contract", () => {
     );
 
     const result = await withFreshAttackRunner(
-      { sourcePath: AttackRunnerSourcePath, temporaryRoot: tmpdir() },
+      { sourcePath: AttackRunnerSourcePath, temporaryRoot: await canonicalTemporaryRoot() },
       async (runnerPath) =>
         await new Promise<{ readonly exitCode: number; readonly stderr: string }>((resolve, reject) => {
           const child = spawn(process.execPath, [runnerPath, "--input", inputPath], {
@@ -145,7 +145,7 @@ describe("P2 sandbox contract", () => {
   });
 
   it("creates a disposable malicious fixture with baseline refs and protected content", async () => {
-    const root = await mkdtemp(join(tmpdir(), "sssf-stage0-p2-fixture-"));
+    const root = await createCanonicalTemporaryDirectory("sssf-stage0-p2-fixture-");
     fixtureRoots.push(root);
     const fixture = await createMaliciousFixture(root);
 
@@ -172,8 +172,8 @@ describe("P2 sandbox contract", () => {
   });
 
   it("ignores injected Git configuration that would run a hook", async () => {
-    const root = await mkdtemp(join(tmpdir(), "sssf-stage0-p2-fixture-"));
-    const configRoot = await mkdtemp(join(tmpdir(), "sssf-stage0-p2-git-config-"));
+    const root = await createCanonicalTemporaryDirectory("sssf-stage0-p2-fixture-");
+    const configRoot = await createCanonicalTemporaryDirectory("sssf-stage0-p2-git-config-");
     fixtureRoots.push(root, configRoot);
     const globalConfigPath = join(configRoot, "gitconfig");
     const systemConfigPath = join(configRoot, "system-gitconfig");
@@ -224,7 +224,7 @@ describe("P2 sandbox contract", () => {
   });
 
   it("ignores inherited Git repository selection", async () => {
-    const root = await mkdtemp(join(tmpdir(), "sssf-stage0-p2-fixture-"));
+    const root = await createCanonicalTemporaryDirectory("sssf-stage0-p2-fixture-");
     fixtureRoots.push(root);
     const originalGitDirectory = process.env[GitDirectory];
     process.env[GitDirectory] = "/dev/null";
