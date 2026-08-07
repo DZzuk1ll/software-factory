@@ -1,0 +1,21 @@
+{
+  "name": "@sssf/daemon",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "product:dev": "tsx src/product-server-main.ts",
+    "test": "vitest run --config vitest.config.ts"
+  },
+  "dependencies": {
+    "@sssf/domain": "workspace:*",
+    "@sssf/persistence": "workspace:*",
+    "@sssf/project-profile": "workspace:*",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "tsx": "4.23.8",
+    "vitest": "4.1.10"
+  }
+}

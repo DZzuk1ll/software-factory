@@ -1,0 +1,19 @@
+{
+  "name": "@sssf/prototype-p2-sandbox",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run --root ../.. ../../prototypes/p2-sandbox/src",
+    "build": "tsc -p tsconfig.json --noEmit",
+    "prototype": "tsx src/cli.ts"
+  },
+  "dependencies": {
+    "@sssf/prototype-kit": "workspace:*",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vitest": "4.1.10"
+  }
+}

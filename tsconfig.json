@@ -1,0 +1,29 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "include": [
+    "apps/**/*.ts",
+    "apps/**/*.tsx",
+    "apps/**/*.mts",
+    "apps/**/*.cts",
+    "packages/**/*.ts",
+    "packages/**/*.tsx",
+    "packages/**/*.mts",
+    "packages/**/*.cts",
+    "prototypes/**/*.ts",
+    "prototypes/**/*.tsx",
+    "prototypes/**/*.mts",
+    "prototypes/**/*.cts",
+    "tooling/**/*.ts",
+    "tooling/**/*.tsx",
+    "tooling/**/*.mts",
+    "tooling/**/*.cts",
+    "*.ts",
+    "*.tsx",
+    "*.mts",
+    "*.cts"
+  ],
+  "exclude": ["node_modules", ".build", "artifacts"]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "@sssf/prototype-p4-run-lineage",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run --config vitest.config.ts --root ../.. prototypes/p4-run-lineage/src",
+    "build": "tsc -p tsconfig.json --outDir ../../.build/prototypes/p4-run-lineage",
+    "prototype": "tsx src/cli.ts"
+  },
+  "dependencies": {
+    "@sssf/prototype-kit": "workspace:*",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "vitest": "4.1.10"
+  }
+}

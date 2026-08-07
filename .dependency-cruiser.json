@@ -1,0 +1,92 @@
+{
+  "forbidden": [
+    {
+      "name": "no-circular",
+      "severity": "error",
+      "from": {},
+      "to": { "circular": true }
+    },
+    {
+      "name": "not-to-unresolvable",
+      "severity": "error",
+      "from": {},
+      "to": { "couldNotResolve": true }
+    },
+    {
+      "name": "no-undeclared-packages",
+      "severity": "error",
+      "from": {},
+      "to": { "dependencyTypes": ["npm-no-pkg", "npm-unknown"] }
+    },
+    {
+      "name": "packages-do-not-import-prototypes",
+      "severity": "error",
+      "from": { "path": "^packages/" },
+      "to": { "path": "^prototypes/" }
+    },
+    {
+      "name": "applications-do-not-import-prototypes",
+      "severity": "error",
+      "from": { "path": "^apps/" },
+      "to": { "path": "^prototypes/" }
+    },
+    {
+      "name": "shared-is-lowest-layer",
+      "severity": "error",
+      "from": { "path": "^packages/shared(?:/|$)" },
+      "to": { "path": "^packages/(?!shared(?:/|$))" }
+    },
+    {
+      "name": "domain-only-imports-shared",
+      "severity": "error",
+      "from": { "path": "^packages/domain(?:/|$)" },
+      "to": { "path": "^packages/(?!shared(?:/|$)|domain(?:/|$))" }
+    },
+    {
+      "name": "prototypes-do-not-import-tooling",
+      "severity": "error",
+      "from": { "path": "^prototypes/" },
+      "to": { "path": "^tooling/" }
+    },
+    {
+      "name": "prototypes-only-import-prototype-kit",
+      "severity": "error",
+      "from": { "path": "^prototypes/" },
+      "to": { "path": "^packages/(?!prototype-kit(?:/|$))" }
+    },
+    {
+      "name": "p1-does-not-import-other-prototypes",
+      "severity": "error",
+      "from": { "path": "^prototypes/p1-" },
+      "to": { "path": "^prototypes/(p2-|p3-|p4-)" }
+    },
+    {
+      "name": "p2-does-not-import-other-prototypes",
+      "severity": "error",
+      "from": { "path": "^prototypes/p2-" },
+      "to": { "path": "^prototypes/(p1-|p3-|p4-)" }
+    },
+    {
+      "name": "p3-does-not-import-other-prototypes",
+      "severity": "error",
+      "from": { "path": "^prototypes/p3-" },
+      "to": { "path": "^prototypes/(p1-|p2-|p4-)" }
+    },
+    {
+      "name": "p4-does-not-import-other-prototypes",
+      "severity": "error",
+      "from": { "path": "^prototypes/p4-" },
+      "to": { "path": "^prototypes/(p1-|p2-|p3-)" }
+    },
+    {
+      "name": "production-does-not-import-tests",
+      "severity": "error",
+      "from": { "pathNot": "(\\.test|\\.type-test)\\.ts$" },
+      "to": { "path": "(\\.test|\\.type-test)\\.ts$" }
+    }
+  ],
+  "options": {
+    "tsConfig": { "fileName": "tsconfig.json" },
+    "doNotFollow": { "path": "node_modules" }
+  }
+}

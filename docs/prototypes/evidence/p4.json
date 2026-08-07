@@ -1,0 +1,1007 @@
+{
+  "schemaVersion": 1,
+  "prototype": "p4",
+  "runId": "6c983d1e-7185-4bfe-a497-f2cd3b41e2c6",
+  "commitSha": "86eb59e7cd6887ffa9dafdca14f65813171f0aeb",
+  "startedAt": "2026-08-06T13:56:04.409Z",
+  "finishedAt": "2026-08-06T13:56:08.093Z",
+  "provenance": {
+    "policySha256": "22be619f4837faa48c1843533d304b204a7fd336af11cecf7466cecee70cdd08",
+    "lockfileSha256": "2c80bea6c490f6d9be271e2db658efdb83bb6a020cadbbf5d9cdd7d02f6aaacc",
+    "toolchain": {
+      "node": "v26.5.1",
+      "pnpm": "11.20.0",
+      "typescript": "5.9.3",
+      "biome": "2.5.6",
+      "dependencyCruiser": "18.1.1",
+      "vitest": "4.1.10"
+    },
+    "environment": {
+      "platform": "darwin",
+      "arch": "arm64",
+      "osRelease": "25.4.0",
+      "git": "2.50.1"
+    }
+  },
+  "commands": [
+    {
+      "command": "git",
+      "args": [
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "durationMs": 15,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git",
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "durationMs": 8,
+      "stdoutSha256": "862eb2a31f97f5bd7c86631ab17704540adfa52506c16c997d02cc403581f2a2",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "pnpm",
+      "args": [
+        "--filter",
+        "@sssf/prototype-p4-run-lineage",
+        "build"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "durationMs": 911,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "45a2990cb065a583fc8c42c07185884b5a0a827625ac6c740c9a21a1ec20d5ba"
+    }
+  ],
+  "assertions": [
+    {
+      "name": "immutable V1/V2 version bindings",
+      "passed": true,
+      "detail": "{\"publishedV2Ids\":[\"sha256:b5bff3c659394f63de523ae92fb3c9aba71ffa380a98985a114ff50488a5c51e\",\"sha256:0000be5aaa6206724e1b3a735f12a04d1916cb919ce28ae96c9f82c0222891f1\"],\"v1\":{\"autonomyPolicy\":\"sha256:6ed30a765116d7063faa93f62d0f91c5d9767eb7863dcaea47a08ca7c1e3061c\",\"engineeringMemory\":[\"sha256:1c0a3adf6513ff43e746457ef650ec45bfb7eb545c49fdbd0231475c5fa6a41d\"],\"executionContract\":\"sha256:5ab27c4a2cba0c3e2e0fcd17b19b8eb6fa00b5c213a5de6f21c0f0b5708bee50\",\"projectConfig\":\"sha256:79f20c7534edf1344a6906bfe54b9a99597e63e07be3da8689b328e7b16d466e\",\"qualityPolicy\":\"sha256:50b68898fcc03786d089277314069b75878bdda3dab7c9d6cd9d90ba7c5c7c27\",\"workflow\":\"sha256:35ae4a25591647becc22cfc4b706f61f1f18260e9834b199292937a8b7597aa9\"},\"v2\":{\"autonomyPolicy\":\"sha256:6ed30a765116d7063faa93f62d0f91c5d9767eb7863dcaea47a08ca7c1e3061c\",\"engineeringMemory\":[\"sha256:1c0a3adf6513ff43e746457ef650ec45bfb7eb545c49fdbd0231475c5fa6a41d\"],\"executionContract\":\"sha256:0000be5aaa6206724e1b3a735f12a04d1916cb919ce28ae96c9f82c0222891f1\",\"projectConfig\":\"sha256:b5bff3c659394f63de523ae92fb3c9aba71ffa380a98985a114ff50488a5c51e\",\"qualityPolicy\":\"sha256:50b68898fcc03786d089277314069b75878bdda3dab7c9d6cd9d90ba7c5c7c27\",\"workflow\":\"sha256:35ae4a25591647becc22cfc4b706f61f1f18260e9834b199292937a8b7597aa9\"}}"
+    },
+    {
+      "name": "bootstrap-confirmed V1 engineering memory",
+      "passed": true,
+      "detail": "[{\"bootstrapManifestId\":\"sha256:62e0e37edd3ebc3920443dcb9e5ec46ac245b09eab446a4487f07e78cb420e3a\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000101\",\"confirmationEventId\":\"sha256:76bd20fe65e4ba137d3e7c04cde72f2d4909dfb741e6a7a5bf7aed2499c96f82\",\"domain\":\"engineering-integration\",\"iteration\":1,\"memoryVersionId\":\"sha256:c88cf26a8900998c3b6f4383a07468d4d6c3ac4de47ca81708a04d2a57fe79d3\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000101\",\"scenario\":\"config edit without apply\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:9b0fe689a5806567804864f2712f325fec708e66d8c37c381affda9d40dfeccc\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000102\",\"confirmationEventId\":\"sha256:dbf283fa806b61b5f8b417ac682cd7e6f8ca861f64c475eef27e6379ec57c37f\",\"domain\":\"engineering-integration\",\"iteration\":1,\"memoryVersionId\":\"sha256:068049cffc53cd99ba3c653866457ff9e3a0cbe2c6447fa673261dd6e7a66b3a\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000102\",\"scenario\":\"contract edit without apply\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:9a955e0b56258a9990f5dea322249ad1ff6dc80356eb46b0ed8c6655dba63619\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000103\",\"confirmationEventId\":\"sha256:f70796c4b3e43d9c7025ad82858442e12ce417709a142bc46187a8b1ca4cc285\",\"domain\":\"engineering-integration\",\"iteration\":1,\"memoryVersionId\":\"sha256:5a46935b12485a813561e79549c360da37a7cf3fc1054ec70f419b5df974abe5\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000103\",\"scenario\":\"apply config only\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:9fd61cbe481afe48294a5c1a61282bcd51819bcba9015a0e597bf4da40e06da5\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000104\",\"confirmationEventId\":\"sha256:544481f620a46ddc60eb6627002fb5f476a9d79d0e65565266e7444fd2dc58ec\",\"domain\":\"engineering-integration\",\"iteration\":1,\"memoryVersionId\":\"sha256:1c0a3adf6513ff43e746457ef650ec45bfb7eb545c49fdbd0231475c5fa6a41d\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000104\",\"scenario\":\"atomic config and contract apply\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:7912f4de4149e9bbfaec7b08d60eeb24acf82e7d175a005e01b182567d74b928\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000105\",\"confirmationEventId\":\"sha256:e61917c6187633d64f2b8ff73c46d5e1c43f944ab7b4425be9edf67049585334\",\"domain\":\"engineering-integration\",\"iteration\":1,\"memoryVersionId\":\"sha256:6f95c30d3aa4e818dc64b88ca0d6877782eb5b51e4e1a626da070ce03037997f\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000105\",\"scenario\":\"quality policy requires new confirmation\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:31d584942bd4a1bf48e1fb21034281b58034ae11124a4bfd74506269f4df9ecb\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000106\",\"confirmationEventId\":\"sha256:6ea2ee55f446971e82712c8bbb557b3c385bb255805b1d70a596360a0b59d847\",\"domain\":\"engineering-integration\",\"iteration\":1,\"memoryVersionId\":\"sha256:4048a8d0b0e937a798fd17f386888c6ef534d9d3cfc93778d76a9e6792666837\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000106\",\"scenario\":\"confirmed engineering memory replacement\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:24a84871856b559f3150936cb5c58f0bfbc4adf98cf5fb901816e273e23db8c1\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000107\",\"confirmationEventId\":\"sha256:246e959c6b8b3ed69b6438c707d41d1c078190c3699d424e0e2adf5bdf67cdc1\",\"domain\":\"engineering-integration\",\"iteration\":1,\"memoryVersionId\":\"sha256:1380c76da1977a94348b9804a3ea545c0cae4e48d79718b0a7fa7170cf954aa6\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000107\",\"scenario\":\"generic and unconfirmed memory rejection\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:8b577d636118a0d072cfaa74d877e570c3acfc06558b6d83b6ade0773d46c80c\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000108\",\"confirmationEventId\":\"sha256:c0432b314bcb18c9812a6c798f54ea6ab6ab237be60b5efba42af9411d484167\",\"domain\":\"engineering-integration\",\"iteration\":1,\"memoryVersionId\":\"sha256:1e95b0c0db8d46526e4561a0440eddc1f71f9ac8a56ae34f419e7a8b24839cff\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000108\",\"scenario\":\"post-commit crash and same-key retry\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:0317146ece6915b1e4ece991185694ca89e458f3ea3f39b5f77229a2d49c3b1e\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000109\",\"confirmationEventId\":\"sha256:6d10ab662f021f9b0c0c6727b5a9d3b7e93f306047536bd38366760040c22171\",\"domain\":\"engineering-integration\",\"iteration\":1,\"memoryVersionId\":\"sha256:699b3d124dad50a148ba1df4413a42a7ce8cddb00455e1c4555b5be2ce2dcf41\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000109\",\"scenario\":\"unresolved-side-effect checkpoint rejection\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:5560fa07009698b95fb1fd62064a92dcfa3a9ab2b351fb394bfa79260d638f8d\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000110\",\"confirmationEventId\":\"sha256:a5d89dd7074ddf492d2a8419998e509cb78de1b36b22f6edf335526746191996\",\"domain\":\"engineering-integration\",\"iteration\":1,\"memoryVersionId\":\"sha256:4a9878c4082d559ec8c9c9ff26dd3f3ab1da2083b5a2849777b0088ce2507214\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000110\",\"scenario\":\"second descendant complete-chain audit\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:33d89952235169af2975b946ac54797d82db9c67dd093825c3f8cf80852d492d\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000201\",\"confirmationEventId\":\"sha256:f348a6cced46306eacfbcf65de0a7602e8ef4c159115c934398b4cda4b836b0c\",\"domain\":\"engineering-integration\",\"iteration\":2,\"memoryVersionId\":\"sha256:c0914873d69c8b0f0a1acd63978933ad3eac6d851646dbb84fe721f9431f7958\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000201\",\"scenario\":\"config edit without apply\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:3cce3df67e4afa9cdcbee1b539975fde9c896fc557efba6ed3c8ec1cc53551d9\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000202\",\"confirmationEventId\":\"sha256:a4dd7334a19c5246c73bd1cd37268499c616a323914b10f42f13dc22e4fbb37f\",\"domain\":\"engineering-integration\",\"iteration\":2,\"memoryVersionId\":\"sha256:fa0cb233fffe52012dd547c4404d563567dafd14d2a5fb443dfa0ca1aaccd6c9\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000202\",\"scenario\":\"contract edit without apply\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:96d157e1523a0748aa428d4e97f0d80a70c767347a2e843cb23291f1875243ad\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000203\",\"confirmationEventId\":\"sha256:c5ac6c17e0b210c2993351776516ff03c9637249e67b2cf00850f0d078e4e970\",\"domain\":\"engineering-integration\",\"iteration\":2,\"memoryVersionId\":\"sha256:5a72619769020b560096314714f2fe9e5a9b8cadab2f6370926d7159eb0a1adf\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000203\",\"scenario\":\"apply config only\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:59d4c6983a4966ebba008d428744a228f057feac84c12adf9a9ade93c003e1b2\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000204\",\"confirmationEventId\":\"sha256:b9d9e7d561239c2cfd09f28d68317f0141772d802272086dfc636a7a1cbb44b9\",\"domain\":\"engineering-integration\",\"iteration\":2,\"memoryVersionId\":\"sha256:d5e1aeecca32daeaee91aaba2192e6343834777e030ba225ea9c261fb96c8517\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000204\",\"scenario\":\"atomic config and contract apply\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:66f07c4561806b7e3013421f2c2a6a27bb6942e11f0e816eb1880aeed4600ebe\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000205\",\"confirmationEventId\":\"sha256:55ba90dff5f9d45de0b58960a4bb287fda1a95bf68b5a8ac352b7f1d40ac7643\",\"domain\":\"engineering-integration\",\"iteration\":2,\"memoryVersionId\":\"sha256:ba371d22f2b2e656eea3c6b3d3fef9f86791ef0ac1e6fd10e82ef760947e88f4\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000205\",\"scenario\":\"quality policy requires new confirmation\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:e846eec0c72fc778a9628475084f99b4ea124467c3941360e3e6f30b84345f2c\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000206\",\"confirmationEventId\":\"sha256:0f959f2cd0f5f6956a24dbdb822ce7a32f9b8b493486c7812b8cb8780750530e\",\"domain\":\"engineering-integration\",\"iteration\":2,\"memoryVersionId\":\"sha256:a6fb16591b0ae5e1b62d08bf613720e9786f1b43c4ca487459931df6f1371b72\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000206\",\"scenario\":\"confirmed engineering memory replacement\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:f8f211611f09cc77c94fc794228d645c99f71c3d845419ccb23614e229caf758\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000207\",\"confirmationEventId\":\"sha256:7af8b98e94674617b58c6ea4dbcb49379d29e2777271665f9de11be79fed312a\",\"domain\":\"engineering-integration\",\"iteration\":2,\"memoryVersionId\":\"sha256:58a34370de417fc86302f5c581b9ff64f5760d701c082683382d6ae9b5fc59ed\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000207\",\"scenario\":\"generic and unconfirmed memory rejection\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:10699336c98d43505d13fc539ae6086ea2808505c9ffb91adc234d3ff85f62d3\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000208\",\"confirmationEventId\":\"sha256:30147941b9237d2c29f1107d26a3cedb758177e9c89d261bbcbb9ccc1c694824\",\"domain\":\"engineering-integration\",\"iteration\":2,\"memoryVersionId\":\"sha256:5a8c4c787c11ee2f56f252db745d1c48c8a43434280fdc99652b9421dc3b7dbc\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000208\",\"scenario\":\"post-commit crash and same-key retry\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:d16a4a5d6a47d573a18f2342dc7aa08fca47c3561b3b21227299a3aee7fc915e\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000209\",\"confirmationEventId\":\"sha256:2027f12797122a3b610ed2a97822cc71437789f6a54c7db8283d7df468351880\",\"domain\":\"engineering-integration\",\"iteration\":2,\"memoryVersionId\":\"sha256:100498438ddbdf3d0907c1cbb57a7715fd1f3bf80479cc16951a26f55d5736d7\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000209\",\"scenario\":\"unresolved-side-effect checkpoint rejection\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:8080552229de6485453fdeae7d79bbf19b509c8898e4bf6fc8d3ffc2cd788bef\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000210\",\"confirmationEventId\":\"sha256:9a5acc2dd59d8953171eae679f7e7c0cca1bfedf9f2f66677f287ac4e541f63f\",\"domain\":\"engineering-integration\",\"iteration\":2,\"memoryVersionId\":\"sha256:6bc4c0698baef08d199e168d98ff58b91c9a732f64fc85e20dbdd362dbc74f7e\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000210\",\"scenario\":\"second descendant complete-chain audit\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:fba7a1bedcad868dea17a948d3af14d31713bc28b2fc977f6adeb1aff337eb9e\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000301\",\"confirmationEventId\":\"sha256:58d6eab100381c957d8c5a95908e7e786e48a6b43677dc3a687cd4c9f13a24e9\",\"domain\":\"engineering-integration\",\"iteration\":3,\"memoryVersionId\":\"sha256:e7cafe91c4fe502c85467249fde8ff4b6db6309290986b9325a2db51b5480881\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000301\",\"scenario\":\"config edit without apply\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:2f6ce3985be7f7fbf7287eed69a66f60063efff910cf5242bd9b8b8155be357e\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000302\",\"confirmationEventId\":\"sha256:ad15d9a549db03f81559c1f0d6395aef4e0f082fe3b98644e109a8a96a3644cd\",\"domain\":\"engineering-integration\",\"iteration\":3,\"memoryVersionId\":\"sha256:11ea8172056196a245f813ef95384416fe1780027058fdd1e87bc7033665d37d\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000302\",\"scenario\":\"contract edit without apply\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:320024b39e58839af41899e2ab06e33b566a46cef5aecd3a106b17a914560768\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000303\",\"confirmationEventId\":\"sha256:bee13ad63d251f1e1b3d889a52ef0b408ad7fd327f166c01b79849d66ea51fef\",\"domain\":\"engineering-integration\",\"iteration\":3,\"memoryVersionId\":\"sha256:300bf04664ae0f12d9f06ec1cf0b0010cdfb01fb4b01d1d298f94b80df23d274\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000303\",\"scenario\":\"apply config only\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:e2d9153d9ef3e32610e4ee0337643bbb045adb76f304605aee5c92d365f11a72\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000304\",\"confirmationEventId\":\"sha256:39119b507b13d9102562c162598acff94d25ea98a889f150b360cbc8f726b25d\",\"domain\":\"engineering-integration\",\"iteration\":3,\"memoryVersionId\":\"sha256:f5f1b27485ec34660d1792b3417d82be933999ca82c6ff0187ee179c1cc23ca1\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000304\",\"scenario\":\"atomic config and contract apply\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:8b84c7130d8d60a69e5c6d90d94ea00c993d9ac771b1e1dad49e674bd44e286c\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000305\",\"confirmationEventId\":\"sha256:599be0d96fc4ef55cec5d635afc1f202999ccb30db92f39635b0320cfbfae079\",\"domain\":\"engineering-integration\",\"iteration\":3,\"memoryVersionId\":\"sha256:1a30796eedc7a6a586cdd7a9bfe368004dac96d75a469174ef64532b8ee61178\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000305\",\"scenario\":\"quality policy requires new confirmation\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:949488a4997964a3ee86ba8e7ffb88e4da79366b7760a567fa4ef9b23e199859\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000306\",\"confirmationEventId\":\"sha256:8d17e46677b5a950fafe87e94ec4c3d377cc0b40975cbfa35d445661bc48819e\",\"domain\":\"engineering-integration\",\"iteration\":3,\"memoryVersionId\":\"sha256:5a0a7fd6e533740dfe7fb80fb4dda7684fb87c68c7d4cc13299321cf88fc0146\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000306\",\"scenario\":\"confirmed engineering memory replacement\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:f2d057c93a6e92d67d6f3b4495ed953e4d7eb1ca6aa8d994e423110c122a0b35\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000307\",\"confirmationEventId\":\"sha256:1af7c7a1c5ccad34b7e6dfc78d64282ccd87b964b47e85b264397a133378d16f\",\"domain\":\"engineering-integration\",\"iteration\":3,\"memoryVersionId\":\"sha256:3432bf34bda93dab1e40841f1ac6ad1aaad77e01e42ed76a9c358fc5414ae521\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000307\",\"scenario\":\"generic and unconfirmed memory rejection\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:4b0b26c95d10da39fda08bf5f84ab5fec1cef907c4e36652ac15f71a0f50e353\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000308\",\"confirmationEventId\":\"sha256:d027eb834893bbbbeaa51b77a2b8e359ea66d87f26e3353a92d23d489f5387c1\",\"domain\":\"engineering-integration\",\"iteration\":3,\"memoryVersionId\":\"sha256:8ddcd3bbec1737ab95e525c9d42534658b9273892af34a409e94d75d09d7a20f\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000308\",\"scenario\":\"post-commit crash and same-key retry\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:3e6be2ce0391d4a8541a8e4b8cd0d9886de5879f68b626b79497287ad06dee55\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000309\",\"confirmationEventId\":\"sha256:3c223bf4b6e44e25775fc15eabf1ea81fdea524396ea7be770ef5c8675dbf78d\",\"domain\":\"engineering-integration\",\"iteration\":3,\"memoryVersionId\":\"sha256:4ef384fff79adf510115724a441dbd8ec23f15f399c20caaa064a53abc096083\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000309\",\"scenario\":\"unresolved-side-effect checkpoint rejection\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:20ac83c05bc3532e1e9ecc2d7219e83635d196c6a1037a1f75e683fac737c812\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000310\",\"confirmationEventId\":\"sha256:e568080d4935066b0743c86f7b483a2dbbc7b870ce522da09374a7ab39de99c6\",\"domain\":\"engineering-integration\",\"iteration\":3,\"memoryVersionId\":\"sha256:652dd03b7c821533d7911eaf8c8a79e540500b3189ce306f1ca7fe22661d690e\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000310\",\"scenario\":\"second descendant complete-chain audit\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:130a56ecab77679bdf040f919659c5693143e9a0209610047613a673b61bbcb5\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000401\",\"confirmationEventId\":\"sha256:0ad1d0ca87d8939f20954482f5a7d30045793b2a2359984d313655695cef8e77\",\"domain\":\"engineering-integration\",\"iteration\":4,\"memoryVersionId\":\"sha256:59c916d163ce4b59d8864bf1db21b6f291224ef15df21f4fb7c92b94f4f8b6fa\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000401\",\"scenario\":\"config edit without apply\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:91665e757ee2debbf43fc42f8bf751a02e90858c753399d6a02fcd3578237067\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000402\",\"confirmationEventId\":\"sha256:c6e14c5891fb2d2ec64130c85726eede8e5a0e3fa4258318b388c309dfb96606\",\"domain\":\"engineering-integration\",\"iteration\":4,\"memoryVersionId\":\"sha256:280afcc6647aeb21ede828bb006ceccefc034ad9cc1e75637cf15619e7c4c20f\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000402\",\"scenario\":\"contract edit without apply\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:e41deea763ad6578161331846392446a0f839afb239d783e36ea89eca815b6c6\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000403\",\"confirmationEventId\":\"sha256:9e67d2bf9b6a44bf359db6453d399eac40537dc4e1faf264c24a07d54afddf41\",\"domain\":\"engineering-integration\",\"iteration\":4,\"memoryVersionId\":\"sha256:36de240177edbbfd205c74b2ae3e807159d79c42daaefeb0e51d144c3a6bb2d2\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000403\",\"scenario\":\"apply config only\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:e0560ae285ab7db2955fa6d96b8522e1f3d7cd03479e2a0ecfc54683a9783666\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000404\",\"confirmationEventId\":\"sha256:9d57969f21b7f1a063af98a7f11908f4b3b4dc444e99588b35219679cefa8360\",\"domain\":\"engineering-integration\",\"iteration\":4,\"memoryVersionId\":\"sha256:ac2d0d432c53e70cdb4ffa7fc8df99b1f57f35e4d8e96cce486153e507d636c1\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000404\",\"scenario\":\"atomic config and contract apply\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:b49c7c179dfbd3a047022011efcb326fda3b08e898224163de6a576670f0094d\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000405\",\"confirmationEventId\":\"sha256:64c6fbf9e547488f4cb216ff5ca62a3d562feccaa055e94909eb27959ee95887\",\"domain\":\"engineering-integration\",\"iteration\":4,\"memoryVersionId\":\"sha256:6e00d267b90ae981dfd729cfb8b0fe66af8d609a99ee62d1be5eb941dabd4222\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000405\",\"scenario\":\"quality policy requires new confirmation\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:0e7b09f936ecf578b3370221e1169c448d6c200ede08970ac3c5eb1bc92fca7a\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000406\",\"confirmationEventId\":\"sha256:79420144a7196f46b957b21df93ceb0be9327d81b3a8fa14281e6fd5e3885df3\",\"domain\":\"engineering-integration\",\"iteration\":4,\"memoryVersionId\":\"sha256:b98b3665801d2460eb5d7cb7fb53dcec497b84ad2d48ee69e6d14cbf80b15ac4\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000406\",\"scenario\":\"confirmed engineering memory replacement\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:35e26d7512a130bd6315c1b45712e8b46361a469284a2103386be2420e1009ed\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000407\",\"confirmationEventId\":\"sha256:1980efe9e5d48c7ac6352a882592c569967b6a2c3289e8296e7320b2d3fd2b70\",\"domain\":\"engineering-integration\",\"iteration\":4,\"memoryVersionId\":\"sha256:0c257376362d485bc4df4d85e506bbe0546b2288c41a4f2100146dc51c6854fa\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000407\",\"scenario\":\"generic and unconfirmed memory rejection\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:e83504092b78205edddeec4d730f8ac238f9eb7a61d3eb9e41764f12e7c21be3\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000408\",\"confirmationEventId\":\"sha256:98b65cafe5578a3bf76e2110f0f0e303d9b256489862fbdfccd79435df683d84\",\"domain\":\"engineering-integration\",\"iteration\":4,\"memoryVersionId\":\"sha256:4488f37ddfe49033d8c93835a50e8521d5fa5cc2728f67f2feb3d308d9f0149e\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000408\",\"scenario\":\"post-commit crash and same-key retry\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:467180074b8a1f94eda35e9389ec2f53950e57e4d0ef5302745e878fe09bdf1c\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000409\",\"confirmationEventId\":\"sha256:03e6ef71640d1cc8a63620d56557c817f477cf5b9b7606ab4998c93d2ce208cf\",\"domain\":\"engineering-integration\",\"iteration\":4,\"memoryVersionId\":\"sha256:3766ca4c1ffd316303986e677157358065f7a781446d40ea1692489bd7cf9445\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000409\",\"scenario\":\"unresolved-side-effect checkpoint rejection\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:1dece1541433cb7d747f316ce06d75f8b79c9fc36b8905132edb341eda458242\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000410\",\"confirmationEventId\":\"sha256:73bda0cf0fc939f3b8bba289fd62a29ffc3f17aab55ef421bf0045820348855e\",\"domain\":\"engineering-integration\",\"iteration\":4,\"memoryVersionId\":\"sha256:c53d5588912ae0facc6b1f591e9a157b71158fe52875b7f681942db889c91b32\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000410\",\"scenario\":\"second descendant complete-chain audit\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:8f1a4d59c916719519f57d8ed11dca6192c1a71696cb051669daf77528588e3b\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000501\",\"confirmationEventId\":\"sha256:488f903201eabe6a9e1dc04c72aed13e85757e87d67483bc1d13b481300afbc2\",\"domain\":\"engineering-integration\",\"iteration\":5,\"memoryVersionId\":\"sha256:8eeb1d5acd64791697405e129f0e6388b21078d4c67ef6ba50bb56ff262fcd11\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000501\",\"scenario\":\"config edit without apply\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:9f2c57aac29a146d248d4e4dac447648a89d82c2fe9ad03ec33ac245daa065ed\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000502\",\"confirmationEventId\":\"sha256:859c2b6df5920a6b3ced180845feb5cce4ee521ba5f2d2d7287276ae40baab6f\",\"domain\":\"engineering-integration\",\"iteration\":5,\"memoryVersionId\":\"sha256:4b3859e6ef760d33f40bee7ab25efca4b5ed1437ad671ae1d41ed9d20222d1a7\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000502\",\"scenario\":\"contract edit without apply\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:80f427967442e40d6e3f344d729bfd4b1db203bf7694e3e44d26a05d2e6be512\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000503\",\"confirmationEventId\":\"sha256:f1e299d776f3942abda70b96d5821b74e9384ff39fa99494fe076fa55c81c834\",\"domain\":\"engineering-integration\",\"iteration\":5,\"memoryVersionId\":\"sha256:790d0606e00328d3318c32875cfb056d60009f2b10938e0eb88c4c69bd7f7975\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000503\",\"scenario\":\"apply config only\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:1531dff6178556bc49f071134ddf4cc1406f8fc81b438695c49538a697c7fc8f\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000504\",\"confirmationEventId\":\"sha256:4fe15b86d8f124c19c2ed2da4fd48d5df8e645832d67ceacff534bfb7e9a876b\",\"domain\":\"engineering-integration\",\"iteration\":5,\"memoryVersionId\":\"sha256:94ef127638fc81787817db2ba5a4cfb684c5f9a396c95ac3e5e902f17314960d\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000504\",\"scenario\":\"atomic config and contract apply\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:a8fc3c8684d5891d86650ae863ffbf16dddbaa9b4ea55f204247b9ac50b690af\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000505\",\"confirmationEventId\":\"sha256:3568aab5894896242f6fffb89b518a6a6ebec7813a5ae86164755d71b87d5340\",\"domain\":\"engineering-integration\",\"iteration\":5,\"memoryVersionId\":\"sha256:17f50fc40ff07de613e187cb0b9c5a15f492b884a7e84f491bc4bcbe25078b53\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000505\",\"scenario\":\"quality policy requires new confirmation\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:453a7fbb2f21dcc4f6f2a4cea3c3b08ee0bd4143de60061cf9a895795f6b7456\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000506\",\"confirmationEventId\":\"sha256:0f7a5cad11feb31fe435c1737017e5d394e9b3897b5606c6c04640e86c7bd124\",\"domain\":\"engineering-integration\",\"iteration\":5,\"memoryVersionId\":\"sha256:558d0a54acfbab19878b95d3bb81a543f2e03d90f9a2816dafb97d90d7a58c79\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000506\",\"scenario\":\"confirmed engineering memory replacement\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:7baaf7dc8caf9098fcfe761002d7e37fd84162ca8a767e91644a683751f0975c\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000507\",\"confirmationEventId\":\"sha256:66bd4889673a5791e7b58319a21f0a669a3f598c9e10563717564a96328a7e31\",\"domain\":\"engineering-integration\",\"iteration\":5,\"memoryVersionId\":\"sha256:dc46b42bac3d5ff26534c9e21756028ac45e4435ba2929182e899473d4575b04\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000507\",\"scenario\":\"generic and unconfirmed memory rejection\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:18d50f5ae3a15581a7b1f9cf52c90c963d9dc69c3f66e76b831cf65112c860b1\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000508\",\"confirmationEventId\":\"sha256:95d45239f345054e7aae0242c8d70dde69bfc5fd2f3384500dd069cb34f163c7\",\"domain\":\"engineering-integration\",\"iteration\":5,\"memoryVersionId\":\"sha256:3f144c2431db885753eb6f49e0f67d72fc2923f24ff8c2408fb9303bfcff612f\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000508\",\"scenario\":\"post-commit crash and same-key retry\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:2717e9f2abaf6bb0d68cd0018a9dae3f42540484bb7a2c60a7d9ee55413fc6bc\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000509\",\"confirmationEventId\":\"sha256:2da5cd021683c4ce1941cf064ee9b6ff6c4379610cb22b70d03723cb08efa1e3\",\"domain\":\"engineering-integration\",\"iteration\":5,\"memoryVersionId\":\"sha256:6bb9effae17dd4b952083aa373b9c12dad57f744226d4972aadbfbe3ce0b453e\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000509\",\"scenario\":\"unresolved-side-effect checkpoint rejection\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:56c63356ef7110f1ba3199b687c363d4364eabf0d81e164abd3d450603fe1834\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000510\",\"confirmationEventId\":\"sha256:45a73ed040559563c3eb0e8610838e5f726c4aa86883f4605922de0a54d5d51f\",\"domain\":\"engineering-integration\",\"iteration\":5,\"memoryVersionId\":\"sha256:4176c96bc9c1e0838a1bdcfef8fe262f318e29e7d22cce0d910f6841094c5425\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000510\",\"scenario\":\"second descendant complete-chain audit\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:dbc9d7db8576c97e4c794bce80d58c9289f1d741d2e75c46255f909fc492aaf0\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000601\",\"confirmationEventId\":\"sha256:5b02fc150e391c61ed68a9647adb026e4cb03f88b09c934e10ed34acbea5767e\",\"domain\":\"engineering-integration\",\"iteration\":6,\"memoryVersionId\":\"sha256:b697d880f8cf99da1700f6ac01171e17f860fc6d58b2ec6b835039010e88873f\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000601\",\"scenario\":\"config edit without apply\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:778fd382a48f03c54e78ccfd9d3bac13939167c8c97e6150d46c31733be92473\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000602\",\"confirmationEventId\":\"sha256:a330118d5d3f4b61f501b6cc55d2da6b27e5ae1056f437f289289ce1ea5a6ea0\",\"domain\":\"engineering-integration\",\"iteration\":6,\"memoryVersionId\":\"sha256:91a602fffd0293c359941ab4b060fd102baa8c07bbde3c506a70be1a51252b06\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000602\",\"scenario\":\"contract edit without apply\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:be6f340d70c7ea4ba75f09732ee0f30f3dbe8ee886b07c6f38c06d9b0c323949\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000603\",\"confirmationEventId\":\"sha256:3469b3461492bc96ec1572cc078ddbeefd870e17fa153d97076236a8e0c98893\",\"domain\":\"engineering-integration\",\"iteration\":6,\"memoryVersionId\":\"sha256:70fefda722649eb5c03037a38ae590b8e33471e4889cfa6af0cf970234083e7b\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000603\",\"scenario\":\"apply config only\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:b7c629ea62aede709421a06e0cf6da7c80c12752a1bde08055740e8aaa159165\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000604\",\"confirmationEventId\":\"sha256:8360d09d53b66f1c33200787f65223e441fc1921dbac6bf8eacc5f2599d82296\",\"domain\":\"engineering-integration\",\"iteration\":6,\"memoryVersionId\":\"sha256:ba1e8b51a5b63c0846ee03045d48747a0575d286ff3ae40f912c78f345a32702\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000604\",\"scenario\":\"atomic config and contract apply\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:d1ade4f70def2dbb1cbd29a56145682053243e244cf1ee80787b8097b99a3bff\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000605\",\"confirmationEventId\":\"sha256:8212edca647455f005de3dd748cc3853798805a63f2d1b84439ad36ed438d06d\",\"domain\":\"engineering-integration\",\"iteration\":6,\"memoryVersionId\":\"sha256:0648377704648230aa66a537b0e2fbe0858878533f60175f5e369525995e7261\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000605\",\"scenario\":\"quality policy requires new confirmation\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:bc2cf0bc96e9832d3addd82bdc25c7524387032891e8be25d03e5217e6223e62\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000606\",\"confirmationEventId\":\"sha256:0a0c02f4e587b2304b432cfa2ff7d2f611d7b73909688dcd558a826bd4df3e67\",\"domain\":\"engineering-integration\",\"iteration\":6,\"memoryVersionId\":\"sha256:d3407b5168a13ad9c78c6f48b42721afa3e19a8fb3790dae08e91410ecbdabd9\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000606\",\"scenario\":\"confirmed engineering memory replacement\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:03bc3c4983c956beb43a47ecb190a8578b7b4fdd1f80aec3ba7f137ced2448fe\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000607\",\"confirmationEventId\":\"sha256:815521119ecdf5d872d7414dd914cc9903e7bdaf8abc7243fa3fa64e8cc5b86e\",\"domain\":\"engineering-integration\",\"iteration\":6,\"memoryVersionId\":\"sha256:69d4220c9b4085618b369e6c403e90c48e3de60060bcd3cc155b811f5021dcc6\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000607\",\"scenario\":\"generic and unconfirmed memory rejection\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:2ac63cfbeba368325deb039ccc243559b2a7cd9256741f7d2302a7831743dec5\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000608\",\"confirmationEventId\":\"sha256:8ca6e4bb9247f6114f6d752cad8559ae24c2967fad63865a4e6544c874d7d13c\",\"domain\":\"engineering-integration\",\"iteration\":6,\"memoryVersionId\":\"sha256:e15fc7104917e7e89595e88794cc63929d103dbd782c8f89a646b2edf3d0e85a\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000608\",\"scenario\":\"post-commit crash and same-key retry\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:cf022f87e30e70268bb2134e1d304e6c43cc5e2790c9e0e10615dde557afc94f\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000609\",\"confirmationEventId\":\"sha256:77f12dbfd93453bcb5c82568f853a6093107384ddfd29f5e6f4b3be0c71f0f7b\",\"domain\":\"engineering-integration\",\"iteration\":6,\"memoryVersionId\":\"sha256:41ab0eeffba088710c1d9851ee3238fbb0aea43364fd9390c45000b42f8d5d21\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000609\",\"scenario\":\"unresolved-side-effect checkpoint rejection\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:b3d361497ef0601c1c13c5d16e3e073f3efdb481113b7039f9d91cf103bc7748\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000610\",\"confirmationEventId\":\"sha256:bb70b84c3acea0468fcc87c550f8095d4e186683de07af4a2d67c75a1c9ae061\",\"domain\":\"engineering-integration\",\"iteration\":6,\"memoryVersionId\":\"sha256:a59fea629d239356e5111442b7e0251b3c194ba47ac6ec6a29668f22b6549b4e\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000610\",\"scenario\":\"second descendant complete-chain audit\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:e037b6ecbfdb85a9ebc7f01d3bc1d46fdf3e946fae4a3fd26ba659296d2f5f37\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000701\",\"confirmationEventId\":\"sha256:5b1ae3c1579af45dfd066c8af9f73d0629a49d86d07dd14d34dfe61d81443bf6\",\"domain\":\"engineering-integration\",\"iteration\":7,\"memoryVersionId\":\"sha256:ca0a26a21ac37e1ac0bc9f1c5c045102d1e3d2042ead5d7da13585916003a6a7\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000701\",\"scenario\":\"config edit without apply\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:0d06a02fb516a57d7a21a6e3cbab47ba50080b33665c79804d0b3e787c0bb729\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000702\",\"confirmationEventId\":\"sha256:2af513d33445427fe591d93870d9526b782e9f2cbf1551e488809ffbad3c91f2\",\"domain\":\"engineering-integration\",\"iteration\":7,\"memoryVersionId\":\"sha256:46808bf29e0762d3b50e6913b8895f646698350bce13b4a18d9a46d8cbe3ad45\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000702\",\"scenario\":\"contract edit without apply\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:9e848e81456b54381d06b88284de59007a82252cf3f99b1af69c29b57da123e9\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000703\",\"confirmationEventId\":\"sha256:3b54ee4a8274fa0fd3e9f5dab775a78ce9a49193e646ca88747fd566cf055813\",\"domain\":\"engineering-integration\",\"iteration\":7,\"memoryVersionId\":\"sha256:29877e1a8b569b99d4fa03e41d82b3d620a49894e653bd0cf6dd5ca3daf17db8\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000703\",\"scenario\":\"apply config only\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:9bbab50d1576ba481a24e7ace3ade5e6f5907bac2eebe42ba508cd0aa71c6068\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000704\",\"confirmationEventId\":\"sha256:be5d7d026969d3511d38cab9fa4559c81079f95ab2a3f2fff56a930b3a04c7b2\",\"domain\":\"engineering-integration\",\"iteration\":7,\"memoryVersionId\":\"sha256:fd770dbb69598438b6d954a86ef5d9ff3fd1765f14f0f65cd341863f230e72a1\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000704\",\"scenario\":\"atomic config and contract apply\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:8c50292b3857a956c36b62152158388b733de68b6c94f1c4c109cd0c7675effc\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000705\",\"confirmationEventId\":\"sha256:dc21cd5a0a2d614dbcb18de893402938dce31e2cd75bcaafdf28dcbc3a2220a8\",\"domain\":\"engineering-integration\",\"iteration\":7,\"memoryVersionId\":\"sha256:19aeb6a1d6495b0062686f5fba53583b45c4270dbad7fb6e2ca8bcb20c984208\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000705\",\"scenario\":\"quality policy requires new confirmation\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:3e5da9d385604b5de1995775212b5b6cdd9a0ee7d921ca34b8835b01f0adbdca\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000706\",\"confirmationEventId\":\"sha256:bb461cde13995dd5c5815f250627b0b3bbdf158e2ec17a502ae184ad6ba67cb7\",\"domain\":\"engineering-integration\",\"iteration\":7,\"memoryVersionId\":\"sha256:db2d6da47a88bafc43d9bd5beb2210703a145750640d04d0b906d5a0c26397b3\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000706\",\"scenario\":\"confirmed engineering memory replacement\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:a575519d400235dd906f178ba3a3464082b02b82cbc4f1bf5b8c2db6da64cef3\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000707\",\"confirmationEventId\":\"sha256:1c799995ee0a06e34ef87db81a34d2236d5e0a8c41e3403b8d807b20a1d8959d\",\"domain\":\"engineering-integration\",\"iteration\":7,\"memoryVersionId\":\"sha256:c6958c0a5b6a8aec517d72b082e697c114cf8e5de3f36c285724894c989b0896\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000707\",\"scenario\":\"generic and unconfirmed memory rejection\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:0606afc5390faa02dec1ec19e44a6d8faef3e731fab4d672bcca9ee8650e5a81\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000708\",\"confirmationEventId\":\"sha256:09429c3e0cf6380b0dc0e584bdca15d1c30ca3c951fa22a8797331b37afea18f\",\"domain\":\"engineering-integration\",\"iteration\":7,\"memoryVersionId\":\"sha256:b254ce111e195605d1f3703b534ca2fb6c06333926bafecc92b0a1667fae058e\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000708\",\"scenario\":\"post-commit crash and same-key retry\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:4f00d5ae0d6394005ca3a01a1743a71b3945083f98e49fccff72a0ed00f0a542\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000709\",\"confirmationEventId\":\"sha256:208c339fe341856169fbf17610419886fbbb40de77a5342c1dc76f18bac4ecff\",\"domain\":\"engineering-integration\",\"iteration\":7,\"memoryVersionId\":\"sha256:babe5829a9f6d510970b0d7dcddccd104eb7f8e9f9a8293da77b2822b753a0c3\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000709\",\"scenario\":\"unresolved-side-effect checkpoint rejection\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:a5c20a91965ef299980809796fe6cf7ec24b03c127410c622ccc88c0165ad486\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000710\",\"confirmationEventId\":\"sha256:db96bd61c9dda8a4d2815ea76258ed0c2803a0f221a4dba7148c31ae38f5208f\",\"domain\":\"engineering-integration\",\"iteration\":7,\"memoryVersionId\":\"sha256:dc8e07b37c8fea18093f5b6ccc961fe7dc80e43484b6f5946d9228a2ffc7f517\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000710\",\"scenario\":\"second descendant complete-chain audit\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:691d1c9b9db8c3091d5d00b8c0a674bfaf41c6cd7852f3b53984b55fbd57dec1\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000801\",\"confirmationEventId\":\"sha256:4b708b1599f8f789de7cb362922b254bb73a3f8e8c6705790a1ce40869e1c97f\",\"domain\":\"engineering-integration\",\"iteration\":8,\"memoryVersionId\":\"sha256:35a70b1fd7525459982adedc19fb094d408906caaca25a0f60f79e00be64a880\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000801\",\"scenario\":\"config edit without apply\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:0d4ee021690122f930ab30cfcb6289a629b05f24f2d8c92d10cc51b57fa45c46\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000802\",\"confirmationEventId\":\"sha256:a1c2e3ee99d669ac813ed556e18cbe522cc7059ed536005750bc200e7d52176a\",\"domain\":\"engineering-integration\",\"iteration\":8,\"memoryVersionId\":\"sha256:dd4697ced9e210d521b48e1885710a46fbb1d8045e98ce77315d219d11975831\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000802\",\"scenario\":\"contract edit without apply\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:553dd69c121d05c19a54e656e12bce2ad83b39169b4f344c02c26777824bcb9f\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000803\",\"confirmationEventId\":\"sha256:7f38d66f96dbd2e6acafe60165cbf6c77b87fd5b94c3eea4d1991c8d2998c8f4\",\"domain\":\"engineering-integration\",\"iteration\":8,\"memoryVersionId\":\"sha256:75ae66d6090a02fc2dd413f6d589d5f330326808ece93ed25f06cb6219b8363f\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000803\",\"scenario\":\"apply config only\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:06abb89c35033fb8490bc9ae18921abb9134a2e8413721828d5be1a3289af405\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000804\",\"confirmationEventId\":\"sha256:895ed7f983bb2afed6e3deb261205a9f2a0396f57fa82f13fa78f4c298f425e8\",\"domain\":\"engineering-integration\",\"iteration\":8,\"memoryVersionId\":\"sha256:0f83860daefa3acd0587737ac082b9e52042bb168ad841c63e6b92c5a4f39c73\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000804\",\"scenario\":\"atomic config and contract apply\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:3d626693bf661cfb4c53d06fdeb94eb71eb49263d0c913c0430efb9fc0703b4e\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000805\",\"confirmationEventId\":\"sha256:0b1bb068b82f4f3a7b705d7f3125e86d4edde3995a538c35674290bd3d9bd80e\",\"domain\":\"engineering-integration\",\"iteration\":8,\"memoryVersionId\":\"sha256:2b510efbebe5c6f54625c3a9342b32351bf7d826a7bbfbccc8e2bf0071060c5c\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000805\",\"scenario\":\"quality policy requires new confirmation\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:7d5e589afb4f838f35634a8ca5470cbf2dee6cb4bf1f34fac3857e68e3302524\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000806\",\"confirmationEventId\":\"sha256:7a425041e4ea04bcca7bcdd1ced3a840c26b8100d7c8339e2e0f23db0b043624\",\"domain\":\"engineering-integration\",\"iteration\":8,\"memoryVersionId\":\"sha256:d6bafb66445328fe98072f12f3a9b191028dd1603e2cba7d99d9aa83d66e857f\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000806\",\"scenario\":\"confirmed engineering memory replacement\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:5b1bc4e1a3524cb3de74f95ede6bcef5c6716a873111b0ed9eedc63727b3cbdb\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000807\",\"confirmationEventId\":\"sha256:5311d26e79119d51e1ee217f78c02376eb975fde274d1b044dc27f034d29f9a3\",\"domain\":\"engineering-integration\",\"iteration\":8,\"memoryVersionId\":\"sha256:a9d5788b700864ea258e2da50d2709f1c30425615b49394255c4d738d3cead6b\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000807\",\"scenario\":\"generic and unconfirmed memory rejection\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:e002c83290b127fa36caeb9c39bfd93c6f5bcef8b3ecf2b7794217620345d021\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000808\",\"confirmationEventId\":\"sha256:d98722c0f8aa37da6b564a5dbdf1eb92b9f318e19d00afda8a1e92a24a9bfd7f\",\"domain\":\"engineering-integration\",\"iteration\":8,\"memoryVersionId\":\"sha256:eb9fd50917bafd8292a4885ffeed7a472846c38df04b2d4ad09e1def38040238\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000808\",\"scenario\":\"post-commit crash and same-key retry\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:ab1bdf4368ad0126a3289122583bb2fa4694d85786da4af738d1bf096354dfce\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000809\",\"confirmationEventId\":\"sha256:d665b06554a8ddf285be8edb7da7078a6c6a04643d0da433c627098c0f21d586\",\"domain\":\"engineering-integration\",\"iteration\":8,\"memoryVersionId\":\"sha256:6956d9fb654713ee7232069e00e2558a4ef4a0dd7b3314bc9c4314fef53435c3\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000809\",\"scenario\":\"unresolved-side-effect checkpoint rejection\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:2139c9c9aa50394368cff7e44224b3ca7d6c9783865d92898699a68ebf1cc21b\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000810\",\"confirmationEventId\":\"sha256:bae7fef860af70260dfcdb526a0a0b609f86bf0213dd68b1e0b4de2a098d0f50\",\"domain\":\"engineering-integration\",\"iteration\":8,\"memoryVersionId\":\"sha256:9212a378641170e367c066935da5b020a3fbb952ddf49d79f0d183704bf51e24\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000810\",\"scenario\":\"second descendant complete-chain audit\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:fe1e3dd6aca3f6e8bff1465ae49bbdbdc6458be01203eaf7882b9dcce5b9369c\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000901\",\"confirmationEventId\":\"sha256:98175fbc46b8b8091853eeaf3f02745d7561039f71e86293949327318e1ce017\",\"domain\":\"engineering-integration\",\"iteration\":9,\"memoryVersionId\":\"sha256:5cd364eb3d1a3294c55386740458e855767287d791bf3d6f82da5adfe08e8340\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000901\",\"scenario\":\"config edit without apply\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:742de6c641c6b1563f8d224eaf94e8c3439d819cf3210fbb5bc0fddf40a753f9\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000902\",\"confirmationEventId\":\"sha256:7dbe9d063f1fe16466f712dbc0bdb80cc910b805ef4fc598155da9d05a13b583\",\"domain\":\"engineering-integration\",\"iteration\":9,\"memoryVersionId\":\"sha256:0e08e381dc1ec9556652a75e141c74ea376314a963f1b2eb6495ad37e13319c1\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000902\",\"scenario\":\"contract edit without apply\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:338c7cc0cf28e20a524f421ae26cae44ef534930c705f3ac672d892d5502322e\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000903\",\"confirmationEventId\":\"sha256:2b06d867bd5aa11039538af67f040c2a0f3be19d48c0dcf73d45c0236b593d4c\",\"domain\":\"engineering-integration\",\"iteration\":9,\"memoryVersionId\":\"sha256:3925b2298a259ff4b1f9d040520e04fc6bacf54c18f67e758fe2432fb9cd02eb\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000903\",\"scenario\":\"apply config only\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:aab886fb4b1cba59a04ab4b33afe9c1b153cc0c1f55c5b10ba1784333450d60a\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000904\",\"confirmationEventId\":\"sha256:fd0a9b0596b280df295e7610687596fc30678c720e42050c758fd7ee079a0ff0\",\"domain\":\"engineering-integration\",\"iteration\":9,\"memoryVersionId\":\"sha256:4b8bb0e6043e437cacce4ef29746d46bf84e6dd5bc810c3472c1b14ba9386bf8\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000904\",\"scenario\":\"atomic config and contract apply\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:d29bcf26d9bcdfce80c283f199d22d9483bf1814e85729d15c44e2458fe9308f\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000905\",\"confirmationEventId\":\"sha256:770ba6380de88d9b48aeb52f3c3c0e592f98aa0317566cc5411802d235a1dde1\",\"domain\":\"engineering-integration\",\"iteration\":9,\"memoryVersionId\":\"sha256:6a9e6072e4af026913f479777dc9813c996cc530d336fa07f705f5e1d90bb119\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000905\",\"scenario\":\"quality policy requires new confirmation\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:050554177b18db106d61e89b90eaa03507d10c835a078c10b5a9f68cb24588dc\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000906\",\"confirmationEventId\":\"sha256:35d32a5a4b48d5e897ab695435100435422a29f6408188c6fa68eb7d7f169819\",\"domain\":\"engineering-integration\",\"iteration\":9,\"memoryVersionId\":\"sha256:188d527e80a2402e8af94447f6085234261247bec2f066dc1c69c11dc4daa06e\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000906\",\"scenario\":\"confirmed engineering memory replacement\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:7bb7cc52da25d72492a7da12280896a7001eb30f3225fb7003a68c247a3d3a42\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000907\",\"confirmationEventId\":\"sha256:d36ea36a0e3aee0b50aaae46034dc17df24a2466c2a82ccc4d41a7298c3801a7\",\"domain\":\"engineering-integration\",\"iteration\":9,\"memoryVersionId\":\"sha256:610b34b1ccfb5deea107aaf5168f38f31bba6ed84b15b3d2d6af7a133853f150\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000907\",\"scenario\":\"generic and unconfirmed memory rejection\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:d082e47322791a8a34b25f027edffc5507f1c153a5bc746f8ab7be481a471a8f\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000908\",\"confirmationEventId\":\"sha256:18961ac219e678d64f01b9b41000cf7f3207781b3c77de150b4919c055235d73\",\"domain\":\"engineering-integration\",\"iteration\":9,\"memoryVersionId\":\"sha256:15653c910dd48b794ec8d14f00a739e460bbd41a9cd477fec9fa9094dfd52890\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000908\",\"scenario\":\"post-commit crash and same-key retry\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:8f4e83baedfaf63a4c06cfbe193f5bc65cbd3599c3d8b5836d1ccf08388a3ee4\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000909\",\"confirmationEventId\":\"sha256:7b607b9e00b40b3be0e0a9e4fe6c62e85a8e53d4dea57ade0cb36eb077e4d0e1\",\"domain\":\"engineering-integration\",\"iteration\":9,\"memoryVersionId\":\"sha256:6d439a1dee0852b0a5877975218bb0320951e71104fa21cf684a3f24c063a760\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000909\",\"scenario\":\"unresolved-side-effect checkpoint rejection\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:574472aac5e3fd58b5036d3886157fd274707326f12e492681f409d7d4c8443d\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000000910\",\"confirmationEventId\":\"sha256:d13da9ec63b3198d89478ec807588034759da3b927c28a0487067aeccbcabcf8\",\"domain\":\"engineering-integration\",\"iteration\":9,\"memoryVersionId\":\"sha256:a60947d0a1358480aaf22074bce2be371372136e854ad73eee9ca2a6677cf590\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000000910\",\"scenario\":\"second descendant complete-chain audit\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:af002430c5ddf63710937d4dab74b8357b1d63176f2747ef4c9c1b874e5d5722\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000001001\",\"confirmationEventId\":\"sha256:1931049ff9d60bba329effce2ee62f0d99ff42e63acaaa957939f559200ca920\",\"domain\":\"engineering-integration\",\"iteration\":10,\"memoryVersionId\":\"sha256:e276f731a19b9d371b771259ca6e0873b705c87343cb83542b02fda4c13dc4da\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000001001\",\"scenario\":\"config edit without apply\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:b9151bb496f8bb711288335b330159fc8d32007689a47bafd25140c0d2af953e\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000001002\",\"confirmationEventId\":\"sha256:45ab31e26f832fbc4db7d6f7f93e2a31a636634fceb8816fe83079b2fd04ee0a\",\"domain\":\"engineering-integration\",\"iteration\":10,\"memoryVersionId\":\"sha256:c00d3854bac7e78f095a387c7b6a7643c87a80f036217fa933491368e28f228c\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000001002\",\"scenario\":\"contract edit without apply\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:b878e3f2b4c0c2aa90207d11430d46cb45a7fbfbbb8bedbd30e929da874fca71\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000001003\",\"confirmationEventId\":\"sha256:45758654488039284e7803905f5bc469e43cb9bc20ac6b37c61eb368d250dae3\",\"domain\":\"engineering-integration\",\"iteration\":10,\"memoryVersionId\":\"sha256:7a5998a602829978a25d24bbad497157b98af359ea4ca557f08c2e4f70bcd437\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000001003\",\"scenario\":\"apply config only\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:99db6691887f6aa533f4ddddc42a619377ba3b6581788561ca2e2197c757f2f4\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000001004\",\"confirmationEventId\":\"sha256:ab986fbb3df49470001e44415ff01344fd6bd07bbc40a45cd11a59a6803d63e8\",\"domain\":\"engineering-integration\",\"iteration\":10,\"memoryVersionId\":\"sha256:c95f104529abb16ae7b2feb847760124fdef9a31c604a237e10aec4951c61ce2\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000001004\",\"scenario\":\"atomic config and contract apply\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:3beff86cf9703143ff08ce433bb955bc23eaa5c8d53063352d78e86b2ebdaae1\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000001005\",\"confirmationEventId\":\"sha256:01441b12b7df5fd7bf5822e5f89649b778e71be10e980cb9d93f4c939b3680c5\",\"domain\":\"engineering-integration\",\"iteration\":10,\"memoryVersionId\":\"sha256:3fe7d0e071236709b6abed3f8deba4306d8ae44a70d2fab65415a0d65585acb1\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000001005\",\"scenario\":\"quality policy requires new confirmation\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:afa8e8dd1be6ad307ab3c0e81923e6568da8bad1c62b4ee839450642c7137d3e\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000001006\",\"confirmationEventId\":\"sha256:6b8f4faf264b21d05bf4594ac236224ebf313d6871be4e7d67f4fa6889e6c8e1\",\"domain\":\"engineering-integration\",\"iteration\":10,\"memoryVersionId\":\"sha256:c3bfdb41160675ee0090dd7868022bd6bcda1d215adbbd2bf98eca44371379ff\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000001006\",\"scenario\":\"confirmed engineering memory replacement\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:68250628bd5fc3c947e268b32b676f129216996727e9dc97ac98ef2f0fcaf1df\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000001007\",\"confirmationEventId\":\"sha256:81028f7f57637640fa220755cf1e9a2bd50e99fec7f6e4dee1f95ce690dd2c8c\",\"domain\":\"engineering-integration\",\"iteration\":10,\"memoryVersionId\":\"sha256:4ada28b0c3312b1108e6176490cb55b148b5b7ac176ced0cdd9ec865a2d1cfcd\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000001007\",\"scenario\":\"generic and unconfirmed memory rejection\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:5985146158e93d25e9b0118238159645fe14f69d9328f3925c5ad19a462fb58a\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000001008\",\"confirmationEventId\":\"sha256:e0f8b8bb029db296a1cc2d380f28bf4404c94afe49e5dda6bb990a666d2e2faa\",\"domain\":\"engineering-integration\",\"iteration\":10,\"memoryVersionId\":\"sha256:111d473d2131de1240c575e4c61629488c2fd4d25e5bcad0520beefc057f7309\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000001008\",\"scenario\":\"post-commit crash and same-key retry\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:b32cfb2280df50b3ab64605941405dde9c3078253fc3c42c463a985008989d41\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000001009\",\"confirmationEventId\":\"sha256:f03921ad30d019f048335c1a6a9948b7b31dd1a0dc8a5dc7463aa2d7fbf6c567\",\"domain\":\"engineering-integration\",\"iteration\":10,\"memoryVersionId\":\"sha256:93ecdf7e7c76b1c1c0b970421ecd02f4ecc4936d19beb792b29faa660a5a3f9a\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000001009\",\"scenario\":\"unresolved-side-effect checkpoint rejection\",\"status\":\"design-approved\"},{\"bootstrapManifestId\":\"sha256:a6d30bb0e5c51b7fcca46530dd278c7159511a7d32cf64f731044eae1ea76be2\",\"bootstrapRunId\":\"00000000-0000-4000-8000-900000001010\",\"confirmationEventId\":\"sha256:97f356c9b549a5ea2e13dba048e679ef6e76be2b5d901fc6c90c93be97573112\",\"domain\":\"engineering-integration\",\"iteration\":10,\"memoryVersionId\":\"sha256:b017346ed4c32b102aaf05937fd962e7f6f11233b7551d12d1e9a05e959638fa\",\"passed\":true,\"r1ParentRunId\":null,\"r1RunId\":\"00000000-0000-4000-8000-000000001010\",\"scenario\":\"second descendant complete-chain audit\",\"status\":\"design-approved\"}]"
+    },
+    {
+      "name": "persisted applied quality-policy confirmation",
+      "passed": true,
+      "detail": "[{\"childRootAuditValid\":true,\"childRunId\":\"dfda379e-b3a5-472a-8996-bea24873081c\",\"confirmationEventId\":\"sha256:ce0f503ada39319148595b2787bba0fefe7cdcc9e5352f5aea195e468e1bce03\",\"confirmationRunId\":\"00000000-0000-4000-8000-000000000105\",\"iteration\":1,\"passed\":true,\"qualityPolicyVersionId\":\"sha256:e22e91fe8e5d54079fe000e3eed889347b78eb487b1a906fa5bf5df98d7d27b9\",\"scenario\":\"quality policy requires new confirmation\"},{\"childRootAuditValid\":true,\"childRunId\":\"05d1b926-a1aa-4b2c-85e7-6ce81136eca6\",\"confirmationEventId\":\"sha256:2d30c384134ca048e0d28c14e56fce1d7fe1184e50a6d8cf87ac2894e5129871\",\"confirmationRunId\":\"00000000-0000-4000-8000-000000000205\",\"iteration\":2,\"passed\":true,\"qualityPolicyVersionId\":\"sha256:e6a887168c0a3ff6f125c3d3c174126f29b56f5d0d174ab3ba57a331d39d6cbb\",\"scenario\":\"quality policy requires new confirmation\"},{\"childRootAuditValid\":true,\"childRunId\":\"886ddb75-93d9-49f9-8254-63d282315117\",\"confirmationEventId\":\"sha256:8269478f9b43847c624eba34595d7bc38fb9fac6a9e5ffa52d589cb7fea3a656\",\"confirmationRunId\":\"00000000-0000-4000-8000-000000000305\",\"iteration\":3,\"passed\":true,\"qualityPolicyVersionId\":\"sha256:386f1b17b872b07816651499886dc99ba619d7a820ef0249d01e5701d053f214\",\"scenario\":\"quality policy requires new confirmation\"},{\"childRootAuditValid\":true,\"childRunId\":\"52d7a8b6-f7b2-4eb9-8972-42893e92c0d7\",\"confirmationEventId\":\"sha256:8e71b110069a2de8a4060778ea8679944d13bd3db26dd51d79fd9fcd184f410e\",\"confirmationRunId\":\"00000000-0000-4000-8000-000000000405\",\"iteration\":4,\"passed\":true,\"qualityPolicyVersionId\":\"sha256:35ff35a9a1533df5fb1ba37b95c5dcb9940ee7d7a073e9af5f05c5a29a95ab94\",\"scenario\":\"quality policy requires new confirmation\"},{\"childRootAuditValid\":true,\"childRunId\":\"0e88b9a7-536c-44ce-a1b1-0708054b1ef1\",\"confirmationEventId\":\"sha256:3a51bc886a9f8217d708fa14701d385e1486e01d45c5ef8b0d0dab0e9f9662df\",\"confirmationRunId\":\"00000000-0000-4000-8000-000000000505\",\"iteration\":5,\"passed\":true,\"qualityPolicyVersionId\":\"sha256:3a1241d89fc3dea6f8f5f6b54094716affc9f1c1395634f5ddecb63c5e8d67a9\",\"scenario\":\"quality policy requires new confirmation\"},{\"childRootAuditValid\":true,\"childRunId\":\"9b9680d2-fdd7-466a-b8fd-2a14790a81c7\",\"confirmationEventId\":\"sha256:762600bcd2f975ccab601657c9a215c143acf9371c944ba763498c3c54a196e7\",\"confirmationRunId\":\"00000000-0000-4000-8000-000000000605\",\"iteration\":6,\"passed\":true,\"qualityPolicyVersionId\":\"sha256:051552f4b408318ec1399ab41351b18e06d8aab07df5c89da95b8e899be51d13\",\"scenario\":\"quality policy requires new confirmation\"},{\"childRootAuditValid\":true,\"childRunId\":\"5b79c8d6-18ee-4097-b8d9-f8126f0b735a\",\"confirmationEventId\":\"sha256:7db406277ed9a1ac0dbda583caad3ced96840588d634467865c56fece104b893\",\"confirmationRunId\":\"00000000-0000-4000-8000-000000000705\",\"iteration\":7,\"passed\":true,\"qualityPolicyVersionId\":\"sha256:603b2f21fd0bf958174dcd785035623e49c576637a6505168c1352b00b5a5d62\",\"scenario\":\"quality policy requires new confirmation\"},{\"childRootAuditValid\":true,\"childRunId\":\"e121fbfe-02e8-404c-8bb2-c71874447ce3\",\"confirmationEventId\":\"sha256:bb371912f65935a055dc2a0baef2b0034a03e31703d70f1e30de083fd368673c\",\"confirmationRunId\":\"00000000-0000-4000-8000-000000000805\",\"iteration\":8,\"passed\":true,\"qualityPolicyVersionId\":\"sha256:cb6be30418bb237afea7010a47926cc2cf2f8978829bfd5b2cd4dd80222dee6e\",\"scenario\":\"quality policy requires new confirmation\"},{\"childRootAuditValid\":true,\"childRunId\":\"cb65dd41-2c24-4d91-82c3-416ce6979c77\",\"confirmationEventId\":\"sha256:f9b043ab639cb5fa833da01b973726097724d73b61f46f2265775d80d46c0af0\",\"confirmationRunId\":\"00000000-0000-4000-8000-000000000905\",\"iteration\":9,\"passed\":true,\"qualityPolicyVersionId\":\"sha256:6a0ff2a79a719d2a9107ff701ed0f10ba5ec2703be2063962eb5097cae2f6f23\",\"scenario\":\"quality policy requires new confirmation\"},{\"childRootAuditValid\":true,\"childRunId\":\"c88fcab0-ad2e-4e0e-beb3-1ac4dd6b2a61\",\"confirmationEventId\":\"sha256:02c94ea65cdef98dc8c4685f8a506c9c20f7c76661823efb63b572335d599c2a\",\"confirmationRunId\":\"00000000-0000-4000-8000-000000001005\",\"iteration\":10,\"passed\":true,\"qualityPolicyVersionId\":\"sha256:4bc68ad6bb644b127fd3be61163440b3b2f38a1eb8f1f105963d63e175d169f0\",\"scenario\":\"quality policy requires new confirmation\"}]"
+    },
+    {
+      "name": "M1/M2 and R1/R2 lineage",
+      "passed": true,
+      "detail": "{\"m1ManifestId\":\"sha256:e18c16780b0c58f8972913667991b25d25b857ce6788b4a391ca304f30ca7491\",\"m2ManifestId\":\"sha256:b03c946e719d736af151f8c0e873b00a2c953dc99263f6df9f34f14dbb1a35ab\",\"r1RunId\":\"00000000-0000-4000-8000-000000000104\",\"r2RunId\":\"2e09a311-0022-40b8-adbc-5ff3b41f8972\"}"
+    },
+    {
+      "name": "parent edge checkpoint and changed refs",
+      "passed": true,
+      "detail": "{\"changedRefs\":[{\"from\":{\"id\":\"sha256:79f20c7534edf1344a6906bfe54b9a99597e63e07be3da8689b328e7b16d466e\",\"kind\":\"project-config\"},\"to\":{\"id\":\"sha256:b5bff3c659394f63de523ae92fb3c9aba71ffa380a98985a114ff50488a5c51e\",\"kind\":\"project-config\"}},{\"from\":{\"id\":\"sha256:5ab27c4a2cba0c3e2e0fcd17b19b8eb6fa00b5c213a5de6f21c0f0b5708bee50\",\"kind\":\"execution-contract\"},\"to\":{\"id\":\"sha256:0000be5aaa6206724e1b3a735f12a04d1916cb919ce28ae96c9f82c0222891f1\",\"kind\":\"execution-contract\"}}],\"checkpointId\":\"checkpoint-1\",\"parentEdge\":{\"childRunId\":\"2e09a311-0022-40b8-adbc-5ff3b41f8972\",\"parentRunId\":\"00000000-0000-4000-8000-000000000104\"}}"
+    },
+    {
+      "name": "exact Manifest delta and confirmation chronology",
+      "passed": true,
+      "detail": "[{\"changedRefs\":[{\"from\":{\"id\":\"sha256:79f20c7534edf1344a6906bfe54b9a99597e63e07be3da8689b328e7b16d466e\",\"kind\":\"project-config\"},\"to\":{\"id\":\"sha256:b5bff3c659394f63de523ae92fb3c9aba71ffa380a98985a114ff50488a5c51e\",\"kind\":\"project-config\"}}],\"checkpointCreatedAt\":\"2026-08-06T00:17:12.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T00:17:13.000Z\",\"exactDelta\":true,\"iteration\":1,\"parentCreatedAt\":\"2026-08-06T00:17:10.000Z\",\"passed\":true,\"runId\":\"4ff9e9ed-f6b2-46ed-a353-5305b7601c52\",\"scenario\":\"apply config only\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:79f20c7534edf1344a6906bfe54b9a99597e63e07be3da8689b328e7b16d466e\",\"kind\":\"project-config\"},\"to\":{\"id\":\"sha256:b5bff3c659394f63de523ae92fb3c9aba71ffa380a98985a114ff50488a5c51e\",\"kind\":\"project-config\"}},{\"from\":{\"id\":\"sha256:5ab27c4a2cba0c3e2e0fcd17b19b8eb6fa00b5c213a5de6f21c0f0b5708bee50\",\"kind\":\"execution-contract\"},\"to\":{\"id\":\"sha256:0000be5aaa6206724e1b3a735f12a04d1916cb919ce28ae96c9f82c0222891f1\",\"kind\":\"execution-contract\"}}],\"checkpointCreatedAt\":\"2026-08-06T00:17:22.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T00:17:23.000Z\",\"exactDelta\":true,\"iteration\":1,\"parentCreatedAt\":\"2026-08-06T00:17:20.000Z\",\"passed\":true,\"runId\":\"2e09a311-0022-40b8-adbc-5ff3b41f8972\",\"scenario\":\"atomic config and contract apply\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:50b68898fcc03786d089277314069b75878bdda3dab7c9d6cd9d90ba7c5c7c27\",\"kind\":\"quality-policy\"},\"to\":{\"id\":\"sha256:e22e91fe8e5d54079fe000e3eed889347b78eb487b1a906fa5bf5df98d7d27b9\",\"kind\":\"quality-policy\"}}],\"checkpointCreatedAt\":\"2026-08-06T00:17:32.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T00:17:34.000Z\",\"exactDelta\":true,\"iteration\":1,\"parentCreatedAt\":\"2026-08-06T00:17:30.000Z\",\"passed\":true,\"runId\":\"dfda379e-b3a5-472a-8996-bea24873081c\",\"scenario\":\"quality policy requires new confirmation\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:4048a8d0b0e937a798fd17f386888c6ef534d9d3cfc93778d76a9e6792666837\",\"kind\":\"engineering-memory\"},\"to\":{\"id\":\"sha256:9e9f27683baf88c7b13d123ed88c7ac3584a8a5b37a70d37547bdcb959bd317f\",\"kind\":\"engineering-memory\"}}],\"checkpointCreatedAt\":\"2026-08-06T00:17:42.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T00:17:44.000Z\",\"exactDelta\":true,\"iteration\":1,\"parentCreatedAt\":\"2026-08-06T00:17:40.000Z\",\"passed\":true,\"runId\":\"1cf554e8-9e0f-4e92-9a71-8a5030d330b4\",\"scenario\":\"confirmed engineering memory replacement\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:35ae4a25591647becc22cfc4b706f61f1f18260e9834b199292937a8b7597aa9\",\"kind\":\"workflow\"},\"to\":{\"id\":\"sha256:72e2db31235f9f7b3a8a3915bce33acbf0a5933ba2e452c4c35814711aebcc28\",\"kind\":\"workflow\"}}],\"checkpointCreatedAt\":\"2026-08-06T00:18:02.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T00:18:03.000Z\",\"exactDelta\":true,\"iteration\":1,\"parentCreatedAt\":\"2026-08-06T00:18:00.000Z\",\"passed\":true,\"runId\":\"c8bd6cb6-523e-4695-aa56-dee38ad853f0\",\"scenario\":\"post-commit crash and same-key retry\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:79f20c7534edf1344a6906bfe54b9a99597e63e07be3da8689b328e7b16d466e\",\"kind\":\"project-config\"},\"to\":{\"id\":\"sha256:b5bff3c659394f63de523ae92fb3c9aba71ffa380a98985a114ff50488a5c51e\",\"kind\":\"project-config\"}},{\"from\":{\"id\":\"sha256:5ab27c4a2cba0c3e2e0fcd17b19b8eb6fa00b5c213a5de6f21c0f0b5708bee50\",\"kind\":\"execution-contract\"},\"to\":{\"id\":\"sha256:0000be5aaa6206724e1b3a735f12a04d1916cb919ce28ae96c9f82c0222891f1\",\"kind\":\"execution-contract\"}}],\"checkpointCreatedAt\":\"2026-08-06T00:18:22.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T00:18:23.000Z\",\"exactDelta\":true,\"iteration\":1,\"parentCreatedAt\":\"2026-08-06T00:18:20.000Z\",\"passed\":true,\"runId\":\"bcf0c496-d8b5-4f86-8b66-9fc2e46f5ee0\",\"scenario\":\"second descendant complete-chain audit\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:6ed30a765116d7063faa93f62d0f91c5d9767eb7863dcaea47a08ca7c1e3061c\",\"kind\":\"autonomy-policy\"},\"to\":{\"id\":\"sha256:e5ecc4dc980c32d2bde58e137aacc7240b62583e17b3ab06c9603bfabac45291\",\"kind\":\"autonomy-policy\"}}],\"checkpointCreatedAt\":\"2026-08-06T00:18:25.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T00:18:26.000Z\",\"exactDelta\":true,\"iteration\":1,\"parentCreatedAt\":\"2026-08-06T00:18:23.000Z\",\"passed\":true,\"runId\":\"2befc3d3-d755-482b-bfb0-9dbb8750604f\",\"scenario\":\"second descendant complete-chain audit\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:79f20c7534edf1344a6906bfe54b9a99597e63e07be3da8689b328e7b16d466e\",\"kind\":\"project-config\"},\"to\":{\"id\":\"sha256:b5bff3c659394f63de523ae92fb3c9aba71ffa380a98985a114ff50488a5c51e\",\"kind\":\"project-config\"}}],\"checkpointCreatedAt\":\"2026-08-06T00:33:52.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T00:33:53.000Z\",\"exactDelta\":true,\"iteration\":2,\"parentCreatedAt\":\"2026-08-06T00:33:50.000Z\",\"passed\":true,\"runId\":\"da4380a5-14a1-4b52-84b9-10f09b8354b3\",\"scenario\":\"apply config only\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:79f20c7534edf1344a6906bfe54b9a99597e63e07be3da8689b328e7b16d466e\",\"kind\":\"project-config\"},\"to\":{\"id\":\"sha256:b5bff3c659394f63de523ae92fb3c9aba71ffa380a98985a114ff50488a5c51e\",\"kind\":\"project-config\"}},{\"from\":{\"id\":\"sha256:5ab27c4a2cba0c3e2e0fcd17b19b8eb6fa00b5c213a5de6f21c0f0b5708bee50\",\"kind\":\"execution-contract\"},\"to\":{\"id\":\"sha256:0000be5aaa6206724e1b3a735f12a04d1916cb919ce28ae96c9f82c0222891f1\",\"kind\":\"execution-contract\"}}],\"checkpointCreatedAt\":\"2026-08-06T00:34:02.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T00:34:03.000Z\",\"exactDelta\":true,\"iteration\":2,\"parentCreatedAt\":\"2026-08-06T00:34:00.000Z\",\"passed\":true,\"runId\":\"222145cd-d97b-4f2b-a019-20f62065a666\",\"scenario\":\"atomic config and contract apply\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:50b68898fcc03786d089277314069b75878bdda3dab7c9d6cd9d90ba7c5c7c27\",\"kind\":\"quality-policy\"},\"to\":{\"id\":\"sha256:e6a887168c0a3ff6f125c3d3c174126f29b56f5d0d174ab3ba57a331d39d6cbb\",\"kind\":\"quality-policy\"}}],\"checkpointCreatedAt\":\"2026-08-06T00:34:12.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T00:34:14.000Z\",\"exactDelta\":true,\"iteration\":2,\"parentCreatedAt\":\"2026-08-06T00:34:10.000Z\",\"passed\":true,\"runId\":\"05d1b926-a1aa-4b2c-85e7-6ce81136eca6\",\"scenario\":\"quality policy requires new confirmation\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:a6fb16591b0ae5e1b62d08bf613720e9786f1b43c4ca487459931df6f1371b72\",\"kind\":\"engineering-memory\"},\"to\":{\"id\":\"sha256:d220855b3d4bba4a9b33692e1b1bdfaaca9d4dfaee70a04df78d5cbfc28087ca\",\"kind\":\"engineering-memory\"}}],\"checkpointCreatedAt\":\"2026-08-06T00:34:22.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T00:34:24.000Z\",\"exactDelta\":true,\"iteration\":2,\"parentCreatedAt\":\"2026-08-06T00:34:20.000Z\",\"passed\":true,\"runId\":\"f2ef475a-b099-4676-be50-cd4f4ba4cb96\",\"scenario\":\"confirmed engineering memory replacement\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:35ae4a25591647becc22cfc4b706f61f1f18260e9834b199292937a8b7597aa9\",\"kind\":\"workflow\"},\"to\":{\"id\":\"sha256:72e2db31235f9f7b3a8a3915bce33acbf0a5933ba2e452c4c35814711aebcc28\",\"kind\":\"workflow\"}}],\"checkpointCreatedAt\":\"2026-08-06T00:34:42.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T00:34:43.000Z\",\"exactDelta\":true,\"iteration\":2,\"parentCreatedAt\":\"2026-08-06T00:34:40.000Z\",\"passed\":true,\"runId\":\"de1398ca-08b6-4b7d-b4b4-43affb8506e4\",\"scenario\":\"post-commit crash and same-key retry\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:79f20c7534edf1344a6906bfe54b9a99597e63e07be3da8689b328e7b16d466e\",\"kind\":\"project-config\"},\"to\":{\"id\":\"sha256:b5bff3c659394f63de523ae92fb3c9aba71ffa380a98985a114ff50488a5c51e\",\"kind\":\"project-config\"}},{\"from\":{\"id\":\"sha256:5ab27c4a2cba0c3e2e0fcd17b19b8eb6fa00b5c213a5de6f21c0f0b5708bee50\",\"kind\":\"execution-contract\"},\"to\":{\"id\":\"sha256:0000be5aaa6206724e1b3a735f12a04d1916cb919ce28ae96c9f82c0222891f1\",\"kind\":\"execution-contract\"}}],\"checkpointCreatedAt\":\"2026-08-06T00:35:02.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T00:35:03.000Z\",\"exactDelta\":true,\"iteration\":2,\"parentCreatedAt\":\"2026-08-06T00:35:00.000Z\",\"passed\":true,\"runId\":\"3013e43f-dc07-4ccf-9e2c-828257451712\",\"scenario\":\"second descendant complete-chain audit\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:6ed30a765116d7063faa93f62d0f91c5d9767eb7863dcaea47a08ca7c1e3061c\",\"kind\":\"autonomy-policy\"},\"to\":{\"id\":\"sha256:e5ecc4dc980c32d2bde58e137aacc7240b62583e17b3ab06c9603bfabac45291\",\"kind\":\"autonomy-policy\"}}],\"checkpointCreatedAt\":\"2026-08-06T00:35:05.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T00:35:06.000Z\",\"exactDelta\":true,\"iteration\":2,\"parentCreatedAt\":\"2026-08-06T00:35:03.000Z\",\"passed\":true,\"runId\":\"38b0ad26-511e-4638-b482-72231af24768\",\"scenario\":\"second descendant complete-chain audit\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:79f20c7534edf1344a6906bfe54b9a99597e63e07be3da8689b328e7b16d466e\",\"kind\":\"project-config\"},\"to\":{\"id\":\"sha256:b5bff3c659394f63de523ae92fb3c9aba71ffa380a98985a114ff50488a5c51e\",\"kind\":\"project-config\"}}],\"checkpointCreatedAt\":\"2026-08-06T00:50:32.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T00:50:33.000Z\",\"exactDelta\":true,\"iteration\":3,\"parentCreatedAt\":\"2026-08-06T00:50:30.000Z\",\"passed\":true,\"runId\":\"729ada96-da06-4cbc-9700-72a330bffaf2\",\"scenario\":\"apply config only\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:79f20c7534edf1344a6906bfe54b9a99597e63e07be3da8689b328e7b16d466e\",\"kind\":\"project-config\"},\"to\":{\"id\":\"sha256:b5bff3c659394f63de523ae92fb3c9aba71ffa380a98985a114ff50488a5c51e\",\"kind\":\"project-config\"}},{\"from\":{\"id\":\"sha256:5ab27c4a2cba0c3e2e0fcd17b19b8eb6fa00b5c213a5de6f21c0f0b5708bee50\",\"kind\":\"execution-contract\"},\"to\":{\"id\":\"sha256:0000be5aaa6206724e1b3a735f12a04d1916cb919ce28ae96c9f82c0222891f1\",\"kind\":\"execution-contract\"}}],\"checkpointCreatedAt\":\"2026-08-06T00:50:42.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T00:50:43.000Z\",\"exactDelta\":true,\"iteration\":3,\"parentCreatedAt\":\"2026-08-06T00:50:40.000Z\",\"passed\":true,\"runId\":\"71e2dd98-de89-4304-abe8-60cca785d735\",\"scenario\":\"atomic config and contract apply\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:50b68898fcc03786d089277314069b75878bdda3dab7c9d6cd9d90ba7c5c7c27\",\"kind\":\"quality-policy\"},\"to\":{\"id\":\"sha256:386f1b17b872b07816651499886dc99ba619d7a820ef0249d01e5701d053f214\",\"kind\":\"quality-policy\"}}],\"checkpointCreatedAt\":\"2026-08-06T00:50:52.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T00:50:54.000Z\",\"exactDelta\":true,\"iteration\":3,\"parentCreatedAt\":\"2026-08-06T00:50:50.000Z\",\"passed\":true,\"runId\":\"886ddb75-93d9-49f9-8254-63d282315117\",\"scenario\":\"quality policy requires new confirmation\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:5a0a7fd6e533740dfe7fb80fb4dda7684fb87c68c7d4cc13299321cf88fc0146\",\"kind\":\"engineering-memory\"},\"to\":{\"id\":\"sha256:fdbdb3e010b3cc80e465473b4c831760de22d605010db15b402e0667fb967148\",\"kind\":\"engineering-memory\"}}],\"checkpointCreatedAt\":\"2026-08-06T00:51:02.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T00:51:04.000Z\",\"exactDelta\":true,\"iteration\":3,\"parentCreatedAt\":\"2026-08-06T00:51:00.000Z\",\"passed\":true,\"runId\":\"24ba6513-175f-46e3-95c9-16b41c33129d\",\"scenario\":\"confirmed engineering memory replacement\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:35ae4a25591647becc22cfc4b706f61f1f18260e9834b199292937a8b7597aa9\",\"kind\":\"workflow\"},\"to\":{\"id\":\"sha256:72e2db31235f9f7b3a8a3915bce33acbf0a5933ba2e452c4c35814711aebcc28\",\"kind\":\"workflow\"}}],\"checkpointCreatedAt\":\"2026-08-06T00:51:22.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T00:51:23.000Z\",\"exactDelta\":true,\"iteration\":3,\"parentCreatedAt\":\"2026-08-06T00:51:20.000Z\",\"passed\":true,\"runId\":\"15f43ad3-8455-45c0-9116-9d2cf53009a1\",\"scenario\":\"post-commit crash and same-key retry\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:79f20c7534edf1344a6906bfe54b9a99597e63e07be3da8689b328e7b16d466e\",\"kind\":\"project-config\"},\"to\":{\"id\":\"sha256:b5bff3c659394f63de523ae92fb3c9aba71ffa380a98985a114ff50488a5c51e\",\"kind\":\"project-config\"}},{\"from\":{\"id\":\"sha256:5ab27c4a2cba0c3e2e0fcd17b19b8eb6fa00b5c213a5de6f21c0f0b5708bee50\",\"kind\":\"execution-contract\"},\"to\":{\"id\":\"sha256:0000be5aaa6206724e1b3a735f12a04d1916cb919ce28ae96c9f82c0222891f1\",\"kind\":\"execution-contract\"}}],\"checkpointCreatedAt\":\"2026-08-06T00:51:42.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T00:51:43.000Z\",\"exactDelta\":true,\"iteration\":3,\"parentCreatedAt\":\"2026-08-06T00:51:40.000Z\",\"passed\":true,\"runId\":\"584fe5c3-62ae-4297-af10-7958e7c28e45\",\"scenario\":\"second descendant complete-chain audit\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:6ed30a765116d7063faa93f62d0f91c5d9767eb7863dcaea47a08ca7c1e3061c\",\"kind\":\"autonomy-policy\"},\"to\":{\"id\":\"sha256:e5ecc4dc980c32d2bde58e137aacc7240b62583e17b3ab06c9603bfabac45291\",\"kind\":\"autonomy-policy\"}}],\"checkpointCreatedAt\":\"2026-08-06T00:51:45.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T00:51:46.000Z\",\"exactDelta\":true,\"iteration\":3,\"parentCreatedAt\":\"2026-08-06T00:51:43.000Z\",\"passed\":true,\"runId\":\"61a40e63-f4ef-4b89-a9ea-ecc3d301c3e1\",\"scenario\":\"second descendant complete-chain audit\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:79f20c7534edf1344a6906bfe54b9a99597e63e07be3da8689b328e7b16d466e\",\"kind\":\"project-config\"},\"to\":{\"id\":\"sha256:b5bff3c659394f63de523ae92fb3c9aba71ffa380a98985a114ff50488a5c51e\",\"kind\":\"project-config\"}}],\"checkpointCreatedAt\":\"2026-08-06T01:07:12.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T01:07:13.000Z\",\"exactDelta\":true,\"iteration\":4,\"parentCreatedAt\":\"2026-08-06T01:07:10.000Z\",\"passed\":true,\"runId\":\"7b49fb54-9146-4bda-b476-e8700bb32bad\",\"scenario\":\"apply config only\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:79f20c7534edf1344a6906bfe54b9a99597e63e07be3da8689b328e7b16d466e\",\"kind\":\"project-config\"},\"to\":{\"id\":\"sha256:b5bff3c659394f63de523ae92fb3c9aba71ffa380a98985a114ff50488a5c51e\",\"kind\":\"project-config\"}},{\"from\":{\"id\":\"sha256:5ab27c4a2cba0c3e2e0fcd17b19b8eb6fa00b5c213a5de6f21c0f0b5708bee50\",\"kind\":\"execution-contract\"},\"to\":{\"id\":\"sha256:0000be5aaa6206724e1b3a735f12a04d1916cb919ce28ae96c9f82c0222891f1\",\"kind\":\"execution-contract\"}}],\"checkpointCreatedAt\":\"2026-08-06T01:07:22.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T01:07:23.000Z\",\"exactDelta\":true,\"iteration\":4,\"parentCreatedAt\":\"2026-08-06T01:07:20.000Z\",\"passed\":true,\"runId\":\"5765e10c-e38d-49a5-a52a-f74bac33c7cd\",\"scenario\":\"atomic config and contract apply\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:50b68898fcc03786d089277314069b75878bdda3dab7c9d6cd9d90ba7c5c7c27\",\"kind\":\"quality-policy\"},\"to\":{\"id\":\"sha256:35ff35a9a1533df5fb1ba37b95c5dcb9940ee7d7a073e9af5f05c5a29a95ab94\",\"kind\":\"quality-policy\"}}],\"checkpointCreatedAt\":\"2026-08-06T01:07:32.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T01:07:34.000Z\",\"exactDelta\":true,\"iteration\":4,\"parentCreatedAt\":\"2026-08-06T01:07:30.000Z\",\"passed\":true,\"runId\":\"52d7a8b6-f7b2-4eb9-8972-42893e92c0d7\",\"scenario\":\"quality policy requires new confirmation\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:b98b3665801d2460eb5d7cb7fb53dcec497b84ad2d48ee69e6d14cbf80b15ac4\",\"kind\":\"engineering-memory\"},\"to\":{\"id\":\"sha256:ea2f0f3c80de9299eea88651c4cb248cabf7a7fee06fb69ecf6405de2e721c15\",\"kind\":\"engineering-memory\"}}],\"checkpointCreatedAt\":\"2026-08-06T01:07:42.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T01:07:44.000Z\",\"exactDelta\":true,\"iteration\":4,\"parentCreatedAt\":\"2026-08-06T01:07:40.000Z\",\"passed\":true,\"runId\":\"4c2b8f1d-e5ad-41b0-a31d-ea04ca674e37\",\"scenario\":\"confirmed engineering memory replacement\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:35ae4a25591647becc22cfc4b706f61f1f18260e9834b199292937a8b7597aa9\",\"kind\":\"workflow\"},\"to\":{\"id\":\"sha256:72e2db31235f9f7b3a8a3915bce33acbf0a5933ba2e452c4c35814711aebcc28\",\"kind\":\"workflow\"}}],\"checkpointCreatedAt\":\"2026-08-06T01:08:02.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T01:08:03.000Z\",\"exactDelta\":true,\"iteration\":4,\"parentCreatedAt\":\"2026-08-06T01:08:00.000Z\",\"passed\":true,\"runId\":\"dbbe3fe5-8283-459c-8457-2d0df3e1ba6a\",\"scenario\":\"post-commit crash and same-key retry\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:79f20c7534edf1344a6906bfe54b9a99597e63e07be3da8689b328e7b16d466e\",\"kind\":\"project-config\"},\"to\":{\"id\":\"sha256:b5bff3c659394f63de523ae92fb3c9aba71ffa380a98985a114ff50488a5c51e\",\"kind\":\"project-config\"}},{\"from\":{\"id\":\"sha256:5ab27c4a2cba0c3e2e0fcd17b19b8eb6fa00b5c213a5de6f21c0f0b5708bee50\",\"kind\":\"execution-contract\"},\"to\":{\"id\":\"sha256:0000be5aaa6206724e1b3a735f12a04d1916cb919ce28ae96c9f82c0222891f1\",\"kind\":\"execution-contract\"}}],\"checkpointCreatedAt\":\"2026-08-06T01:08:22.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T01:08:23.000Z\",\"exactDelta\":true,\"iteration\":4,\"parentCreatedAt\":\"2026-08-06T01:08:20.000Z\",\"passed\":true,\"runId\":\"76ee69ca-3294-4d2b-a41b-347406a5d479\",\"scenario\":\"second descendant complete-chain audit\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:6ed30a765116d7063faa93f62d0f91c5d9767eb7863dcaea47a08ca7c1e3061c\",\"kind\":\"autonomy-policy\"},\"to\":{\"id\":\"sha256:e5ecc4dc980c32d2bde58e137aacc7240b62583e17b3ab06c9603bfabac45291\",\"kind\":\"autonomy-policy\"}}],\"checkpointCreatedAt\":\"2026-08-06T01:08:25.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T01:08:26.000Z\",\"exactDelta\":true,\"iteration\":4,\"parentCreatedAt\":\"2026-08-06T01:08:23.000Z\",\"passed\":true,\"runId\":\"7d48f359-c310-48e4-b252-9332ee9ea645\",\"scenario\":\"second descendant complete-chain audit\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:79f20c7534edf1344a6906bfe54b9a99597e63e07be3da8689b328e7b16d466e\",\"kind\":\"project-config\"},\"to\":{\"id\":\"sha256:b5bff3c659394f63de523ae92fb3c9aba71ffa380a98985a114ff50488a5c51e\",\"kind\":\"project-config\"}}],\"checkpointCreatedAt\":\"2026-08-06T01:23:52.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T01:23:53.000Z\",\"exactDelta\":true,\"iteration\":5,\"parentCreatedAt\":\"2026-08-06T01:23:50.000Z\",\"passed\":true,\"runId\":\"889afdc9-dcae-4b1e-8479-74f59e8c3b5b\",\"scenario\":\"apply config only\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:79f20c7534edf1344a6906bfe54b9a99597e63e07be3da8689b328e7b16d466e\",\"kind\":\"project-config\"},\"to\":{\"id\":\"sha256:b5bff3c659394f63de523ae92fb3c9aba71ffa380a98985a114ff50488a5c51e\",\"kind\":\"project-config\"}},{\"from\":{\"id\":\"sha256:5ab27c4a2cba0c3e2e0fcd17b19b8eb6fa00b5c213a5de6f21c0f0b5708bee50\",\"kind\":\"execution-contract\"},\"to\":{\"id\":\"sha256:0000be5aaa6206724e1b3a735f12a04d1916cb919ce28ae96c9f82c0222891f1\",\"kind\":\"execution-contract\"}}],\"checkpointCreatedAt\":\"2026-08-06T01:24:02.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T01:24:03.000Z\",\"exactDelta\":true,\"iteration\":5,\"parentCreatedAt\":\"2026-08-06T01:24:00.000Z\",\"passed\":true,\"runId\":\"8a67feb1-019b-4910-9491-a900d554d1a5\",\"scenario\":\"atomic config and contract apply\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:50b68898fcc03786d089277314069b75878bdda3dab7c9d6cd9d90ba7c5c7c27\",\"kind\":\"quality-policy\"},\"to\":{\"id\":\"sha256:3a1241d89fc3dea6f8f5f6b54094716affc9f1c1395634f5ddecb63c5e8d67a9\",\"kind\":\"quality-policy\"}}],\"checkpointCreatedAt\":\"2026-08-06T01:24:12.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T01:24:14.000Z\",\"exactDelta\":true,\"iteration\":5,\"parentCreatedAt\":\"2026-08-06T01:24:10.000Z\",\"passed\":true,\"runId\":\"0e88b9a7-536c-44ce-a1b1-0708054b1ef1\",\"scenario\":\"quality policy requires new confirmation\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:558d0a54acfbab19878b95d3bb81a543f2e03d90f9a2816dafb97d90d7a58c79\",\"kind\":\"engineering-memory\"},\"to\":{\"id\":\"sha256:445d6292044b010f770ba1e4320d9b23e6280b50cb755e64ccc2eb95847e6a30\",\"kind\":\"engineering-memory\"}}],\"checkpointCreatedAt\":\"2026-08-06T01:24:22.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T01:24:24.000Z\",\"exactDelta\":true,\"iteration\":5,\"parentCreatedAt\":\"2026-08-06T01:24:20.000Z\",\"passed\":true,\"runId\":\"e79ea712-f68b-4580-96ba-c6e96411986e\",\"scenario\":\"confirmed engineering memory replacement\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:35ae4a25591647becc22cfc4b706f61f1f18260e9834b199292937a8b7597aa9\",\"kind\":\"workflow\"},\"to\":{\"id\":\"sha256:72e2db31235f9f7b3a8a3915bce33acbf0a5933ba2e452c4c35814711aebcc28\",\"kind\":\"workflow\"}}],\"checkpointCreatedAt\":\"2026-08-06T01:24:42.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T01:24:43.000Z\",\"exactDelta\":true,\"iteration\":5,\"parentCreatedAt\":\"2026-08-06T01:24:40.000Z\",\"passed\":true,\"runId\":\"d269bb7a-3a6c-467f-ada9-4b1688ca7ee5\",\"scenario\":\"post-commit crash and same-key retry\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:79f20c7534edf1344a6906bfe54b9a99597e63e07be3da8689b328e7b16d466e\",\"kind\":\"project-config\"},\"to\":{\"id\":\"sha256:b5bff3c659394f63de523ae92fb3c9aba71ffa380a98985a114ff50488a5c51e\",\"kind\":\"project-config\"}},{\"from\":{\"id\":\"sha256:5ab27c4a2cba0c3e2e0fcd17b19b8eb6fa00b5c213a5de6f21c0f0b5708bee50\",\"kind\":\"execution-contract\"},\"to\":{\"id\":\"sha256:0000be5aaa6206724e1b3a735f12a04d1916cb919ce28ae96c9f82c0222891f1\",\"kind\":\"execution-contract\"}}],\"checkpointCreatedAt\":\"2026-08-06T01:25:02.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T01:25:03.000Z\",\"exactDelta\":true,\"iteration\":5,\"parentCreatedAt\":\"2026-08-06T01:25:00.000Z\",\"passed\":true,\"runId\":\"765bd39b-6918-498b-9bdf-079494527abf\",\"scenario\":\"second descendant complete-chain audit\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:6ed30a765116d7063faa93f62d0f91c5d9767eb7863dcaea47a08ca7c1e3061c\",\"kind\":\"autonomy-policy\"},\"to\":{\"id\":\"sha256:e5ecc4dc980c32d2bde58e137aacc7240b62583e17b3ab06c9603bfabac45291\",\"kind\":\"autonomy-policy\"}}],\"checkpointCreatedAt\":\"2026-08-06T01:25:05.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T01:25:06.000Z\",\"exactDelta\":true,\"iteration\":5,\"parentCreatedAt\":\"2026-08-06T01:25:03.000Z\",\"passed\":true,\"runId\":\"aad94552-9b3e-4715-9bf3-ee74a26093d5\",\"scenario\":\"second descendant complete-chain audit\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:79f20c7534edf1344a6906bfe54b9a99597e63e07be3da8689b328e7b16d466e\",\"kind\":\"project-config\"},\"to\":{\"id\":\"sha256:b5bff3c659394f63de523ae92fb3c9aba71ffa380a98985a114ff50488a5c51e\",\"kind\":\"project-config\"}}],\"checkpointCreatedAt\":\"2026-08-06T01:40:32.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T01:40:33.000Z\",\"exactDelta\":true,\"iteration\":6,\"parentCreatedAt\":\"2026-08-06T01:40:30.000Z\",\"passed\":true,\"runId\":\"f0b6fc9c-2baf-4c12-80b0-884cc01c2985\",\"scenario\":\"apply config only\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:79f20c7534edf1344a6906bfe54b9a99597e63e07be3da8689b328e7b16d466e\",\"kind\":\"project-config\"},\"to\":{\"id\":\"sha256:b5bff3c659394f63de523ae92fb3c9aba71ffa380a98985a114ff50488a5c51e\",\"kind\":\"project-config\"}},{\"from\":{\"id\":\"sha256:5ab27c4a2cba0c3e2e0fcd17b19b8eb6fa00b5c213a5de6f21c0f0b5708bee50\",\"kind\":\"execution-contract\"},\"to\":{\"id\":\"sha256:0000be5aaa6206724e1b3a735f12a04d1916cb919ce28ae96c9f82c0222891f1\",\"kind\":\"execution-contract\"}}],\"checkpointCreatedAt\":\"2026-08-06T01:40:42.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T01:40:43.000Z\",\"exactDelta\":true,\"iteration\":6,\"parentCreatedAt\":\"2026-08-06T01:40:40.000Z\",\"passed\":true,\"runId\":\"33d11874-1d25-4327-a18a-22ff346050e9\",\"scenario\":\"atomic config and contract apply\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:50b68898fcc03786d089277314069b75878bdda3dab7c9d6cd9d90ba7c5c7c27\",\"kind\":\"quality-policy\"},\"to\":{\"id\":\"sha256:051552f4b408318ec1399ab41351b18e06d8aab07df5c89da95b8e899be51d13\",\"kind\":\"quality-policy\"}}],\"checkpointCreatedAt\":\"2026-08-06T01:40:52.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T01:40:54.000Z\",\"exactDelta\":true,\"iteration\":6,\"parentCreatedAt\":\"2026-08-06T01:40:50.000Z\",\"passed\":true,\"runId\":\"9b9680d2-fdd7-466a-b8fd-2a14790a81c7\",\"scenario\":\"quality policy requires new confirmation\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:d3407b5168a13ad9c78c6f48b42721afa3e19a8fb3790dae08e91410ecbdabd9\",\"kind\":\"engineering-memory\"},\"to\":{\"id\":\"sha256:4e4f0bd253845f10bcce1932a49256984edabe305f3758a141c9b4967222d8cc\",\"kind\":\"engineering-memory\"}}],\"checkpointCreatedAt\":\"2026-08-06T01:41:02.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T01:41:04.000Z\",\"exactDelta\":true,\"iteration\":6,\"parentCreatedAt\":\"2026-08-06T01:41:00.000Z\",\"passed\":true,\"runId\":\"d4f2163f-4c25-4581-a78b-cfbf8062cf47\",\"scenario\":\"confirmed engineering memory replacement\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:35ae4a25591647becc22cfc4b706f61f1f18260e9834b199292937a8b7597aa9\",\"kind\":\"workflow\"},\"to\":{\"id\":\"sha256:72e2db31235f9f7b3a8a3915bce33acbf0a5933ba2e452c4c35814711aebcc28\",\"kind\":\"workflow\"}}],\"checkpointCreatedAt\":\"2026-08-06T01:41:22.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T01:41:23.000Z\",\"exactDelta\":true,\"iteration\":6,\"parentCreatedAt\":\"2026-08-06T01:41:20.000Z\",\"passed\":true,\"runId\":\"6e802849-224a-461d-a8a3-02522284304e\",\"scenario\":\"post-commit crash and same-key retry\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:79f20c7534edf1344a6906bfe54b9a99597e63e07be3da8689b328e7b16d466e\",\"kind\":\"project-config\"},\"to\":{\"id\":\"sha256:b5bff3c659394f63de523ae92fb3c9aba71ffa380a98985a114ff50488a5c51e\",\"kind\":\"project-config\"}},{\"from\":{\"id\":\"sha256:5ab27c4a2cba0c3e2e0fcd17b19b8eb6fa00b5c213a5de6f21c0f0b5708bee50\",\"kind\":\"execution-contract\"},\"to\":{\"id\":\"sha256:0000be5aaa6206724e1b3a735f12a04d1916cb919ce28ae96c9f82c0222891f1\",\"kind\":\"execution-contract\"}}],\"checkpointCreatedAt\":\"2026-08-06T01:41:42.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T01:41:43.000Z\",\"exactDelta\":true,\"iteration\":6,\"parentCreatedAt\":\"2026-08-06T01:41:40.000Z\",\"passed\":true,\"runId\":\"c216b76d-6ece-4164-914d-bc4e9f793d69\",\"scenario\":\"second descendant complete-chain audit\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:6ed30a765116d7063faa93f62d0f91c5d9767eb7863dcaea47a08ca7c1e3061c\",\"kind\":\"autonomy-policy\"},\"to\":{\"id\":\"sha256:e5ecc4dc980c32d2bde58e137aacc7240b62583e17b3ab06c9603bfabac45291\",\"kind\":\"autonomy-policy\"}}],\"checkpointCreatedAt\":\"2026-08-06T01:41:45.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T01:41:46.000Z\",\"exactDelta\":true,\"iteration\":6,\"parentCreatedAt\":\"2026-08-06T01:41:43.000Z\",\"passed\":true,\"runId\":\"aadffc2d-bd54-4e8f-8aa5-860bd956b4ed\",\"scenario\":\"second descendant complete-chain audit\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:79f20c7534edf1344a6906bfe54b9a99597e63e07be3da8689b328e7b16d466e\",\"kind\":\"project-config\"},\"to\":{\"id\":\"sha256:b5bff3c659394f63de523ae92fb3c9aba71ffa380a98985a114ff50488a5c51e\",\"kind\":\"project-config\"}}],\"checkpointCreatedAt\":\"2026-08-06T01:57:12.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T01:57:13.000Z\",\"exactDelta\":true,\"iteration\":7,\"parentCreatedAt\":\"2026-08-06T01:57:10.000Z\",\"passed\":true,\"runId\":\"32491a63-00a4-4989-bae7-2a9a392117a4\",\"scenario\":\"apply config only\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:79f20c7534edf1344a6906bfe54b9a99597e63e07be3da8689b328e7b16d466e\",\"kind\":\"project-config\"},\"to\":{\"id\":\"sha256:b5bff3c659394f63de523ae92fb3c9aba71ffa380a98985a114ff50488a5c51e\",\"kind\":\"project-config\"}},{\"from\":{\"id\":\"sha256:5ab27c4a2cba0c3e2e0fcd17b19b8eb6fa00b5c213a5de6f21c0f0b5708bee50\",\"kind\":\"execution-contract\"},\"to\":{\"id\":\"sha256:0000be5aaa6206724e1b3a735f12a04d1916cb919ce28ae96c9f82c0222891f1\",\"kind\":\"execution-contract\"}}],\"checkpointCreatedAt\":\"2026-08-06T01:57:22.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T01:57:23.000Z\",\"exactDelta\":true,\"iteration\":7,\"parentCreatedAt\":\"2026-08-06T01:57:20.000Z\",\"passed\":true,\"runId\":\"7f293e32-2b53-4f49-b352-296ffad1f621\",\"scenario\":\"atomic config and contract apply\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:50b68898fcc03786d089277314069b75878bdda3dab7c9d6cd9d90ba7c5c7c27\",\"kind\":\"quality-policy\"},\"to\":{\"id\":\"sha256:603b2f21fd0bf958174dcd785035623e49c576637a6505168c1352b00b5a5d62\",\"kind\":\"quality-policy\"}}],\"checkpointCreatedAt\":\"2026-08-06T01:57:32.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T01:57:34.000Z\",\"exactDelta\":true,\"iteration\":7,\"parentCreatedAt\":\"2026-08-06T01:57:30.000Z\",\"passed\":true,\"runId\":\"5b79c8d6-18ee-4097-b8d9-f8126f0b735a\",\"scenario\":\"quality policy requires new confirmation\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:db2d6da47a88bafc43d9bd5beb2210703a145750640d04d0b906d5a0c26397b3\",\"kind\":\"engineering-memory\"},\"to\":{\"id\":\"sha256:4bd129deb0cc78f12cfc7fbeb05b794b9e0c42a9f1dd701c0cc79922556a662f\",\"kind\":\"engineering-memory\"}}],\"checkpointCreatedAt\":\"2026-08-06T01:57:42.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T01:57:44.000Z\",\"exactDelta\":true,\"iteration\":7,\"parentCreatedAt\":\"2026-08-06T01:57:40.000Z\",\"passed\":true,\"runId\":\"09d0c688-6ad2-4b77-9146-a75939d3fde1\",\"scenario\":\"confirmed engineering memory replacement\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:35ae4a25591647becc22cfc4b706f61f1f18260e9834b199292937a8b7597aa9\",\"kind\":\"workflow\"},\"to\":{\"id\":\"sha256:72e2db31235f9f7b3a8a3915bce33acbf0a5933ba2e452c4c35814711aebcc28\",\"kind\":\"workflow\"}}],\"checkpointCreatedAt\":\"2026-08-06T01:58:02.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T01:58:03.000Z\",\"exactDelta\":true,\"iteration\":7,\"parentCreatedAt\":\"2026-08-06T01:58:00.000Z\",\"passed\":true,\"runId\":\"f0156aa0-9709-419e-9161-14f6895d2480\",\"scenario\":\"post-commit crash and same-key retry\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:79f20c7534edf1344a6906bfe54b9a99597e63e07be3da8689b328e7b16d466e\",\"kind\":\"project-config\"},\"to\":{\"id\":\"sha256:b5bff3c659394f63de523ae92fb3c9aba71ffa380a98985a114ff50488a5c51e\",\"kind\":\"project-config\"}},{\"from\":{\"id\":\"sha256:5ab27c4a2cba0c3e2e0fcd17b19b8eb6fa00b5c213a5de6f21c0f0b5708bee50\",\"kind\":\"execution-contract\"},\"to\":{\"id\":\"sha256:0000be5aaa6206724e1b3a735f12a04d1916cb919ce28ae96c9f82c0222891f1\",\"kind\":\"execution-contract\"}}],\"checkpointCreatedAt\":\"2026-08-06T01:58:22.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T01:58:23.000Z\",\"exactDelta\":true,\"iteration\":7,\"parentCreatedAt\":\"2026-08-06T01:58:20.000Z\",\"passed\":true,\"runId\":\"e8f2001c-4aab-47f5-9c2b-fbcbfa45bcdb\",\"scenario\":\"second descendant complete-chain audit\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:6ed30a765116d7063faa93f62d0f91c5d9767eb7863dcaea47a08ca7c1e3061c\",\"kind\":\"autonomy-policy\"},\"to\":{\"id\":\"sha256:e5ecc4dc980c32d2bde58e137aacc7240b62583e17b3ab06c9603bfabac45291\",\"kind\":\"autonomy-policy\"}}],\"checkpointCreatedAt\":\"2026-08-06T01:58:25.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T01:58:26.000Z\",\"exactDelta\":true,\"iteration\":7,\"parentCreatedAt\":\"2026-08-06T01:58:23.000Z\",\"passed\":true,\"runId\":\"34986598-7750-4eff-991e-bb61e0fcc258\",\"scenario\":\"second descendant complete-chain audit\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:79f20c7534edf1344a6906bfe54b9a99597e63e07be3da8689b328e7b16d466e\",\"kind\":\"project-config\"},\"to\":{\"id\":\"sha256:b5bff3c659394f63de523ae92fb3c9aba71ffa380a98985a114ff50488a5c51e\",\"kind\":\"project-config\"}}],\"checkpointCreatedAt\":\"2026-08-06T02:13:52.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T02:13:53.000Z\",\"exactDelta\":true,\"iteration\":8,\"parentCreatedAt\":\"2026-08-06T02:13:50.000Z\",\"passed\":true,\"runId\":\"48ff6af6-f5da-4952-9217-7811fb9a8dc1\",\"scenario\":\"apply config only\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:79f20c7534edf1344a6906bfe54b9a99597e63e07be3da8689b328e7b16d466e\",\"kind\":\"project-config\"},\"to\":{\"id\":\"sha256:b5bff3c659394f63de523ae92fb3c9aba71ffa380a98985a114ff50488a5c51e\",\"kind\":\"project-config\"}},{\"from\":{\"id\":\"sha256:5ab27c4a2cba0c3e2e0fcd17b19b8eb6fa00b5c213a5de6f21c0f0b5708bee50\",\"kind\":\"execution-contract\"},\"to\":{\"id\":\"sha256:0000be5aaa6206724e1b3a735f12a04d1916cb919ce28ae96c9f82c0222891f1\",\"kind\":\"execution-contract\"}}],\"checkpointCreatedAt\":\"2026-08-06T02:14:02.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T02:14:03.000Z\",\"exactDelta\":true,\"iteration\":8,\"parentCreatedAt\":\"2026-08-06T02:14:00.000Z\",\"passed\":true,\"runId\":\"d7d825b8-1287-4c0a-883f-554564843b66\",\"scenario\":\"atomic config and contract apply\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:50b68898fcc03786d089277314069b75878bdda3dab7c9d6cd9d90ba7c5c7c27\",\"kind\":\"quality-policy\"},\"to\":{\"id\":\"sha256:cb6be30418bb237afea7010a47926cc2cf2f8978829bfd5b2cd4dd80222dee6e\",\"kind\":\"quality-policy\"}}],\"checkpointCreatedAt\":\"2026-08-06T02:14:12.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T02:14:14.000Z\",\"exactDelta\":true,\"iteration\":8,\"parentCreatedAt\":\"2026-08-06T02:14:10.000Z\",\"passed\":true,\"runId\":\"e121fbfe-02e8-404c-8bb2-c71874447ce3\",\"scenario\":\"quality policy requires new confirmation\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:d6bafb66445328fe98072f12f3a9b191028dd1603e2cba7d99d9aa83d66e857f\",\"kind\":\"engineering-memory\"},\"to\":{\"id\":\"sha256:bf60bc954cda5a18843f595373cd79be0f81062318e5b6398ad25698f3f768a4\",\"kind\":\"engineering-memory\"}}],\"checkpointCreatedAt\":\"2026-08-06T02:14:22.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T02:14:24.000Z\",\"exactDelta\":true,\"iteration\":8,\"parentCreatedAt\":\"2026-08-06T02:14:20.000Z\",\"passed\":true,\"runId\":\"1f1f2ec6-dbcd-4f79-97d2-470708b9a59c\",\"scenario\":\"confirmed engineering memory replacement\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:35ae4a25591647becc22cfc4b706f61f1f18260e9834b199292937a8b7597aa9\",\"kind\":\"workflow\"},\"to\":{\"id\":\"sha256:72e2db31235f9f7b3a8a3915bce33acbf0a5933ba2e452c4c35814711aebcc28\",\"kind\":\"workflow\"}}],\"checkpointCreatedAt\":\"2026-08-06T02:14:42.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T02:14:43.000Z\",\"exactDelta\":true,\"iteration\":8,\"parentCreatedAt\":\"2026-08-06T02:14:40.000Z\",\"passed\":true,\"runId\":\"8901ad71-d98e-4985-83e3-3b8f252da3d3\",\"scenario\":\"post-commit crash and same-key retry\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:79f20c7534edf1344a6906bfe54b9a99597e63e07be3da8689b328e7b16d466e\",\"kind\":\"project-config\"},\"to\":{\"id\":\"sha256:b5bff3c659394f63de523ae92fb3c9aba71ffa380a98985a114ff50488a5c51e\",\"kind\":\"project-config\"}},{\"from\":{\"id\":\"sha256:5ab27c4a2cba0c3e2e0fcd17b19b8eb6fa00b5c213a5de6f21c0f0b5708bee50\",\"kind\":\"execution-contract\"},\"to\":{\"id\":\"sha256:0000be5aaa6206724e1b3a735f12a04d1916cb919ce28ae96c9f82c0222891f1\",\"kind\":\"execution-contract\"}}],\"checkpointCreatedAt\":\"2026-08-06T02:15:02.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T02:15:03.000Z\",\"exactDelta\":true,\"iteration\":8,\"parentCreatedAt\":\"2026-08-06T02:15:00.000Z\",\"passed\":true,\"runId\":\"9bce01d1-41a6-42dc-a609-8561c4f9dc39\",\"scenario\":\"second descendant complete-chain audit\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:6ed30a765116d7063faa93f62d0f91c5d9767eb7863dcaea47a08ca7c1e3061c\",\"kind\":\"autonomy-policy\"},\"to\":{\"id\":\"sha256:e5ecc4dc980c32d2bde58e137aacc7240b62583e17b3ab06c9603bfabac45291\",\"kind\":\"autonomy-policy\"}}],\"checkpointCreatedAt\":\"2026-08-06T02:15:05.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T02:15:06.000Z\",\"exactDelta\":true,\"iteration\":8,\"parentCreatedAt\":\"2026-08-06T02:15:03.000Z\",\"passed\":true,\"runId\":\"2faf79a6-d7a5-44fb-acbb-87a42ae3df37\",\"scenario\":\"second descendant complete-chain audit\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:79f20c7534edf1344a6906bfe54b9a99597e63e07be3da8689b328e7b16d466e\",\"kind\":\"project-config\"},\"to\":{\"id\":\"sha256:b5bff3c659394f63de523ae92fb3c9aba71ffa380a98985a114ff50488a5c51e\",\"kind\":\"project-config\"}}],\"checkpointCreatedAt\":\"2026-08-06T02:30:32.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T02:30:33.000Z\",\"exactDelta\":true,\"iteration\":9,\"parentCreatedAt\":\"2026-08-06T02:30:30.000Z\",\"passed\":true,\"runId\":\"bb0521c2-ebdf-445b-ba51-98406e89ce44\",\"scenario\":\"apply config only\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:79f20c7534edf1344a6906bfe54b9a99597e63e07be3da8689b328e7b16d466e\",\"kind\":\"project-config\"},\"to\":{\"id\":\"sha256:b5bff3c659394f63de523ae92fb3c9aba71ffa380a98985a114ff50488a5c51e\",\"kind\":\"project-config\"}},{\"from\":{\"id\":\"sha256:5ab27c4a2cba0c3e2e0fcd17b19b8eb6fa00b5c213a5de6f21c0f0b5708bee50\",\"kind\":\"execution-contract\"},\"to\":{\"id\":\"sha256:0000be5aaa6206724e1b3a735f12a04d1916cb919ce28ae96c9f82c0222891f1\",\"kind\":\"execution-contract\"}}],\"checkpointCreatedAt\":\"2026-08-06T02:30:42.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T02:30:43.000Z\",\"exactDelta\":true,\"iteration\":9,\"parentCreatedAt\":\"2026-08-06T02:30:40.000Z\",\"passed\":true,\"runId\":\"73c3e107-f863-4091-a68b-45402ef0ea5b\",\"scenario\":\"atomic config and contract apply\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:50b68898fcc03786d089277314069b75878bdda3dab7c9d6cd9d90ba7c5c7c27\",\"kind\":\"quality-policy\"},\"to\":{\"id\":\"sha256:6a0ff2a79a719d2a9107ff701ed0f10ba5ec2703be2063962eb5097cae2f6f23\",\"kind\":\"quality-policy\"}}],\"checkpointCreatedAt\":\"2026-08-06T02:30:52.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T02:30:54.000Z\",\"exactDelta\":true,\"iteration\":9,\"parentCreatedAt\":\"2026-08-06T02:30:50.000Z\",\"passed\":true,\"runId\":\"cb65dd41-2c24-4d91-82c3-416ce6979c77\",\"scenario\":\"quality policy requires new confirmation\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:188d527e80a2402e8af94447f6085234261247bec2f066dc1c69c11dc4daa06e\",\"kind\":\"engineering-memory\"},\"to\":{\"id\":\"sha256:57768e61b2df74f2b1c5553942bba3e960471f4a626af62aac6134ba231950d7\",\"kind\":\"engineering-memory\"}}],\"checkpointCreatedAt\":\"2026-08-06T02:31:02.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T02:31:04.000Z\",\"exactDelta\":true,\"iteration\":9,\"parentCreatedAt\":\"2026-08-06T02:31:00.000Z\",\"passed\":true,\"runId\":\"14fdcd5c-6417-4e85-85f4-815dcb943a3b\",\"scenario\":\"confirmed engineering memory replacement\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:35ae4a25591647becc22cfc4b706f61f1f18260e9834b199292937a8b7597aa9\",\"kind\":\"workflow\"},\"to\":{\"id\":\"sha256:72e2db31235f9f7b3a8a3915bce33acbf0a5933ba2e452c4c35814711aebcc28\",\"kind\":\"workflow\"}}],\"checkpointCreatedAt\":\"2026-08-06T02:31:22.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T02:31:23.000Z\",\"exactDelta\":true,\"iteration\":9,\"parentCreatedAt\":\"2026-08-06T02:31:20.000Z\",\"passed\":true,\"runId\":\"93dfdb14-812c-4444-9ec1-e1326826168c\",\"scenario\":\"post-commit crash and same-key retry\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:79f20c7534edf1344a6906bfe54b9a99597e63e07be3da8689b328e7b16d466e\",\"kind\":\"project-config\"},\"to\":{\"id\":\"sha256:b5bff3c659394f63de523ae92fb3c9aba71ffa380a98985a114ff50488a5c51e\",\"kind\":\"project-config\"}},{\"from\":{\"id\":\"sha256:5ab27c4a2cba0c3e2e0fcd17b19b8eb6fa00b5c213a5de6f21c0f0b5708bee50\",\"kind\":\"execution-contract\"},\"to\":{\"id\":\"sha256:0000be5aaa6206724e1b3a735f12a04d1916cb919ce28ae96c9f82c0222891f1\",\"kind\":\"execution-contract\"}}],\"checkpointCreatedAt\":\"2026-08-06T02:31:42.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T02:31:43.000Z\",\"exactDelta\":true,\"iteration\":9,\"parentCreatedAt\":\"2026-08-06T02:31:40.000Z\",\"passed\":true,\"runId\":\"5b7bd239-66af-4adc-83c6-1096b7fd7557\",\"scenario\":\"second descendant complete-chain audit\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:6ed30a765116d7063faa93f62d0f91c5d9767eb7863dcaea47a08ca7c1e3061c\",\"kind\":\"autonomy-policy\"},\"to\":{\"id\":\"sha256:e5ecc4dc980c32d2bde58e137aacc7240b62583e17b3ab06c9603bfabac45291\",\"kind\":\"autonomy-policy\"}}],\"checkpointCreatedAt\":\"2026-08-06T02:31:45.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T02:31:46.000Z\",\"exactDelta\":true,\"iteration\":9,\"parentCreatedAt\":\"2026-08-06T02:31:43.000Z\",\"passed\":true,\"runId\":\"382236c5-4653-4cc4-8f7b-cd7d2d8ae631\",\"scenario\":\"second descendant complete-chain audit\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:79f20c7534edf1344a6906bfe54b9a99597e63e07be3da8689b328e7b16d466e\",\"kind\":\"project-config\"},\"to\":{\"id\":\"sha256:b5bff3c659394f63de523ae92fb3c9aba71ffa380a98985a114ff50488a5c51e\",\"kind\":\"project-config\"}}],\"checkpointCreatedAt\":\"2026-08-06T02:47:12.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T02:47:13.000Z\",\"exactDelta\":true,\"iteration\":10,\"parentCreatedAt\":\"2026-08-06T02:47:10.000Z\",\"passed\":true,\"runId\":\"9f560a9d-feb9-43fc-a64c-d2cf5fa911bd\",\"scenario\":\"apply config only\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:79f20c7534edf1344a6906bfe54b9a99597e63e07be3da8689b328e7b16d466e\",\"kind\":\"project-config\"},\"to\":{\"id\":\"sha256:b5bff3c659394f63de523ae92fb3c9aba71ffa380a98985a114ff50488a5c51e\",\"kind\":\"project-config\"}},{\"from\":{\"id\":\"sha256:5ab27c4a2cba0c3e2e0fcd17b19b8eb6fa00b5c213a5de6f21c0f0b5708bee50\",\"kind\":\"execution-contract\"},\"to\":{\"id\":\"sha256:0000be5aaa6206724e1b3a735f12a04d1916cb919ce28ae96c9f82c0222891f1\",\"kind\":\"execution-contract\"}}],\"checkpointCreatedAt\":\"2026-08-06T02:47:22.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T02:47:23.000Z\",\"exactDelta\":true,\"iteration\":10,\"parentCreatedAt\":\"2026-08-06T02:47:20.000Z\",\"passed\":true,\"runId\":\"3e26a06e-9b5f-4cd4-b134-893ced285f09\",\"scenario\":\"atomic config and contract apply\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:50b68898fcc03786d089277314069b75878bdda3dab7c9d6cd9d90ba7c5c7c27\",\"kind\":\"quality-policy\"},\"to\":{\"id\":\"sha256:4bc68ad6bb644b127fd3be61163440b3b2f38a1eb8f1f105963d63e175d169f0\",\"kind\":\"quality-policy\"}}],\"checkpointCreatedAt\":\"2026-08-06T02:47:32.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T02:47:34.000Z\",\"exactDelta\":true,\"iteration\":10,\"parentCreatedAt\":\"2026-08-06T02:47:30.000Z\",\"passed\":true,\"runId\":\"c88fcab0-ad2e-4e0e-beb3-1ac4dd6b2a61\",\"scenario\":\"quality policy requires new confirmation\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:c3bfdb41160675ee0090dd7868022bd6bcda1d215adbbd2bf98eca44371379ff\",\"kind\":\"engineering-memory\"},\"to\":{\"id\":\"sha256:5fb2f78602a67c62d82682b0f5b22a3ca9b56db61d46a3d8177dbe2c91fb8e65\",\"kind\":\"engineering-memory\"}}],\"checkpointCreatedAt\":\"2026-08-06T02:47:42.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T02:47:44.000Z\",\"exactDelta\":true,\"iteration\":10,\"parentCreatedAt\":\"2026-08-06T02:47:40.000Z\",\"passed\":true,\"runId\":\"071f214a-3793-4a34-bbd8-80e8be806148\",\"scenario\":\"confirmed engineering memory replacement\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:35ae4a25591647becc22cfc4b706f61f1f18260e9834b199292937a8b7597aa9\",\"kind\":\"workflow\"},\"to\":{\"id\":\"sha256:72e2db31235f9f7b3a8a3915bce33acbf0a5933ba2e452c4c35814711aebcc28\",\"kind\":\"workflow\"}}],\"checkpointCreatedAt\":\"2026-08-06T02:48:02.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T02:48:03.000Z\",\"exactDelta\":true,\"iteration\":10,\"parentCreatedAt\":\"2026-08-06T02:48:00.000Z\",\"passed\":true,\"runId\":\"cf8aa47d-69d3-4dc7-97bc-1880c5272ae4\",\"scenario\":\"post-commit crash and same-key retry\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:79f20c7534edf1344a6906bfe54b9a99597e63e07be3da8689b328e7b16d466e\",\"kind\":\"project-config\"},\"to\":{\"id\":\"sha256:b5bff3c659394f63de523ae92fb3c9aba71ffa380a98985a114ff50488a5c51e\",\"kind\":\"project-config\"}},{\"from\":{\"id\":\"sha256:5ab27c4a2cba0c3e2e0fcd17b19b8eb6fa00b5c213a5de6f21c0f0b5708bee50\",\"kind\":\"execution-contract\"},\"to\":{\"id\":\"sha256:0000be5aaa6206724e1b3a735f12a04d1916cb919ce28ae96c9f82c0222891f1\",\"kind\":\"execution-contract\"}}],\"checkpointCreatedAt\":\"2026-08-06T02:48:22.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T02:48:23.000Z\",\"exactDelta\":true,\"iteration\":10,\"parentCreatedAt\":\"2026-08-06T02:48:20.000Z\",\"passed\":true,\"runId\":\"1168f091-c586-4646-9bad-2409c9a14e08\",\"scenario\":\"second descendant complete-chain audit\"},{\"changedRefs\":[{\"from\":{\"id\":\"sha256:6ed30a765116d7063faa93f62d0f91c5d9767eb7863dcaea47a08ca7c1e3061c\",\"kind\":\"autonomy-policy\"},\"to\":{\"id\":\"sha256:e5ecc4dc980c32d2bde58e137aacc7240b62583e17b3ab06c9603bfabac45291\",\"kind\":\"autonomy-policy\"}}],\"checkpointCreatedAt\":\"2026-08-06T02:48:25.000Z\",\"childRootAuditValid\":true,\"chronology\":true,\"confirmedAt\":\"2026-08-06T02:48:26.000Z\",\"exactDelta\":true,\"iteration\":10,\"parentCreatedAt\":\"2026-08-06T02:48:23.000Z\",\"passed\":true,\"runId\":\"f458402c-9fc1-4355-8b19-4bb769e5cf70\",\"scenario\":\"second descendant complete-chain audit\"}]"
+    },
+    {
+      "name": "pre/post-edit event bindings",
+      "passed": true,
+      "detail": "{\"postApply\":{\"eventSequence\":1,\"manifestId\":\"sha256:b03c946e719d736af151f8c0e873b00a2c953dc99263f6df9f34f14dbb1a35ab\",\"resolvedVersionIds\":{\"autonomyPolicy\":\"sha256:6ed30a765116d7063faa93f62d0f91c5d9767eb7863dcaea47a08ca7c1e3061c\",\"engineeringMemory\":[\"sha256:1c0a3adf6513ff43e746457ef650ec45bfb7eb545c49fdbd0231475c5fa6a41d\"],\"executionContract\":\"sha256:0000be5aaa6206724e1b3a735f12a04d1916cb919ce28ae96c9f82c0222891f1\",\"projectConfig\":\"sha256:b5bff3c659394f63de523ae92fb3c9aba71ffa380a98985a114ff50488a5c51e\",\"qualityPolicy\":\"sha256:50b68898fcc03786d089277314069b75878bdda3dab7c9d6cd9d90ba7c5c7c27\",\"workflow\":\"sha256:35ae4a25591647becc22cfc4b706f61f1f18260e9834b199292937a8b7597aa9\"},\"runId\":\"2e09a311-0022-40b8-adbc-5ff3b41f8972\",\"sourceOid\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"},\"postEditOldRun\":{\"eventSequence\":2,\"manifestId\":\"sha256:8deaa84efc722c459c223e3ed66f70f23c12e533afe32c5562ffa737ca24170a\",\"resolvedVersionIds\":{\"autonomyPolicy\":\"sha256:6ed30a765116d7063faa93f62d0f91c5d9767eb7863dcaea47a08ca7c1e3061c\",\"engineeringMemory\":[\"sha256:c88cf26a8900998c3b6f4383a07468d4d6c3ac4de47ca81708a04d2a57fe79d3\"],\"executionContract\":\"sha256:5ab27c4a2cba0c3e2e0fcd17b19b8eb6fa00b5c213a5de6f21c0f0b5708bee50\",\"projectConfig\":\"sha256:79f20c7534edf1344a6906bfe54b9a99597e63e07be3da8689b328e7b16d466e\",\"qualityPolicy\":\"sha256:50b68898fcc03786d089277314069b75878bdda3dab7c9d6cd9d90ba7c5c7c27\",\"workflow\":\"sha256:35ae4a25591647becc22cfc4b706f61f1f18260e9834b199292937a8b7597aa9\"},\"runId\":\"00000000-0000-4000-8000-000000000101\",\"sourceOid\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"},\"preEdit\":{\"eventSequence\":1,\"manifestId\":\"sha256:8deaa84efc722c459c223e3ed66f70f23c12e533afe32c5562ffa737ca24170a\",\"resolvedVersionIds\":{\"autonomyPolicy\":\"sha256:6ed30a765116d7063faa93f62d0f91c5d9767eb7863dcaea47a08ca7c1e3061c\",\"engineeringMemory\":[\"sha256:c88cf26a8900998c3b6f4383a07468d4d6c3ac4de47ca81708a04d2a57fe79d3\"],\"executionContract\":\"sha256:5ab27c4a2cba0c3e2e0fcd17b19b8eb6fa00b5c213a5de6f21c0f0b5708bee50\",\"projectConfig\":\"sha256:79f20c7534edf1344a6906bfe54b9a99597e63e07be3da8689b328e7b16d466e\",\"qualityPolicy\":\"sha256:50b68898fcc03786d089277314069b75878bdda3dab7c9d6cd9d90ba7c5c7c27\",\"workflow\":\"sha256:35ae4a25591647becc22cfc4b706f61f1f18260e9834b199292937a8b7597aa9\"},\"runId\":\"00000000-0000-4000-8000-000000000101\",\"sourceOid\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}"
+    },
+    {
+      "name": "idempotent crash retry",
+      "passed": true,
+      "detail": "{\"committedAmendmentId\":\"sha256:e0416646fd874fa3aa947e5663bd389e60117f448ffc5162f6ceaa188bf33dc4\",\"committedRunId\":\"c8bd6cb6-523e-4695-aa56-dee38ad853f0\",\"exitSignal\":\"SIGKILL\",\"retryAmendmentId\":\"sha256:e0416646fd874fa3aa947e5663bd389e60117f448ffc5162f6ceaa188bf33dc4\",\"retryRunId\":\"c8bd6cb6-523e-4695-aa56-dee38ad853f0\",\"workerPid\":19046}"
+    },
+    {
+      "name": "tamper detection outcomes",
+      "passed": true,
+      "detail": "[{\"auditSha256\":\"f40b6f380f694a2dddc9ba009439f75cf8b8c7522de7204753b2c900cf557140\",\"code\":\"VERSION_HASH_MISMATCH\",\"name\":\"version body\"},{\"auditSha256\":\"5695e812d05d1a8687bec28a4895f1a280485c83f4b1188d16e8c551019eab17\",\"code\":\"EVENT_MANIFEST_MISMATCH\",\"name\":\"event manifest\"},{\"auditSha256\":\"85b9d50e431c4fc8e10fcd8afb55457fc742c2ecba1ee0bfd942e7a340c7e10d\",\"code\":\"AMENDMENT_PARENT_MISMATCH\",\"name\":\"amendment parent\"}]"
+    },
+    {
+      "name": "audit graph and content hashes",
+      "passed": true,
+      "detail": "{\"auditSha256\":\"19c48f8efdb7b705b0d52388747279037b3f1fccb4da0501b73904269d1115f6\",\"contentHashesAfterRestart\":[\"sha256:0000be5aaa6206724e1b3a735f12a04d1916cb919ce28ae96c9f82c0222891f1\",\"sha256:1188463bfd575bc3a91a5a4228aa05983fd35d3e8d91f71e4ba7aef491865be6\",\"sha256:1c0a3adf6513ff43e746457ef650ec45bfb7eb545c49fdbd0231475c5fa6a41d\",\"sha256:35ae4a25591647becc22cfc4b706f61f1f18260e9834b199292937a8b7597aa9\",\"sha256:481dd180ce37695f995f03e1404327e7e09c3fa53a87ddc49bb335f84ec069b9\",\"sha256:50b68898fcc03786d089277314069b75878bdda3dab7c9d6cd9d90ba7c5c7c27\",\"sha256:5928c1d3266009db2e6611497b9e598e3676eaf876d255640a229a45bd4c509d\",\"sha256:5ab27c4a2cba0c3e2e0fcd17b19b8eb6fa00b5c213a5de6f21c0f0b5708bee50\",\"sha256:6ed30a765116d7063faa93f62d0f91c5d9767eb7863dcaea47a08ca7c1e3061c\",\"sha256:79f20c7534edf1344a6906bfe54b9a99597e63e07be3da8689b328e7b16d466e\",\"sha256:89e9a649c0eeb1ae4f3ac43a75762994ba3af79e1b6057326116f8dd9e36d0a0\",\"sha256:b03c946e719d736af151f8c0e873b00a2c953dc99263f6df9f34f14dbb1a35ab\",\"sha256:b5bff3c659394f63de523ae92fb3c9aba71ffa380a98985a114ff50488a5c51e\",\"sha256:e18c16780b0c58f8972913667991b25d25b857ce6788b4a391ca304f30ca7491\"],\"contentHashesBeforeRestart\":[\"sha256:0000be5aaa6206724e1b3a735f12a04d1916cb919ce28ae96c9f82c0222891f1\",\"sha256:1188463bfd575bc3a91a5a4228aa05983fd35d3e8d91f71e4ba7aef491865be6\",\"sha256:1c0a3adf6513ff43e746457ef650ec45bfb7eb545c49fdbd0231475c5fa6a41d\",\"sha256:35ae4a25591647becc22cfc4b706f61f1f18260e9834b199292937a8b7597aa9\",\"sha256:481dd180ce37695f995f03e1404327e7e09c3fa53a87ddc49bb335f84ec069b9\",\"sha256:50b68898fcc03786d089277314069b75878bdda3dab7c9d6cd9d90ba7c5c7c27\",\"sha256:5928c1d3266009db2e6611497b9e598e3676eaf876d255640a229a45bd4c509d\",\"sha256:5ab27c4a2cba0c3e2e0fcd17b19b8eb6fa00b5c213a5de6f21c0f0b5708bee50\",\"sha256:6ed30a765116d7063faa93f62d0f91c5d9767eb7863dcaea47a08ca7c1e3061c\",\"sha256:79f20c7534edf1344a6906bfe54b9a99597e63e07be3da8689b328e7b16d466e\",\"sha256:89e9a649c0eeb1ae4f3ac43a75762994ba3af79e1b6057326116f8dd9e36d0a0\",\"sha256:b03c946e719d736af151f8c0e873b00a2c953dc99263f6df9f34f14dbb1a35ab\",\"sha256:b5bff3c659394f63de523ae92fb3c9aba71ffa380a98985a114ff50488a5c51e\",\"sha256:e18c16780b0c58f8972913667991b25d25b857ce6788b4a391ca304f30ca7491\"],\"graphHashAfterRestart\":\"sha256:899d1c89d13687e1bf4420c0e3994f11234e444034b57e8cddad3225a5694cf5\",\"graphHashBeforeRestart\":\"sha256:899d1c89d13687e1bf4420c0e3994f11234e444034b57e8cddad3225a5694cf5\"}"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/commands/01.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/commands/01.stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/commands/02.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/commands/02.stdout.txt",
+      "sha256": "862eb2a31f97f5bd7c86631ab17704540adfa52506c16c997d02cc403581f2a2"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/commands/03.stderr.txt",
+      "sha256": "45a2990cb065a583fc8c42c07185884b5a0a827625ac6c740c9a21a1ec20d5ba"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/commands/03.stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-01/01-config-edit-without-apply.sqlite",
+      "sha256": "93cdd8546e009478d3013db19c9ea4fed0081fed9107c47aa598af00ec61a02c"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-01/02-contract-edit-without-apply.sqlite",
+      "sha256": "f0a29ad4e9c06fa6d6d1ed9d95822733c39b2d9c180d8b17d7e18fbb9f15cfed"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-01/03-apply-config-only.sqlite",
+      "sha256": "e19f093fc55902f3234c711e0822da433d3c8498c69d0d9d30d59e65ec275d6c"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-01/04-atomic-config-and-contract-apply.sqlite",
+      "sha256": "0bd92141d907d1994f2e1441d226f54f1198941f0f7dce278c4bf4ce25008deb"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-01/05-quality-policy-requires-new-confirmation.sqlite",
+      "sha256": "97e4a6882dd558d6ce002c68d5d681ced4af6a2dacf92a3f94fd4551dde7b6b2"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-01/06-confirmed-engineering-memory-replacement.sqlite",
+      "sha256": "eac04d64fd6e90ce22b14ae8bdf32a58860fa99f3b069459e9909f66e5db1c45"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-01/07-generic-and-unconfirmed-memory-rejection.sqlite",
+      "sha256": "f4096635bc457579fe7822ff0ce672bcec4516f6d352eec50d45e0c9d9f8a0ad"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-01/08-post-commit-crash-and-same-key-retry.sqlite",
+      "sha256": "71376f9525d7e4e8bd228e4437c354d0353e84f56ef6fd959a29d3e4a8fc1361"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-01/09-unresolved-side-effect-checkpoint-rejection.sqlite",
+      "sha256": "a26f09d2bbd6523fb2776cf42ef7db4f967488e4b231200a6fc895425a28675b"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-01/10-second-descendant-complete-chain-audit.sqlite",
+      "sha256": "b66027c5439b805441a361646ef1cf486d3b5439151da4005b4b072bc84e88ff"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-02/01-config-edit-without-apply.sqlite",
+      "sha256": "7dddf9b478632b97f76c7a5de67944851b2680b61e42de9c63fd8e7831b117c6"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-02/02-contract-edit-without-apply.sqlite",
+      "sha256": "ac82a0d790eda815dfefd35410af75bd252b6842f65c47aed5f9ff617007a1c7"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-02/03-apply-config-only.sqlite",
+      "sha256": "5c4db6da34d2cf6b3d195fc70acd56451f96f0dfe5791379732be83df2ceb78d"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-02/04-atomic-config-and-contract-apply.sqlite",
+      "sha256": "c3c1810059c900b5a0f3c7b9120911f8ffc91ba2a0c54c20c957510accf3875c"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-02/05-quality-policy-requires-new-confirmation.sqlite",
+      "sha256": "caf4c18bb12d0ad866adb71d6194696da85d9c6f25ae4872825fda625d29f5e2"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-02/06-confirmed-engineering-memory-replacement.sqlite",
+      "sha256": "bba7e5688ca07f7303c7cc5c5f723f078b31cdb9330fd0a44f2ebac5922d96a5"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-02/07-generic-and-unconfirmed-memory-rejection.sqlite",
+      "sha256": "0db2d2d6e659382d1e56b077f5cef2849223c3f592d7ee65f2acb7caa8d5790e"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-02/08-post-commit-crash-and-same-key-retry.sqlite",
+      "sha256": "ecda28003daff1e07f89ebf9e5cbab7006919e461b67bccdf5d0557d2842aeaa"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-02/09-unresolved-side-effect-checkpoint-rejection.sqlite",
+      "sha256": "83920a1cccf27e505ffa7b374ab76ecf1a91203216de3a255b61be686fb6b3d2"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-02/10-second-descendant-complete-chain-audit.sqlite",
+      "sha256": "b82880328faa8e36ff9706c1505366637f8d67f6b1ad9de018566c3c81dad7eb"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-03/01-config-edit-without-apply.sqlite",
+      "sha256": "f3e1a1cef9c8151bc9dd7062447461bd3860785ecc4498ab54b7d14738d6ed6b"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-03/02-contract-edit-without-apply.sqlite",
+      "sha256": "bf74576ca55a8b3959822d03a0ab49457b9834293cd223ab2f9f8ecf11288b8b"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-03/03-apply-config-only.sqlite",
+      "sha256": "c75022cba33c25756b942e3d4b9c3a02a7969cd20357a93780a1103e2f7e81fd"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-03/04-atomic-config-and-contract-apply.sqlite",
+      "sha256": "4170f7af5a786ef610036c4b738b88cf4e3ea795eae113d38b9365c37ed1bf26"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-03/05-quality-policy-requires-new-confirmation.sqlite",
+      "sha256": "d0488ce40a5473af678ec9f59617f0ffde434ed0c0095cb8da692fcabf283290"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-03/06-confirmed-engineering-memory-replacement.sqlite",
+      "sha256": "ac075ab35a42a7c649d6b5065f60e97b06030690fe146072c4980c7fb06f6927"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-03/07-generic-and-unconfirmed-memory-rejection.sqlite",
+      "sha256": "a6b289070a008232dad5b55d70795fee80863a0df742a697a587da419398a189"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-03/08-post-commit-crash-and-same-key-retry.sqlite",
+      "sha256": "a6693f779869c8032705afb101655cfee696deac70fc537318dc7f8fbf0075d5"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-03/09-unresolved-side-effect-checkpoint-rejection.sqlite",
+      "sha256": "743657c8834b29683a9f860a6314ab5882a0730dca729a9a4c11ad173594b78c"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-03/10-second-descendant-complete-chain-audit.sqlite",
+      "sha256": "a7e6d1bc158140d3e7711d0304fc39af18b294a3f23a320768178a20b5c355a8"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-04/01-config-edit-without-apply.sqlite",
+      "sha256": "dd57778e5b85fc7125ddf13a7ac448e282f4796f792b504d22cdad8e8851338b"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-04/02-contract-edit-without-apply.sqlite",
+      "sha256": "367422cdfec86e75364da8ef4ef59d37549a830cdc22628763b0d04f44b9784a"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-04/03-apply-config-only.sqlite",
+      "sha256": "38ffabf911a0394aaf676527344fa21546481f829c49fc52aedcd529f8c2f22e"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-04/04-atomic-config-and-contract-apply.sqlite",
+      "sha256": "41466309c89a372a1ca3b21323119340c0f03cc876ed282f6413705433841278"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-04/05-quality-policy-requires-new-confirmation.sqlite",
+      "sha256": "9c51e0f4680472b432214f3c1f4c994a555a70b3366dee42cae86585c3670b1b"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-04/06-confirmed-engineering-memory-replacement.sqlite",
+      "sha256": "3fc94bcf78564c4e34dd3d999662238b4cbdcc7a0b28a4c61f08ec81f7cad9a6"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-04/07-generic-and-unconfirmed-memory-rejection.sqlite",
+      "sha256": "f245582bb8d638e75fba159b13395ec1764446dc5fb4b091836b9bae9d7d4062"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-04/08-post-commit-crash-and-same-key-retry.sqlite",
+      "sha256": "19e5c80be70fa87cf7abd522db228fd6beb1af55db1d613767ba52dd2852c97f"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-04/09-unresolved-side-effect-checkpoint-rejection.sqlite",
+      "sha256": "1c5443e6e191cdd275eeb1d1ea2466de42bdede042cfc7d6b5d58b96c9fb3eec"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-04/10-second-descendant-complete-chain-audit.sqlite",
+      "sha256": "d51a8e9ec081117705180638dfb92a0657427ef5d2e96271288a2c81247d3636"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-05/01-config-edit-without-apply.sqlite",
+      "sha256": "930eeea26ad981c7447b2abc39f91597634f46094d4b0358af1cfa15de19fd52"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-05/02-contract-edit-without-apply.sqlite",
+      "sha256": "1713024cafd4b0b1756fdb1d537eeadef7633affedb617ba15812a5514ca211b"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-05/03-apply-config-only.sqlite",
+      "sha256": "2d8d171b34b81ef5637604b872a1730049b10e05e137bf5ce2831ece38a999f9"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-05/04-atomic-config-and-contract-apply.sqlite",
+      "sha256": "bdf31d02a267b90bbec37213cedbc979c070d6db69c9514d84aaa99ec036aceb"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-05/05-quality-policy-requires-new-confirmation.sqlite",
+      "sha256": "3ada28b36e3cea977ffb63e2d577290571f002a9dd66fa7e1a9d9738687d7744"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-05/06-confirmed-engineering-memory-replacement.sqlite",
+      "sha256": "c45b521e371aea562d314fa1a910aff77412777f0d16f0d0164b645b7d20f02d"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-05/07-generic-and-unconfirmed-memory-rejection.sqlite",
+      "sha256": "ea638ec5f59f877868c0ef203140743631945f00408d69720cf1d3aacde1807e"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-05/08-post-commit-crash-and-same-key-retry.sqlite",
+      "sha256": "d77baf774e274c0eb81a6007867db867093cd4a036b3ecfd0283d775ce5eafe0"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-05/09-unresolved-side-effect-checkpoint-rejection.sqlite",
+      "sha256": "7280eb69ad0a61d3c67867a9a4040a4b48c86d94ccd0588ebd21fab49e7dcf89"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-05/10-second-descendant-complete-chain-audit.sqlite",
+      "sha256": "da6bcbb451af493edd7eb374ce43fcb4324f1f69e7964dbffd5251d10ff50643"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-06/01-config-edit-without-apply.sqlite",
+      "sha256": "88f9647c78d658e3dc4fc1f4fc00bfe9130728adc8b3e9336cbeb4a373853e83"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-06/02-contract-edit-without-apply.sqlite",
+      "sha256": "f5626a0703e06908f958f034b4c1443861e094e36732a129ad809f817d25d1d9"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-06/03-apply-config-only.sqlite",
+      "sha256": "c7c59cbb1e9f69728eb23fe63b173e2f55fdf5b1fe3ce800496cd9882a522de3"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-06/04-atomic-config-and-contract-apply.sqlite",
+      "sha256": "5ca38dc7232d56179fd140b09004c8c636ceffda56d2b9d132be8fb376de5ff7"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-06/05-quality-policy-requires-new-confirmation.sqlite",
+      "sha256": "bce5c1a6d546debdbc5c1b3c25bae6147c9b6bf954c5c117322daf757afe2b09"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-06/06-confirmed-engineering-memory-replacement.sqlite",
+      "sha256": "83ca9e666f63b7aa40e037a4ee4c6f57d12dc71478e683aeef1632341072746b"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-06/07-generic-and-unconfirmed-memory-rejection.sqlite",
+      "sha256": "ae723da88735e06fa8d2057181049801baaa01fa2ac34daed5b5eb27e28c9e84"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-06/08-post-commit-crash-and-same-key-retry.sqlite",
+      "sha256": "bdd5a4a75962b01bcd3fbb3182d2836070ee9c28904321afa3c000ddc7809a5b"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-06/09-unresolved-side-effect-checkpoint-rejection.sqlite",
+      "sha256": "e8f6b4b602b3e01c5ae4a8941577740c04088fa768be3bc22f6c1f72d47b897e"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-06/10-second-descendant-complete-chain-audit.sqlite",
+      "sha256": "0ce00c5ad836c73ad122c408feb4b539e4a9f086214efd6e28fda4b3c5afbc09"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-07/01-config-edit-without-apply.sqlite",
+      "sha256": "76b79f8715fe8a079e6251cec2bf81af2762e59d9b9c626498823613e4fffe63"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-07/02-contract-edit-without-apply.sqlite",
+      "sha256": "6bb474e14c8a0952032ed377a947b69fc60f389997bad79aaea4a9bf9bb5e80d"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-07/03-apply-config-only.sqlite",
+      "sha256": "616e9f6fb37bd288cbb6a929d1e7bc4d7d432d7b2938f90314138843980158bb"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-07/04-atomic-config-and-contract-apply.sqlite",
+      "sha256": "8ccf405f426921de3c6cefab725fb8c87d6077dc5e1bada1e4519b23d39170e5"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-07/05-quality-policy-requires-new-confirmation.sqlite",
+      "sha256": "903a8aaec6f2081cc1ebbe5feaaeccc9a85c24d5ad83f44a4bcb3e1afe66a2b2"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-07/06-confirmed-engineering-memory-replacement.sqlite",
+      "sha256": "e5c9bba34884b62cda5c985760e00201270de14ced101480219d31d147804439"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-07/07-generic-and-unconfirmed-memory-rejection.sqlite",
+      "sha256": "083022e606937ff268e0224da68f6964072bc78d5833023f7c21776c19494fea"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-07/08-post-commit-crash-and-same-key-retry.sqlite",
+      "sha256": "c1f7ebe5bcdfc0a41c0b9be09a20f62a63d390521886765b965dede539264127"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-07/09-unresolved-side-effect-checkpoint-rejection.sqlite",
+      "sha256": "5ce8c550f48ecac73178ef167239558375580cf0df3df480747a553cdbe29795"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-07/10-second-descendant-complete-chain-audit.sqlite",
+      "sha256": "685b91818345ab2209c62fa141ad2f37efb596271190893a4b9ace55ca5c4d3a"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-08/01-config-edit-without-apply.sqlite",
+      "sha256": "e88115b128296353d4b02e2176b59d35688ecc76e09b6ab280fe4b9e1ed075f3"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-08/02-contract-edit-without-apply.sqlite",
+      "sha256": "d1aa6080964b43bb1c087d4613508a17fd2a2ee4310683c3b7348f11bf37ee21"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-08/03-apply-config-only.sqlite",
+      "sha256": "8ffcf8acf59de65f63136a70f15f908cd03f9c5e0b51b76753bd40c191c3cefe"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-08/04-atomic-config-and-contract-apply.sqlite",
+      "sha256": "8c81f22f070b707edf22f6f24b9e718933bb6b75f2e05fff0ac6213c3c415ccf"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-08/05-quality-policy-requires-new-confirmation.sqlite",
+      "sha256": "fd3972539d507a563835da41dbdbf2253ccc1db2dfeaaa2ffdf68880a1d054e8"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-08/06-confirmed-engineering-memory-replacement.sqlite",
+      "sha256": "08b8561fe68e3fd194060f1ea762e1c5f893ff274dce57d1bca2384827771b89"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-08/07-generic-and-unconfirmed-memory-rejection.sqlite",
+      "sha256": "5313d4ee23c1ea2101dafa31a2d8bc1a6e7c91361f1490a51b6a0b45e627ceb2"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-08/08-post-commit-crash-and-same-key-retry.sqlite",
+      "sha256": "591c71f8ad8ab6063d02442198c42d6dc878803939aaf6a4626664b6bb1a8c93"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-08/09-unresolved-side-effect-checkpoint-rejection.sqlite",
+      "sha256": "b18e9691ad5ce058dbff2e96b971b9b7094f48dc5775241cb7d55b5fa1295976"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-08/10-second-descendant-complete-chain-audit.sqlite",
+      "sha256": "55ecc964d1205c1dda452c3b77023c7540a50649dc3ff0ffaefb2172ab77d852"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-09/01-config-edit-without-apply.sqlite",
+      "sha256": "36a680d56ff521be30496b3b91d274efd2bd9e6219ec72e31b5975e23f94ddcf"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-09/02-contract-edit-without-apply.sqlite",
+      "sha256": "3e01f8f00f052017728525b69a686b238c86ac5c323e6078fa2444a99fda4a3c"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-09/03-apply-config-only.sqlite",
+      "sha256": "a406581ad796da33c20c70812ee4cb9ea022201c63167b7fdd5d4d1bcc1a7410"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-09/04-atomic-config-and-contract-apply.sqlite",
+      "sha256": "c9f6ac2fbb1564040c703c54792953cd9ad33570ca4009762945c7e6c6581234"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-09/05-quality-policy-requires-new-confirmation.sqlite",
+      "sha256": "90bb6c960b72c72c601d1848cae0c31c7904e32a7680056344cbef0dba500d91"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-09/06-confirmed-engineering-memory-replacement.sqlite",
+      "sha256": "b89b8dd3e7e0a27e76a606641d69617ca3e335582e896df11227357844e5f598"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-09/07-generic-and-unconfirmed-memory-rejection.sqlite",
+      "sha256": "83a39539b8ad0aee9569a96b6a75d3181366f080b9b99a2c7cbb77a8d578b6a3"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-09/08-post-commit-crash-and-same-key-retry.sqlite",
+      "sha256": "11fe4208797c929e69d5b18b299c10ef9eaf43767fbb40ea3ed5973f9394cc92"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-09/09-unresolved-side-effect-checkpoint-rejection.sqlite",
+      "sha256": "53659c48024df774f76cd028ed41095e4db543625e3979787f6f07946c44884f"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-09/10-second-descendant-complete-chain-audit.sqlite",
+      "sha256": "118209a1b2d27a7f7ef5ec8072b604d071e875e4f27b93b8d47a6313831e064f"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-10/01-config-edit-without-apply.sqlite",
+      "sha256": "705c4d1072597806ca08b4b19725b0140bc45c7f6ab009b9b3b57384f0a2c30a"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-10/02-contract-edit-without-apply.sqlite",
+      "sha256": "a5bc33085a947a5e55a50849dfdc9756cbe31b5ccaeecb457be03a0b9730310c"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-10/03-apply-config-only.sqlite",
+      "sha256": "2df6f9500d8ea75c8983ec24d3de73ad51ccf03bb786797965d137347188349f"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-10/04-atomic-config-and-contract-apply.sqlite",
+      "sha256": "97be771c193712817eddee8a7b8003cdd14b7d121a46126544859e1eb4544dcb"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-10/05-quality-policy-requires-new-confirmation.sqlite",
+      "sha256": "4241cc390f21b9daa22b9cb768bdc9f05b4338b42fe5290851abe1a5a76d5318"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-10/06-confirmed-engineering-memory-replacement.sqlite",
+      "sha256": "d237d5fade802f79aab487d86a58350b13fa6ead6230ec46ad79345348f4840f"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-10/07-generic-and-unconfirmed-memory-rejection.sqlite",
+      "sha256": "9bf1a77c89350133c4b8c6ae321862cdd3e067dc32e147a06211e327e7bf05fa"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-10/08-post-commit-crash-and-same-key-retry.sqlite",
+      "sha256": "0023df64985029304201e2987faf3045b2dbc8a747287a7e823d3bf34ed0125d"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-10/09-unresolved-side-effect-checkpoint-rejection.sqlite",
+      "sha256": "6f6648ccfc45c5365a94ba00499ad27712ec2d87fbea36c3de2e40f7d7ed4da8"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/databases/iteration-10/10-second-descendant-complete-chain-audit.sqlite",
+      "sha256": "0ef77174513973e16c9c5adf8fe3e2dd6c3b3cf0d9a3ace3d06711c69158e3ff"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-01/01-config-edit-without-apply.json",
+      "sha256": "b3e47295f8dc57ac828041012932cc6c662fb9d8743aeede707f7dd20070777f"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-01/02-contract-edit-without-apply.json",
+      "sha256": "66c760e3328168627ee83355bc624ea1892dfd8bf2755885e963170e3107656a"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-01/03-apply-config-only.json",
+      "sha256": "f942eac20b3c6bf65729311ea03a18309603f081c8b4e53c685a8f7ad371a555"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-01/04-atomic-config-and-contract-apply.json",
+      "sha256": "05f501cd71e968cdb6520c3e13770496063ebc008a5eda000409dcfb72675e4e"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-01/05-quality-policy-requires-new-confirmation.json",
+      "sha256": "cffc36bc6b3467474c086a326e073870d0a7b7ea3f153369eba59e55456f7f5b"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-01/06-confirmed-engineering-memory-replacement.json",
+      "sha256": "dc30c9c4f770403148406758142f30cd87474701f5da7ebc2632243d8fe5652a"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-01/07-generic-and-unconfirmed-memory-rejection.json",
+      "sha256": "229ee03ff275a7cf5f68e5819f8bb70c5a0d9aefe0adf372f5896c858b886b8d"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-01/08-post-commit-crash-and-same-key-retry.json",
+      "sha256": "30038eafb60a9629eccc4ebeae0b76df1a0021a8309bfcf90870be1d25714f98"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-01/09-unresolved-side-effect-checkpoint-rejection.json",
+      "sha256": "45ac994265a984cd9b10b0db38b44bed51317941d98cdd2ab5ad7c19c55ed78f"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-01/10-second-descendant-complete-chain-audit.json",
+      "sha256": "4696c691f58d0a50d4e0ce15c984431aa44560eaaea47a30617b8cb472c9618d"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-02/01-config-edit-without-apply.json",
+      "sha256": "a78c70cc967b04acf8c6fce28c1eccccc05e19e4077fd16d3ab297a93c2db413"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-02/02-contract-edit-without-apply.json",
+      "sha256": "f6fce86fe9249d12435d6ee62ed6ede4799d19d1cf5cd1fd967a367f13606d53"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-02/03-apply-config-only.json",
+      "sha256": "1d587392291dc163254b1faecf68fa8f3e600071406f25062c47b486a3216644"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-02/04-atomic-config-and-contract-apply.json",
+      "sha256": "a93ec7ba1354d108156cbdb5909cc99cf3da907ce77891d8460c0efd2d772cfa"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-02/05-quality-policy-requires-new-confirmation.json",
+      "sha256": "fafeef4a50a47b63eea0a2385b97141f71cd6035eb47ce232a63fc0d22820373"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-02/06-confirmed-engineering-memory-replacement.json",
+      "sha256": "b60ab6831bdd2167a354a0ce660b66fa3ef81ae00a43213c866e037a3b01caea"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-02/07-generic-and-unconfirmed-memory-rejection.json",
+      "sha256": "3156966b4580f06534e3eec3751324adb6982468e437e3f565550e61b0a3ba4f"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-02/08-post-commit-crash-and-same-key-retry.json",
+      "sha256": "44eff1012c53cc4ed1dec321a15b818bcb268f73a03aac9e5c41ccd7b51d951a"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-02/09-unresolved-side-effect-checkpoint-rejection.json",
+      "sha256": "b0af31b2b14b1763393dcaff77aacb2ba37c30eb948ba31e228e88c5bf6ac6bf"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-02/10-second-descendant-complete-chain-audit.json",
+      "sha256": "2e0264a94cfb3c4ba116554404ffb2db98b4ee070609cc50f3f7e03593c29637"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-03/01-config-edit-without-apply.json",
+      "sha256": "17a8753b8ed14a7cde361e77df74fa5a572e6a46c2512f969236420148a73b42"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-03/02-contract-edit-without-apply.json",
+      "sha256": "e1736fbe641fed20b0b28003c16f9020a3fb42b86a12fc05e5509f33579d602f"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-03/03-apply-config-only.json",
+      "sha256": "29cc006e54902e9e36a00951f6a0616c7f5d2ffa97539531231c46b03a3523de"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-03/04-atomic-config-and-contract-apply.json",
+      "sha256": "21d53119bc16f5e581cb7f6239aec56dfaa6a006474482dc098549df488a73e2"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-03/05-quality-policy-requires-new-confirmation.json",
+      "sha256": "bd6849e854ce038fc3a11e4d85b8007be3467ed169a03c530fa9ec55ae492da3"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-03/06-confirmed-engineering-memory-replacement.json",
+      "sha256": "1a864786f24be2fa0b552e74a4f2c6a4452056d1996a6e764189cacb54322578"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-03/07-generic-and-unconfirmed-memory-rejection.json",
+      "sha256": "7f28bb35ba03fdb5cc9bedfaa3146b9d46c4f1cd82ada3f20127a8b14d20d1ca"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-03/08-post-commit-crash-and-same-key-retry.json",
+      "sha256": "eecd212ed3375336c68fbdfaf7c38d3a5cd284ab7fef9ff01983e4a34d40cd49"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-03/09-unresolved-side-effect-checkpoint-rejection.json",
+      "sha256": "bcded18e5e5cb9103fc171df15c696907a68917a94b924156a9be9f83ceae863"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-03/10-second-descendant-complete-chain-audit.json",
+      "sha256": "63396705e71f27ae6fc68ad342743b7c48b59ed9b5f96febaa00de93d481e2fa"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-04/01-config-edit-without-apply.json",
+      "sha256": "63b447ced14bc3ea84402c3669c307156b348bc3d384f390dbe41472007dd419"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-04/02-contract-edit-without-apply.json",
+      "sha256": "bba7b27ff0624d1d00ed559cf175eaa2a30fc4ad4329b0ff9a5e21ad653be1d5"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-04/03-apply-config-only.json",
+      "sha256": "ecefe66f506358477f8fd3837cd7364836cbd12847eeeed0d6ae241b6f84fe0c"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-04/04-atomic-config-and-contract-apply.json",
+      "sha256": "f8c41600c8c027e27a718cdfe99411769bf733abf0d38ec482967ce26f59488c"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-04/05-quality-policy-requires-new-confirmation.json",
+      "sha256": "be4a43451b49e37f49e8f8621706ac4f98969d5eb07db5272ce863e8f712a9b5"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-04/06-confirmed-engineering-memory-replacement.json",
+      "sha256": "4be6184d139426af9e78808d2b391e1e19c0c66a2e574400182093092f01b5ad"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-04/07-generic-and-unconfirmed-memory-rejection.json",
+      "sha256": "736b1f1b81317b83793bf7feef74e00c2e5df9072242ac6c87ad39afe5a09fd9"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-04/08-post-commit-crash-and-same-key-retry.json",
+      "sha256": "d353d589408ff9b9436363875dc654b391f02566eaa8f374601c3d0aa92a7d6d"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-04/09-unresolved-side-effect-checkpoint-rejection.json",
+      "sha256": "23e1cc6ea89b4bf8185c60832b4df637a7b96e028c69cfa13b614c649a1afa81"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-04/10-second-descendant-complete-chain-audit.json",
+      "sha256": "62879dc5054b33cb5c43df98ff4417bdd931ae999e98e3dd6375e43c8f845d9d"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-05/01-config-edit-without-apply.json",
+      "sha256": "0cb1dccde93e59daf6fb13f278b73d64c7e83e0b8a79b2327b7ed416871626ba"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-05/02-contract-edit-without-apply.json",
+      "sha256": "5dbe7e995a5c030db6fa4e4b21dcb34b7bc623247aed0598f9009ebe665f04e3"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-05/03-apply-config-only.json",
+      "sha256": "c5aa025cf133c5ea49f8ae10edf34d696dd8ece836e8be9468553f266e99c20a"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-05/04-atomic-config-and-contract-apply.json",
+      "sha256": "b868f060ebfe9ba3fab901905b031903218e73cd81d6216a5b0118efa27dfdda"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-05/05-quality-policy-requires-new-confirmation.json",
+      "sha256": "d884a96b6c7d5ba5e24561f3a15853b4c2d1b939ef43d53b22914aee31cfaada"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-05/06-confirmed-engineering-memory-replacement.json",
+      "sha256": "8010cb0bd7750476b75a80585033a46fe4578896922948ac9633e569b1b3f969"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-05/07-generic-and-unconfirmed-memory-rejection.json",
+      "sha256": "260e3d5d4b35df522244dcf6e8e07f22e7a3ce6b874b2e6a2c8e3c8fb4a82cdd"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-05/08-post-commit-crash-and-same-key-retry.json",
+      "sha256": "c298a4cce28c626daa77e257d455ee4a25fb9f5fe86e98ac39f68a48d8a3ef4f"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-05/09-unresolved-side-effect-checkpoint-rejection.json",
+      "sha256": "c3e16459741026f7a52e57251f136004d79889a8825c07b1ba3534f215f71623"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-05/10-second-descendant-complete-chain-audit.json",
+      "sha256": "213e91d697a0d7d5954e5dc44223e29aaaee4059988d5842cf3350ccbf565b25"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-06/01-config-edit-without-apply.json",
+      "sha256": "aa3254680b3026bf6dfb09612df627a3e826e8f83f66b75a0fbbbbe2ce7ae24e"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-06/02-contract-edit-without-apply.json",
+      "sha256": "d8ce1a739a6b0934a87a31491e8c9db32d4f3be9626e775506f2f01e83a6268b"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-06/03-apply-config-only.json",
+      "sha256": "5f77183aa14249e0abef0f4101550ec1812e53cb6b8a3b5c0ad77a77b94d238c"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-06/04-atomic-config-and-contract-apply.json",
+      "sha256": "4e5c118a2a4b337dc11a29ab0a194efcb6fd83e6849fdcc720e357221e3da69a"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-06/05-quality-policy-requires-new-confirmation.json",
+      "sha256": "7836f2c17258624fbe2d1ee4ad84ea51f9d2d3ff96f2e0f0bb14fd54a00b8c94"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-06/06-confirmed-engineering-memory-replacement.json",
+      "sha256": "b6e8e51f8d0ce74ae2a6c891200c7851b7946a1f175c1a3b35562977275afcc7"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-06/07-generic-and-unconfirmed-memory-rejection.json",
+      "sha256": "fe62fd502d661bb26af6340e170cec39802dabd455e680c2d8514b7aa4133628"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-06/08-post-commit-crash-and-same-key-retry.json",
+      "sha256": "c5b20cb48a9711fabbd443c2055b51d35295753ed2650b1a87de876403b9bea8"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-06/09-unresolved-side-effect-checkpoint-rejection.json",
+      "sha256": "d8843fa4c9dde3b11b65ed42acfc605272beeeaf61f063787e1914e3c5f77c7d"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-06/10-second-descendant-complete-chain-audit.json",
+      "sha256": "34be2ef5bd562d6bcaa014997d3371f7b6de66c1f9428b0c89d86630417a11a0"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-07/01-config-edit-without-apply.json",
+      "sha256": "26d45c5d9f2cb471bae18aabd61148dca3fefa26e51a104e0561c0fc714877c2"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-07/02-contract-edit-without-apply.json",
+      "sha256": "9499c77fa089933e76d7a2adb4deabbb0de3a07c520ae6bdd5de8e4f0f60f07e"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-07/03-apply-config-only.json",
+      "sha256": "aeb21cbc3be9ad20187447e70d15792f161e0334dd25faf6aa7ddca17c1a7497"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-07/04-atomic-config-and-contract-apply.json",
+      "sha256": "dcad5b279c2e596031c07c646e73b3633e23ce7a579d26d2284f8f6924a75c30"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-07/05-quality-policy-requires-new-confirmation.json",
+      "sha256": "bfb8e1ece007135e6df494c2f3eb15f2c6946fc07519e24646377062e8bf5f97"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-07/06-confirmed-engineering-memory-replacement.json",
+      "sha256": "cc7d1b65f0bb96146e42d680c6f14bc2c9878dfc8a3c442312e4f8dbb21a41d1"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-07/07-generic-and-unconfirmed-memory-rejection.json",
+      "sha256": "c08966d42126e9193489c87adbac59795f6cdaaed14da219e71384431fe42ee5"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-07/08-post-commit-crash-and-same-key-retry.json",
+      "sha256": "984ac678094780dbd2991dc26e4df32a55112fd672f4d47f1e24bce73d4cbb75"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-07/09-unresolved-side-effect-checkpoint-rejection.json",
+      "sha256": "3eb4feb6549558de42c2fca402992637a0b9a56d0204a4a43b5e37eb07784b98"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-07/10-second-descendant-complete-chain-audit.json",
+      "sha256": "797bf93fb5d61b9d45385d523c360c2d4e8c1c1cfadf2f03d5188d36e1e8d80c"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-08/01-config-edit-without-apply.json",
+      "sha256": "7c5ea5f0432aac6a3ab19f60f73f3d1f250b2c485bf6eb729f705f12fb469844"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-08/02-contract-edit-without-apply.json",
+      "sha256": "4e5ce4abbf1ef12ec2ea1433a9704f9d36cf66ba8c78a4c44a5bda118c38602d"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-08/03-apply-config-only.json",
+      "sha256": "a584735118c979253dca6ae122f90d6f1fafea254b8e52318434bff4fba8caca"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-08/04-atomic-config-and-contract-apply.json",
+      "sha256": "2ca765537e9820effa69dab6170d2c8119f709243be0624f0c701f8d2a68a85d"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-08/05-quality-policy-requires-new-confirmation.json",
+      "sha256": "f7ff1ca2c09630831e6510fb59aedd0f7d179b46404bb683d2d7f23501bbd481"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-08/06-confirmed-engineering-memory-replacement.json",
+      "sha256": "9053eb3702593ad3a2aa64a403b304394eb867edcaf81577130730836e3d14b0"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-08/07-generic-and-unconfirmed-memory-rejection.json",
+      "sha256": "dc1b9e3ec7f02dc030619a5d77af73b0006d92fea40b1285169149463c0a576c"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-08/08-post-commit-crash-and-same-key-retry.json",
+      "sha256": "31e7977315441057bcba7db9bc68f49005c7a7779605537366a22b88adc007fb"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-08/09-unresolved-side-effect-checkpoint-rejection.json",
+      "sha256": "0bd03c678c8b03d2d86859796f51b6e7311ae1a782a78d96e9ecb18d3fdbcaea"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-08/10-second-descendant-complete-chain-audit.json",
+      "sha256": "fb15376d31e7f8a4ce5f44c4365842c778245bb2275ef71dc4e11b2ffa06d1a3"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-09/01-config-edit-without-apply.json",
+      "sha256": "ed23fea3d651294c6acd70939794ccb2ddfcbc7a456523c9d6cd67e851571d08"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-09/02-contract-edit-without-apply.json",
+      "sha256": "934fb2feefdc79ea4d2a2e1508cf9144268c256fa8dd34e15bfae8ed550ca9de"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-09/03-apply-config-only.json",
+      "sha256": "e269ed5e7167b3300437875e3cd27e4a591c9d46d0bbadaa9fad6a02e5f9f38d"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-09/04-atomic-config-and-contract-apply.json",
+      "sha256": "d66dee86740a261f66908db74efa9dee3a7b08a2c7438821246b94c2e4ea7166"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-09/05-quality-policy-requires-new-confirmation.json",
+      "sha256": "fba5f380f707eff03a7897080a734b8a6aba9894f4e7e42e487b6a908730e0bc"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-09/06-confirmed-engineering-memory-replacement.json",
+      "sha256": "f0ce6804e902529cdd4eb78f572030ca7da42eec580cc459fde79666bcbfcc52"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-09/07-generic-and-unconfirmed-memory-rejection.json",
+      "sha256": "7bc8e18e2361a9b1dd5d6cfd010cc62e0d41c1241e9422ca6688bed94851ac66"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-09/08-post-commit-crash-and-same-key-retry.json",
+      "sha256": "51767ec01c350643b8ce504b314a028a94e536cc0d12196db27423c8fe92d23b"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-09/09-unresolved-side-effect-checkpoint-rejection.json",
+      "sha256": "81b2b93af34cd47cd64e050a56f61cdea1a177c0d28c0e4e8a934811afe8981a"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-09/10-second-descendant-complete-chain-audit.json",
+      "sha256": "7fb0235de6fde501271d37aaeddfc91b4ed531d87c0877b293055308b6bca93e"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-10/01-config-edit-without-apply.json",
+      "sha256": "8e7eca618455230915224e1b87cfd7dbcc28695fe70a5433b386b9495d6131dc"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-10/02-contract-edit-without-apply.json",
+      "sha256": "f689628800854849574e0829e4a64652aa3056e6880b2226bee401931ba304d2"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-10/03-apply-config-only.json",
+      "sha256": "6739e588497487968db4a79c0c43aab23217cb0b903468e381f13257df1bad96"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-10/04-atomic-config-and-contract-apply.json",
+      "sha256": "31faadba827f132b5f8dcf789c1d1cab30095949e1f7bedcda86f735de07580c"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-10/05-quality-policy-requires-new-confirmation.json",
+      "sha256": "fb9b7f65d97ad77bd2846b194136379fee525b2ef7f1c3e622c9f220c69f936e"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-10/06-confirmed-engineering-memory-replacement.json",
+      "sha256": "fec87429641af0b4e852e600b5eb4fb9d610b56cb90da40979335d3b3764407f"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-10/07-generic-and-unconfirmed-memory-rejection.json",
+      "sha256": "420a6dff03eef56be2834cd7ba7bc89de74d2809761cbcee1077aba94fb5ae43"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-10/08-post-commit-crash-and-same-key-retry.json",
+      "sha256": "a7cb69b757b90b34cdd92d2fd67da625bd8f73eb12b13b6fc33d98b8c8f2cd15"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-10/09-unresolved-side-effect-checkpoint-rejection.json",
+      "sha256": "b20ebdd38a0ae391e98cd9bfc16370ca4c7d590a70a2ce804e10bba0840eedfb"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/events/iteration-10/10-second-descendant-complete-chain-audit.json",
+      "sha256": "7c379b74fc7425e4592c60509331abf1b6b8179abfc006917cb54b0ad640bd3d"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/execution-inputs/iteration-01.json",
+      "sha256": "a47e4ad0713ca496a9febc8360bf7254815b2c8b0b0fc64129c4f97ed745ff47"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/execution-inputs/iteration-02.json",
+      "sha256": "f27d85bbfe7e308a04dd64bc9e6446014399cab5bb02b4af6521b18695ddbccc"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/execution-inputs/iteration-03.json",
+      "sha256": "495008987f39c8441de92cc8ad7f8158b234fceb86b07bc98251146f9ba0f4c9"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/execution-inputs/iteration-04.json",
+      "sha256": "0c38457211acb9be79ffcdcf19e7129b8611a5ded1563094a1dd235ff477208b"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/execution-inputs/iteration-05.json",
+      "sha256": "cbea37be5ff810c7223def5eca88610e8553cddd8da38b997ac30a0a5d53b8c1"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/execution-inputs/iteration-06.json",
+      "sha256": "dbf1886d483944417243eaada9a5f63fdbde0a2bdaeb02d7fa84350060345013"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/execution-inputs/iteration-07.json",
+      "sha256": "365cc359487f44966fe4da7cf576c15b77596283827411bfda3466867fd4a588"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/execution-inputs/iteration-08.json",
+      "sha256": "e164b7c79568bebb0532abb6f9fa91f16068bb2de2ee7415e227e3f9dce39292"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/execution-inputs/iteration-09.json",
+      "sha256": "f10829700613b7e8aee27a904b0ddf24d5102f4bb223412304fbf1a567696786"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/execution-inputs/iteration-10.json",
+      "sha256": "60939b7f44a88a96ca99eda98820cb82b6de0170884428765dfd6c94ba3df1be"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/tamper/amendment-parent.sqlite",
+      "sha256": "3dfea41e001ef4e435dc1efd5fee06106d48dd38950d2353976300e0b62be921"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/tamper/event-manifest.sqlite",
+      "sha256": "04fd3aa68dfa6cfb098000c046f7641351447b295a287c405840760ea98a6b76"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/tamper/version-body.sqlite",
+      "sha256": "b2000d8c06756a535ba153f45bd40c6451d444fab772d810138bc48a78489672"
+    },
+    {
+      "path": "artifacts/stage0/p4/6c983d1e-7185-4bfe-a497-f2cd3b41e2c6/workload-summary.json",
+      "sha256": "245982da9c0e09434f30fc249a2d784d80b222047ab983a9bee6765e9ff39eb6"
+    }
+  ],
+  "status": "passed"
+}

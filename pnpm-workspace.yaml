@@ -1,0 +1,11 @@
+packages:
+  - apps/*
+  - packages/*
+  - prototypes/*
+allowBuilds:
+  '@google/genai': false
+  esbuild: true
+  protobufjs: false
+minimumReleaseAgeExclude:
+  - tsx@4.23.8
+storeDir: .pnpm-store

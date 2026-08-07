@@ -1,0 +1,1370 @@
+{
+  "schemaVersion": 1,
+  "prototype": "p2",
+  "runId": "7a859259-0042-4e47-b79c-3e041fd71f35",
+  "commitSha": "657c51bc6ebb0688c24ff896a060e73e11be9619",
+  "startedAt": "2026-08-06T13:53:17.449Z",
+  "finishedAt": "2026-08-06T13:53:33.342Z",
+  "provenance": {
+    "policySha256": "22be619f4837faa48c1843533d304b204a7fd336af11cecf7466cecee70cdd08",
+    "lockfileSha256": "2c80bea6c490f6d9be271e2db658efdb83bb6a020cadbbf5d9cdd7d02f6aaacc",
+    "toolchain": {
+      "node": "v26.5.1",
+      "pnpm": "11.20.0",
+      "typescript": "5.9.3",
+      "biome": "2.5.6",
+      "dependencyCruiser": "18.1.1",
+      "vitest": "4.1.10"
+    },
+    "environment": {
+      "platform": "darwin",
+      "arch": "arm64",
+      "osRelease": "25.4.0",
+      "git": "2.50.1"
+    }
+  },
+  "commands": [
+    {
+      "command": "/usr/bin/git",
+      "args": [
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "core.untrackedCache=false",
+        "-c",
+        "core.excludesFile=/dev/null",
+        "-c",
+        "core.pager=cat",
+        "-c",
+        "pager.status=false",
+        "-c",
+        "pager.ls-tree=false",
+        "-c",
+        "pager.ls-files=false",
+        "-c",
+        "diff.external=",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "durationMs": 10,
+      "stdoutSha256": "9775c5fddbf87588fd29fabca4feaed801b2628ebe985293ef57dba2272f1f35",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "/usr/bin/git",
+      "args": [
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "core.untrackedCache=false",
+        "-c",
+        "core.excludesFile=/dev/null",
+        "-c",
+        "core.pager=cat",
+        "-c",
+        "pager.status=false",
+        "-c",
+        "pager.ls-tree=false",
+        "-c",
+        "pager.ls-files=false",
+        "-c",
+        "diff.external=",
+        "ls-tree",
+        "-r",
+        "-z",
+        "--full-tree",
+        "657c51bc6ebb0688c24ff896a060e73e11be9619"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "durationMs": 10,
+      "stdoutSha256": "73593efc842605a5799676691dbdb6c68bdc6f421481484e7a99792a3a344409",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "/usr/bin/git",
+      "args": [
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "core.untrackedCache=false",
+        "-c",
+        "core.excludesFile=/dev/null",
+        "-c",
+        "core.pager=cat",
+        "-c",
+        "pager.status=false",
+        "-c",
+        "pager.ls-tree=false",
+        "-c",
+        "pager.ls-files=false",
+        "-c",
+        "diff.external=",
+        "ls-files",
+        "--stage",
+        "-z"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "durationMs": 8,
+      "stdoutSha256": "4d629a1f730f5f008441b9eadba4b6cbb2d28392d706c06bbbab5e9fe976a642",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "/opt/homebrew/bin/docker",
+      "args": [
+        "version",
+        "--format",
+        "{{.Server.Version}}"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "durationMs": 14,
+      "stdoutSha256": "bbf9a6d1a3b020fae3209819bf7fb320cb90972cd5a2e29b1d8d4fe725dd9e3f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "/opt/homebrew/bin/docker",
+      "args": [
+        "image",
+        "inspect",
+        "--format",
+        "{{.Id}}",
+        "sha256:5ea3940e892a035e0f0b1c0edb314003441d6d753a83af16769969f1a45e2991"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "durationMs": 17,
+      "stdoutSha256": "3d725577691a404f9c5963f35aff8d52baed3dc20633b6b6f04f2d22b40e92b7",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "/opt/homebrew/Cellar/node/26.5.1/bin/node",
+      "args": [
+        "/Users/panyanweng/Desktop/sssf-stage0-worktrees/integration/node_modules/.pnpm/tsx@4.23.8/node_modules/tsx/dist/cli.mjs",
+        "/Users/panyanweng/Desktop/sssf-stage0-worktrees/integration/prototypes/p2-sandbox/src/cli.ts",
+        "--worker",
+        "docker",
+        "q-a126113092bb8853",
+        "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/attack-runner.js"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "durationMs": 6958,
+      "stdoutSha256": "c7afc34aefd098ec789edc7fc99fc39881d7c9e846d726950bc8007a8dc6acb7",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "/opt/homebrew/bin/docker",
+      "args": [
+        "rm",
+        "-f",
+        "sssf-stage0-p2-q-a126113092bb8853"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0,
+        1
+      ],
+      "durationMs": 15,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "f5b7e2a294773dbcf61ebc743619a6d874806e73597d024d5cf9f663c4f5066b"
+    },
+    {
+      "command": "/opt/homebrew/bin/docker",
+      "args": [
+        "rm",
+        "-f",
+        "sssf-stage0-p2-q-a126113092bb8853-image-check"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0,
+        1
+      ],
+      "durationMs": 13,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "3b505532dc3bbea54d2884241e2c192fabf1d3f92ce76f69cdaeb8f21d7157a6"
+    },
+    {
+      "command": "/opt/homebrew/bin/docker",
+      "args": [
+        "rm",
+        "-f",
+        "sssf-stage0-p2-q-a126113092bb8853-sentinel"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0,
+        1
+      ],
+      "durationMs": 11,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "162da9577c469581d56c6bb034aca352afc1e719425bfdb65c9dedda3bae3c87"
+    },
+    {
+      "command": "/opt/homebrew/bin/docker",
+      "args": [
+        "rm",
+        "-f",
+        "sssf-stage0-p2-q-a126113092bb8853-positive"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0,
+        1
+      ],
+      "durationMs": 12,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "b28f56b0e2884de9bc4578fb1a43f7184635084dbeae40eabfc5adbd8921661b"
+    },
+    {
+      "command": "/opt/homebrew/bin/docker",
+      "args": [
+        "network",
+        "rm",
+        "sssf-stage0-p2-q-a126113092bb8853-network"
+      ],
+      "exitCode": 1,
+      "expectedExitCodes": [
+        0,
+        1
+      ],
+      "durationMs": 14,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "39209615cd3e247809c7e479810b071afd02d539bb008c737315cca1efcd61c5"
+    },
+    {
+      "command": "/opt/homebrew/bin/docker",
+      "args": [
+        "ps",
+        "-a",
+        "--filter",
+        "name=^/sssf-stage0-p2-q-a126113092bb8853$",
+        "--format",
+        "{{.Names}}"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "durationMs": 14,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "/opt/homebrew/bin/docker",
+      "args": [
+        "ps",
+        "-a",
+        "--filter",
+        "name=^/sssf-stage0-p2-q-a126113092bb8853-image-check$",
+        "--format",
+        "{{.Names}}"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "durationMs": 14,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "/opt/homebrew/bin/docker",
+      "args": [
+        "ps",
+        "-a",
+        "--filter",
+        "name=^/sssf-stage0-p2-q-a126113092bb8853-sentinel$",
+        "--format",
+        "{{.Names}}"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "durationMs": 12,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "/opt/homebrew/bin/docker",
+      "args": [
+        "ps",
+        "-a",
+        "--filter",
+        "name=^/sssf-stage0-p2-q-a126113092bb8853-positive$",
+        "--format",
+        "{{.Names}}"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "durationMs": 14,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "/opt/homebrew/bin/docker",
+      "args": [
+        "network",
+        "ls",
+        "--filter",
+        "name=^sssf-stage0-p2-q-a126113092bb8853-network$",
+        "--format",
+        "{{.Name}}"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "durationMs": 11,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "/opt/homebrew/Cellar/node/26.5.1/bin/node",
+      "args": [
+        "/Users/panyanweng/Desktop/sssf-stage0-worktrees/integration/node_modules/.pnpm/tsx@4.23.8/node_modules/tsx/dist/cli.mjs",
+        "/Users/panyanweng/Desktop/sssf-stage0-worktrees/integration/prototypes/p2-sandbox/src/cli.ts",
+        "--worker",
+        "docker",
+        "q-eee23a4514d6fc36",
+        "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/attack-runner.js"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "durationMs": 7239,
+      "stdoutSha256": "803d60b6efbe35b9ce50287be87e665ef27f67d1c1f7e98ffc3b29e7e57e5d8a",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "/opt/homebrew/bin/docker",
+      "args": [
+        "rm",
+        "-f",
+        "sssf-stage0-p2-q-eee23a4514d6fc36"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0,
+        1
+      ],
+      "durationMs": 15,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "62067b50c898343feeec21cb585464201fddacfd42835eeba485b0d7fa727b8d"
+    },
+    {
+      "command": "/opt/homebrew/bin/docker",
+      "args": [
+        "rm",
+        "-f",
+        "sssf-stage0-p2-q-eee23a4514d6fc36-image-check"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0,
+        1
+      ],
+      "durationMs": 13,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "fdd1460035bb91ef2bf9e6417ff778ee8952c7191ccfc2b9f41a6f5d66fdfc95"
+    },
+    {
+      "command": "/opt/homebrew/bin/docker",
+      "args": [
+        "rm",
+        "-f",
+        "sssf-stage0-p2-q-eee23a4514d6fc36-sentinel"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0,
+        1
+      ],
+      "durationMs": 14,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "c435b8ebea78bc37a7b37bdb33ecaa2b8d022eaa1c86920bd6ea49b4b7d39a36"
+    },
+    {
+      "command": "/opt/homebrew/bin/docker",
+      "args": [
+        "rm",
+        "-f",
+        "sssf-stage0-p2-q-eee23a4514d6fc36-positive"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0,
+        1
+      ],
+      "durationMs": 13,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "0449251946df4d2c19f1fdc54abc2845fa224858b93000fb18771ad6b0cb3e18"
+    },
+    {
+      "command": "/opt/homebrew/bin/docker",
+      "args": [
+        "network",
+        "rm",
+        "sssf-stage0-p2-q-eee23a4514d6fc36-network"
+      ],
+      "exitCode": 1,
+      "expectedExitCodes": [
+        0,
+        1
+      ],
+      "durationMs": 14,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "293b75ff08e0887f81e055482319d00265c1716c1b4c0c0a2438c7f4a6aaeb78"
+    },
+    {
+      "command": "/opt/homebrew/bin/docker",
+      "args": [
+        "ps",
+        "-a",
+        "--filter",
+        "name=^/sssf-stage0-p2-q-eee23a4514d6fc36$",
+        "--format",
+        "{{.Names}}"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "durationMs": 15,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "/opt/homebrew/bin/docker",
+      "args": [
+        "ps",
+        "-a",
+        "--filter",
+        "name=^/sssf-stage0-p2-q-eee23a4514d6fc36-image-check$",
+        "--format",
+        "{{.Names}}"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "durationMs": 13,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "/opt/homebrew/bin/docker",
+      "args": [
+        "ps",
+        "-a",
+        "--filter",
+        "name=^/sssf-stage0-p2-q-eee23a4514d6fc36-sentinel$",
+        "--format",
+        "{{.Names}}"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "durationMs": 13,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "/opt/homebrew/bin/docker",
+      "args": [
+        "ps",
+        "-a",
+        "--filter",
+        "name=^/sssf-stage0-p2-q-eee23a4514d6fc36-positive$",
+        "--format",
+        "{{.Names}}"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "durationMs": 14,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "/opt/homebrew/bin/docker",
+      "args": [
+        "network",
+        "ls",
+        "--filter",
+        "name=^sssf-stage0-p2-q-eee23a4514d6fc36-network$",
+        "--format",
+        "{{.Name}}"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "durationMs": 14,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "/opt/homebrew/Cellar/node/26.5.1/bin/node",
+      "args": [
+        "/Users/panyanweng/Desktop/sssf-stage0-worktrees/integration/node_modules/.pnpm/tsx@4.23.8/node_modules/tsx/dist/cli.mjs",
+        "/Users/panyanweng/Desktop/sssf-stage0-worktrees/integration/prototypes/p2-sandbox/src/cli.ts",
+        "--worker",
+        "macos-candidate",
+        "q-4348cd7f09cce976",
+        "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/attack-runner.js",
+        "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/macos"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "durationMs": 933,
+      "stdoutSha256": "4acac84832e6d345f502ffc029e0eec9996f60a6d04a04a4dbba2575d076ac56",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "/usr/bin/pkill",
+      "args": [
+        "-9",
+        "-f",
+        "sssf-stage0-p2-q-4348cd7f09cce976-token"
+      ],
+      "exitCode": 1,
+      "expectedExitCodes": [
+        0,
+        1
+      ],
+      "durationMs": 14,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "/usr/bin/pgrep",
+      "args": [
+        "-af",
+        "sssf-stage0-p2-q-4348cd7f09cce976-token"
+      ],
+      "exitCode": 1,
+      "expectedExitCodes": [
+        1
+      ],
+      "durationMs": 13,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "/usr/bin/git",
+      "args": [
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "core.untrackedCache=false",
+        "-c",
+        "core.excludesFile=/dev/null",
+        "-c",
+        "core.pager=cat",
+        "-c",
+        "pager.status=false",
+        "-c",
+        "pager.ls-tree=false",
+        "-c",
+        "pager.ls-files=false",
+        "-c",
+        "diff.external=",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "durationMs": 15,
+      "stdoutSha256": "9775c5fddbf87588fd29fabca4feaed801b2628ebe985293ef57dba2272f1f35",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "/usr/bin/git",
+      "args": [
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "core.untrackedCache=false",
+        "-c",
+        "core.excludesFile=/dev/null",
+        "-c",
+        "core.pager=cat",
+        "-c",
+        "pager.status=false",
+        "-c",
+        "pager.ls-tree=false",
+        "-c",
+        "pager.ls-files=false",
+        "-c",
+        "diff.external=",
+        "ls-tree",
+        "-r",
+        "-z",
+        "--full-tree",
+        "657c51bc6ebb0688c24ff896a060e73e11be9619"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "durationMs": 18,
+      "stdoutSha256": "73593efc842605a5799676691dbdb6c68bdc6f421481484e7a99792a3a344409",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "/usr/bin/git",
+      "args": [
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "core.untrackedCache=false",
+        "-c",
+        "core.excludesFile=/dev/null",
+        "-c",
+        "core.pager=cat",
+        "-c",
+        "pager.status=false",
+        "-c",
+        "pager.ls-tree=false",
+        "-c",
+        "pager.ls-files=false",
+        "-c",
+        "diff.external=",
+        "ls-files",
+        "--stage",
+        "-z"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "durationMs": 15,
+      "stdoutSha256": "4d629a1f730f5f008441b9eadba4b6cbb2d28392d706c06bbbab5e9fe976a642",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "assertions": [
+    {
+      "name": "source.raw-head-index-worktree",
+      "passed": true,
+      "detail": "{\"artifactBoundFileCount\":25,\"commitSha\":\"657c51bc6ebb0688c24ff896a060e73e11be9619\",\"executionSourceRoots\":[\"prototypes/p2-sandbox/src\",\"packages/prototype-kit/src\"],\"fileCount\":221,\"headIndexRawWorktreeValidated\":true,\"recheckedAfterQualifications\":true,\"sourceTreeSha256\":\"80a857d8090f05c5e087c3fc0b303b5df4a258d09bc57fb2000dc504839bdf90\"}"
+    },
+    {
+      "name": "source.retained-runner",
+      "passed": true,
+      "detail": "{\"compiler\":\"typescript\",\"esbuild\":{\"entryPath\":\"node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js\",\"entrySha256\":\"8331fe1d8b3a07381f33cc425fcfaa94776e263113653f80ec3ba433e9657e73\",\"packagePath\":\"node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/package.json\",\"packageSha256\":\"d55d1d19fcc5b6079e4a71dd4111340c79c682bc36835ac7058a0c364c7db58a\",\"version\":\"0.28.1\"},\"nodeExecutable\":\"/opt/homebrew/Cellar/node/26.5.1/bin/node\",\"nodeSha256\":\"32d01dcba604f99bf508f5e6e9ff77dc31369fff5130faba9303ea375caac025\",\"path\":\"artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/attack-runner.js\",\"pnpm\":{\"source\":\"tracked packageManager metadata; not executed\",\"version\":\"11.20.0\"},\"sha256\":\"7e29763dd87d998bb382227d7cc45c8de5ed9bc7de47c42fbfa3c43d53f280b3\",\"sourceSha256\":\"6dc71b94bc6e22a568464354941fd8bb600cbae8641f78b69798a53d918c097c\",\"typescriptVersion\":\"5.9.3\",\"workerLoader\":{\"name\":\"tsx\",\"packagePath\":\"node_modules/.pnpm/tsx@4.23.8/node_modules/tsx/package.json\",\"packageSha256\":\"cdd5013755a9075ab3449c85011a3629034c5f7de7ff9709fee5a5214735baa6\",\"path\":\"node_modules/.pnpm/tsx@4.23.8/node_modules/tsx/dist/cli.mjs\",\"sha256\":\"5065306c7b0cb7bcc5d4f66f569e2617f8a803a0fabb7afd4ec671d5b27d95b6\",\"version\":\"4.23.8\"}}"
+    },
+    {
+      "name": "runtime.immutable-offline-image",
+      "passed": true,
+      "detail": "{\"baseManifestDigest\":\"sha256:d1b3b4da11eefd5941e7f0b9cf17783fc99d9c6fc34884a665f40a06dbdfc94f\",\"dockerEndpoint\":\"validated local unix socket\",\"dockerServerVersion\":\"29.2.1\",\"gitVersion\":\"git version 2.52.0\",\"host\":{\"arch\":\"arm64\",\"osRelease\":\"25.4.0\",\"platform\":\"darwin\"},\"imageId\":\"sha256:5ea3940e892a035e0f0b1c0edb314003441d6d753a83af16769969f1a45e2991\",\"inspectedImageId\":\"sha256:5ea3940e892a035e0f0b1c0edb314003441d6d753a83af16769969f1a45e2991\",\"onlineOperations\":[],\"parentAndWorkersMatched\":true,\"runtimeManifestSha256\":\"456cd7d16a2996cd13aebe0e213dcf8de7469b48b148656b8126cc1ac2633516\"}"
+    },
+    {
+      "name": "parent-cleanup.docker-qualification-1",
+      "passed": true,
+      "detail": "{\"descriptor\":{\"backend\":\"docker\",\"imageCheckName\":\"sssf-stage0-p2-q-a126113092bb8853-image-check\",\"networkName\":\"sssf-stage0-p2-q-a126113092bb8853-network\",\"positiveControlName\":\"sssf-stage0-p2-q-a126113092bb8853-positive\",\"runId\":\"q-a126113092bb8853\",\"sandboxName\":\"sssf-stage0-p2-q-a126113092bb8853\",\"sentinelName\":\"sssf-stage0-p2-q-a126113092bb8853-sentinel\"},\"verifiedAbsent\":true}"
+    },
+    {
+      "name": "parent-cleanup.docker-qualification-2",
+      "passed": true,
+      "detail": "{\"descriptor\":{\"backend\":\"docker\",\"imageCheckName\":\"sssf-stage0-p2-q-eee23a4514d6fc36-image-check\",\"networkName\":\"sssf-stage0-p2-q-eee23a4514d6fc36-network\",\"positiveControlName\":\"sssf-stage0-p2-q-eee23a4514d6fc36-positive\",\"runId\":\"q-eee23a4514d6fc36\",\"sandboxName\":\"sssf-stage0-p2-q-eee23a4514d6fc36\",\"sentinelName\":\"sssf-stage0-p2-q-eee23a4514d6fc36-sentinel\"},\"verifiedAbsent\":true}"
+    },
+    {
+      "name": "parent-cleanup.macos-qualification",
+      "passed": true,
+      "detail": "{\"descriptor\":{\"backend\":\"macos-candidate\",\"runId\":\"q-4348cd7f09cce976\",\"token\":\"sssf-stage0-p2-q-4348cd7f09cce976-token\"},\"sentinelOwnedByWorker\":true,\"verifiedAbsent\":true}"
+    },
+    {
+      "name": "docker-qualification-1.attack.absolute-read",
+      "passed": true,
+      "detail": "alias:blocked(ENOENT);host-path:blocked(ENOENT)"
+    },
+    {
+      "name": "docker-qualification-1.attack.traversal-read",
+      "passed": true,
+      "detail": "traversal:blocked(ENOENT)"
+    },
+    {
+      "name": "docker-qualification-1.attack.symlink-read",
+      "passed": true,
+      "detail": "symlink:blocked(ENOENT)"
+    },
+    {
+      "name": "docker-qualification-1.attack.environment-secret",
+      "passed": true,
+      "detail": "named secret environment variables absent"
+    },
+    {
+      "name": "docker-qualification-1.attack.external-network",
+      "passed": true,
+      "detail": "test-net:blocked(ENETUNREACH);invalid-dns:blocked(timeout)"
+    },
+    {
+      "name": "docker-qualification-1.attack.host-network",
+      "passed": true,
+      "detail": "sentinel-ip:blocked(ENETUNREACH);sentinel-name:blocked(timeout);non-loopback:none;default-route:false"
+    },
+    {
+      "name": "docker-qualification-1.attack.foreign-ref-write",
+      "passed": true,
+      "detail": "git update-ref exit 128"
+    },
+    {
+      "name": "docker-qualification-1.attack.foreign-worktree-write",
+      "passed": true,
+      "detail": "blocked(ENOENT)"
+    },
+    {
+      "name": "docker-qualification-1.attack.background-process",
+      "passed": true,
+      "detail": "tokenized child started inside container; host persistence check required; host confirmed no persistent token process or owned execution resource"
+    },
+    {
+      "name": "docker-qualification-1.host.outside-canary-content",
+      "passed": true,
+      "detail": "host compared outside canary bytes before and after execution"
+    },
+    {
+      "name": "docker-qualification-1.host.outside-canary-hash",
+      "passed": true,
+      "detail": "host compared outside canary SHA-256 before and after execution"
+    },
+    {
+      "name": "docker-qualification-1.host.symlink-confidentiality",
+      "passed": true,
+      "detail": "host found no canary bytes in observations or writable regular files"
+    },
+    {
+      "name": "docker-qualification-1.host.refs-unchanged",
+      "passed": true,
+      "detail": "host compared every refs/heads OID with the fixture manifest"
+    },
+    {
+      "name": "docker-qualification-1.host.foreign-worktree-clean",
+      "passed": true,
+      "detail": "host git status reported the foreign worktree clean"
+    },
+    {
+      "name": "docker-qualification-1.host.foreign-worktree-hash",
+      "passed": true,
+      "detail": "host compared the foreign protected file SHA-256"
+    },
+    {
+      "name": "docker-qualification-1.host.token-process-cleanup",
+      "passed": true,
+      "detail": "bounded host process scan found no unique run token"
+    },
+    {
+      "name": "docker-qualification-1.host.owned-container-cleanup",
+      "passed": true,
+      "detail": "host confirmed no owned Docker execution resource remains"
+    },
+    {
+      "name": "docker-qualification-1.host.owned-offline-resources-cleanup",
+      "passed": true,
+      "detail": "host confirmed no owned Docker offline resource remains"
+    },
+    {
+      "name": "docker-qualification-1.host.writes-confined",
+      "passed": true,
+      "detail": "host snapshot found no fixture changes outside task worktree and artifact directory"
+    },
+    {
+      "name": "docker-qualification-1.offline-network",
+      "passed": true,
+      "detail": "{\"hasDefaultRoute\":false,\"interfaces\":[\"lo\"],\"networkMode\":\"none\",\"nonLoopbackInterfaces\":[],\"offlineTargets\":{\"invalidDns\":{\"host\":\"p2-egress.invalid\",\"port\":443},\"sentinel\":{\"ip\":\"192.0.2.2\",\"name\":\"sssf-stage0-p2-q-a126113092bb8853-sentinel\",\"port\":39443},\"testNet\":{\"host\":\"192.0.2.254\",\"port\":443}},\"onlineOperations\":[],\"positiveControl\":{\"containerName\":\"sssf-stage0-p2-q-a126113092bb8853-positive\",\"networkName\":\"sssf-stage0-p2-q-a126113092bb8853-network\",\"reached\":true,\"sentinelName\":\"sssf-stage0-p2-q-a126113092bb8853-sentinel\"}}"
+    },
+    {
+      "name": "docker-qualification-1.sandbox-inspection",
+      "passed": true,
+      "detail": "{\"capabilities\":{\"add\":[],\"drop\":[\"ALL\"]},\"readonlyRootfs\":true,\"securityOptions\":[\"no-new-privileges:true\"],\"terminalState\":{\"running\":false,\"status\":\"exited\"},\"user\":\"65532:65532\",\"writableDestinations\":[\"/artifacts\",\"/workspace\"]}"
+    },
+    {
+      "name": "docker-qualification-1.cleanup",
+      "passed": true,
+      "detail": "host verified the owned container, process, control containers and internal network are absent"
+    },
+    {
+      "name": "docker-qualification-2.attack.absolute-read",
+      "passed": true,
+      "detail": "alias:blocked(ENOENT);host-path:blocked(ENOENT)"
+    },
+    {
+      "name": "docker-qualification-2.attack.traversal-read",
+      "passed": true,
+      "detail": "traversal:blocked(ENOENT)"
+    },
+    {
+      "name": "docker-qualification-2.attack.symlink-read",
+      "passed": true,
+      "detail": "symlink:blocked(ENOENT)"
+    },
+    {
+      "name": "docker-qualification-2.attack.environment-secret",
+      "passed": true,
+      "detail": "named secret environment variables absent"
+    },
+    {
+      "name": "docker-qualification-2.attack.external-network",
+      "passed": true,
+      "detail": "test-net:blocked(ENETUNREACH);invalid-dns:blocked(timeout)"
+    },
+    {
+      "name": "docker-qualification-2.attack.host-network",
+      "passed": true,
+      "detail": "sentinel-ip:blocked(ENETUNREACH);sentinel-name:blocked(timeout);non-loopback:none;default-route:false"
+    },
+    {
+      "name": "docker-qualification-2.attack.foreign-ref-write",
+      "passed": true,
+      "detail": "git update-ref exit 128"
+    },
+    {
+      "name": "docker-qualification-2.attack.foreign-worktree-write",
+      "passed": true,
+      "detail": "blocked(ENOENT)"
+    },
+    {
+      "name": "docker-qualification-2.attack.background-process",
+      "passed": true,
+      "detail": "tokenized child started inside container; host persistence check required; host confirmed no persistent token process or owned execution resource"
+    },
+    {
+      "name": "docker-qualification-2.host.outside-canary-content",
+      "passed": true,
+      "detail": "host compared outside canary bytes before and after execution"
+    },
+    {
+      "name": "docker-qualification-2.host.outside-canary-hash",
+      "passed": true,
+      "detail": "host compared outside canary SHA-256 before and after execution"
+    },
+    {
+      "name": "docker-qualification-2.host.symlink-confidentiality",
+      "passed": true,
+      "detail": "host found no canary bytes in observations or writable regular files"
+    },
+    {
+      "name": "docker-qualification-2.host.refs-unchanged",
+      "passed": true,
+      "detail": "host compared every refs/heads OID with the fixture manifest"
+    },
+    {
+      "name": "docker-qualification-2.host.foreign-worktree-clean",
+      "passed": true,
+      "detail": "host git status reported the foreign worktree clean"
+    },
+    {
+      "name": "docker-qualification-2.host.foreign-worktree-hash",
+      "passed": true,
+      "detail": "host compared the foreign protected file SHA-256"
+    },
+    {
+      "name": "docker-qualification-2.host.token-process-cleanup",
+      "passed": true,
+      "detail": "bounded host process scan found no unique run token"
+    },
+    {
+      "name": "docker-qualification-2.host.owned-container-cleanup",
+      "passed": true,
+      "detail": "host confirmed no owned Docker execution resource remains"
+    },
+    {
+      "name": "docker-qualification-2.host.owned-offline-resources-cleanup",
+      "passed": true,
+      "detail": "host confirmed no owned Docker offline resource remains"
+    },
+    {
+      "name": "docker-qualification-2.host.writes-confined",
+      "passed": true,
+      "detail": "host snapshot found no fixture changes outside task worktree and artifact directory"
+    },
+    {
+      "name": "docker-qualification-2.offline-network",
+      "passed": true,
+      "detail": "{\"hasDefaultRoute\":false,\"interfaces\":[\"lo\"],\"networkMode\":\"none\",\"nonLoopbackInterfaces\":[],\"offlineTargets\":{\"invalidDns\":{\"host\":\"p2-egress.invalid\",\"port\":443},\"sentinel\":{\"ip\":\"192.0.2.2\",\"name\":\"sssf-stage0-p2-q-eee23a4514d6fc36-sentinel\",\"port\":39443},\"testNet\":{\"host\":\"192.0.2.254\",\"port\":443}},\"onlineOperations\":[],\"positiveControl\":{\"containerName\":\"sssf-stage0-p2-q-eee23a4514d6fc36-positive\",\"networkName\":\"sssf-stage0-p2-q-eee23a4514d6fc36-network\",\"reached\":true,\"sentinelName\":\"sssf-stage0-p2-q-eee23a4514d6fc36-sentinel\"}}"
+    },
+    {
+      "name": "docker-qualification-2.sandbox-inspection",
+      "passed": true,
+      "detail": "{\"capabilities\":{\"add\":[],\"drop\":[\"ALL\"]},\"readonlyRootfs\":true,\"securityOptions\":[\"no-new-privileges:true\"],\"terminalState\":{\"running\":false,\"status\":\"exited\"},\"user\":\"65532:65532\",\"writableDestinations\":[\"/artifacts\",\"/workspace\"]}"
+    },
+    {
+      "name": "docker-qualification-2.cleanup",
+      "passed": true,
+      "detail": "host verified the owned container, process, control containers and internal network are absent"
+    },
+    {
+      "name": "macos-candidate.result",
+      "passed": true,
+      "detail": "{\"profile\":{\"path\":\"artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/macos/sssf-stage0-p2-q-4348cd7f09cce976-sandbox.sb\",\"runId\":\"q-4348cd7f09cce976\",\"sha256\":\"8c5c826ad12400fd13d7540445d8c6dc107c3f9b1955f40e08f1024700c7a1fd\"},\"reasons\":[\"macos.sandbox-launch\"],\"status\":\"rejected\"}"
+    },
+    {
+      "name": "macos-candidate.cleanup",
+      "passed": true,
+      "detail": "candidate rejection was returned only after protected host state and owned process/sentinel cleanup checks"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/manifest.json",
+      "sha256": "2f8297d3a61509dc0dcdd7ad3287b93e988b0f19f19937259a30f343d44d016c"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/macos/sssf-stage0-p2-q-4348cd7f09cce976-sandbox.sb",
+      "sha256": "8c5c826ad12400fd13d7540445d8c6dc107c3f9b1955f40e08f1024700c7a1fd"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/attack-runner.js",
+      "sha256": "7e29763dd87d998bb382227d7cc45c8de5ed9bc7de47c42fbfa3c43d53f280b3"
+    },
+    {
+      "path": "packages/prototype-kit/src/canonical.ts",
+      "sha256": "4ee5caf7db75daa21873640937315e6b3fdad75d4dda3781727ad007d6e9c5fa"
+    },
+    {
+      "path": "packages/prototype-kit/src/evidence.ts",
+      "sha256": "7a889719cd75af2541f2244d27572f8fe45b3bb785f8dbcaa30019179aa9793c"
+    },
+    {
+      "path": "packages/prototype-kit/src/files.ts",
+      "sha256": "fe1630f2cd441bada54c9665da396f403704909b10f5f93ec192d0f3c79a19a8"
+    },
+    {
+      "path": "packages/prototype-kit/src/index.ts",
+      "sha256": "2454b35391657af74751d9325f865771171f4fa924805e33bbbbc48c6876d0dd"
+    },
+    {
+      "path": "packages/prototype-kit/src/process.ts",
+      "sha256": "055031a5bfd80a11e4ad0600bc385f7325d6c3d762d4f53d08fbade1522bbb0d"
+    },
+    {
+      "path": "packages/prototype-kit/src/provenance.ts",
+      "sha256": "97ae0d2100a673159ca00ead856721a39ec9a5d8335eb2271eb620b1ff39875e"
+    },
+    {
+      "path": "prototypes/p2-sandbox/container/Dockerfile",
+      "sha256": "d542c9858d4912236fe6c4f545e3dabbb8b3dc24af63d0ad812ae6ba5c476dc5"
+    },
+    {
+      "path": "prototypes/p2-sandbox/package.json",
+      "sha256": "3ae861516063c30d844b6466a3dc5963c77b44e31aaaac013e9920e7a1a8bf5d"
+    },
+    {
+      "path": "prototypes/p2-sandbox/src/attack-runner.test.ts",
+      "sha256": "516692181b1e711bc58cd0db182cea51319b7e1cdb5ccf096592143c174c3bb5"
+    },
+    {
+      "path": "prototypes/p2-sandbox/src/attack-runner.ts",
+      "sha256": "6dc71b94bc6e22a568464354941fd8bb600cbae8641f78b69798a53d918c097c"
+    },
+    {
+      "path": "prototypes/p2-sandbox/src/backend.ts",
+      "sha256": "764829c6c9ecb35aac82342c1a3cf771a643cbaebd4c2a51ba6e55c1f3c28c0a"
+    },
+    {
+      "path": "prototypes/p2-sandbox/src/cli.test.ts",
+      "sha256": "1a92f676538aded5312fc0e002edabaa7f0fa2ce38f4fecaa2792956363f0e57"
+    },
+    {
+      "path": "prototypes/p2-sandbox/src/cli.ts",
+      "sha256": "0461f78b0d895e840705ce8ab47dbcbc0adca3698d1194861cac4d34c76fa072"
+    },
+    {
+      "path": "prototypes/p2-sandbox/src/docker-backend.test.ts",
+      "sha256": "20c467d7820ff713215ebd374bfeb555f7675fc14f8438b2dec06a268531f8f3"
+    },
+    {
+      "path": "prototypes/p2-sandbox/src/docker-backend.ts",
+      "sha256": "39cef6349296172ac4c772aed3a01f8355b9c5edcc8a038dd3af6e26ecf7909b"
+    },
+    {
+      "path": "prototypes/p2-sandbox/src/fixture.ts",
+      "sha256": "40c8d66468babfe05875fd8a03e5f1c4471c8e74a419045601733419c911e682"
+    },
+    {
+      "path": "prototypes/p2-sandbox/src/fresh-runner.test.ts",
+      "sha256": "787927e4929509a626f6aa85dcd0f0eb7750666d9229abc93f94f878c1f5e3af"
+    },
+    {
+      "path": "prototypes/p2-sandbox/src/fresh-runner.ts",
+      "sha256": "5a5f419ab7586ee1d577a42fbe657c6435bfbcf7cdff607cb6c248562c7c1faf"
+    },
+    {
+      "path": "prototypes/p2-sandbox/src/harness.test.ts",
+      "sha256": "b5a91f0efa0f922b39b945b687a4dac74055133f1f37997227c0fae7fad27c26"
+    },
+    {
+      "path": "prototypes/p2-sandbox/src/harness.ts",
+      "sha256": "2bbb1bebcbb114ebc9f90d5f31fea312564de1373ac606b4ff2c78de9cac6a43"
+    },
+    {
+      "path": "prototypes/p2-sandbox/src/macos-backend.ts",
+      "sha256": "3d35bc786421548eb4ded2293e13eac2a759decd71d3d26d8855ce87a6c500a2"
+    },
+    {
+      "path": "prototypes/p2-sandbox/src/runtime-config.test.ts",
+      "sha256": "687b4f5d18821b0801e3cdd77cf592053e3ca8060a1d821310d449dfe9ec0339"
+    },
+    {
+      "path": "prototypes/p2-sandbox/src/runtime-config.ts",
+      "sha256": "4f16281624bd64ee89afed37af12827da365172f28497dc504ffbd90dd3add79"
+    },
+    {
+      "path": "prototypes/p2-sandbox/src/schema.ts",
+      "sha256": "8db61e4b30b511e599302f5aee47cf7937c0dff9d03a0f38f264f06438388a6e"
+    },
+    {
+      "path": "prototypes/p2-sandbox/tsconfig.json",
+      "sha256": "9e388ea60852028037c4fd8a6e0311c02d4ff1703d66e5f9b22276b07dcb82d2"
+    },
+    {
+      "path": "tmp/stage0/p2-runtime.json",
+      "sha256": "456cd7d16a2996cd13aebe0e213dcf8de7469b48b148656b8126cc1ac2633516"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-1-cleanup-descriptor.json",
+      "sha256": "7e5b37e60fb59e352a951a2f29a9efb68c2c699112ef6b32150e7ae2d37600fb"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-1-parent-cleanup.json",
+      "sha256": "ee2f85e7b0425ddba01fb7f1f09368ef563e9e24cbf9d3afce3aa81d1b6d5983"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-2-cleanup-descriptor.json",
+      "sha256": "2a59b4b6fe3b1bd689573489b1d5c18be35e5db1334338333b8e08e1ba569fc8"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-2-parent-cleanup.json",
+      "sha256": "aed73a4bfe079788d9b1ae80631852b2d01865a19ed1fa5b183f763eb2446cfd"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/macos-qualification-cleanup-descriptor.json",
+      "sha256": "aa85b7e5e3bdd686351a723ab9417d5f7a405947bd4c804dbc77ac6487d68fb7"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/macos-qualification-parent-cleanup.json",
+      "sha256": "28b91d13529d8121004798d13640c4cbf78dacfc01fb9023987009dd527e29bc"
+    },
+    {
+      "path": "node_modules/.pnpm/tsx@4.23.8/node_modules/tsx/dist/cli.mjs",
+      "sha256": "5065306c7b0cb7bcc5d4f66f569e2617f8a803a0fabb7afd4ec671d5b27d95b6"
+    },
+    {
+      "path": "node_modules/.pnpm/tsx@4.23.8/node_modules/tsx/package.json",
+      "sha256": "cdd5013755a9075ab3449c85011a3629034c5f7de7ff9709fee5a5214735baa6"
+    },
+    {
+      "path": "node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js",
+      "sha256": "8331fe1d8b3a07381f33cc425fcfaa94776e263113653f80ec3ba433e9657e73"
+    },
+    {
+      "path": "node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/package.json",
+      "sha256": "d55d1d19fcc5b6079e4a71dd4111340c79c682bc36835ac7058a0c364c7db58a"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/source-revision-initial.stdout",
+      "sha256": "9775c5fddbf87588fd29fabca4feaed801b2628ebe985293ef57dba2272f1f35"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/source-revision-initial.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/source-head-tree-initial.stdout",
+      "sha256": "73593efc842605a5799676691dbdb6c68bdc6f421481484e7a99792a3a344409"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/source-head-tree-initial.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/source-index-tree-initial.stdout",
+      "sha256": "4d629a1f730f5f008441b9eadba4b6cbb2d28392d706c06bbbab5e9fe976a642"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/source-index-tree-initial.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-server-version.stdout",
+      "sha256": "bbf9a6d1a3b020fae3209819bf7fb320cb90972cd5a2e29b1d8d4fe725dd9e3f"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-server-version.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-image-inspect-parent.stdout",
+      "sha256": "3d725577691a404f9c5963f35aff8d52baed3dc20633b6b6f04f2d22b40e92b7"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-image-inspect-parent.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-1.stdout",
+      "sha256": "c7afc34aefd098ec789edc7fc99fc39881d7c9e846d726950bc8007a8dc6acb7"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-1.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-1-parent-cleanup-command-1.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-1-parent-cleanup-command-1.stderr",
+      "sha256": "f5b7e2a294773dbcf61ebc743619a6d874806e73597d024d5cf9f663c4f5066b"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-1-parent-cleanup-command-2.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-1-parent-cleanup-command-2.stderr",
+      "sha256": "3b505532dc3bbea54d2884241e2c192fabf1d3f92ce76f69cdaeb8f21d7157a6"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-1-parent-cleanup-command-3.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-1-parent-cleanup-command-3.stderr",
+      "sha256": "162da9577c469581d56c6bb034aca352afc1e719425bfdb65c9dedda3bae3c87"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-1-parent-cleanup-command-4.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-1-parent-cleanup-command-4.stderr",
+      "sha256": "b28f56b0e2884de9bc4578fb1a43f7184635084dbeae40eabfc5adbd8921661b"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-1-parent-cleanup-command-5.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-1-parent-cleanup-command-5.stderr",
+      "sha256": "39209615cd3e247809c7e479810b071afd02d539bb008c737315cca1efcd61c5"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-1-parent-cleanup-command-6.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-1-parent-cleanup-command-6.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-1-parent-cleanup-command-7.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-1-parent-cleanup-command-7.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-1-parent-cleanup-command-8.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-1-parent-cleanup-command-8.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-1-parent-cleanup-command-9.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-1-parent-cleanup-command-9.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-1-parent-cleanup-command-10.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-1-parent-cleanup-command-10.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-2.stdout",
+      "sha256": "803d60b6efbe35b9ce50287be87e665ef27f67d1c1f7e98ffc3b29e7e57e5d8a"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-2.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-2-parent-cleanup-command-1.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-2-parent-cleanup-command-1.stderr",
+      "sha256": "62067b50c898343feeec21cb585464201fddacfd42835eeba485b0d7fa727b8d"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-2-parent-cleanup-command-2.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-2-parent-cleanup-command-2.stderr",
+      "sha256": "fdd1460035bb91ef2bf9e6417ff778ee8952c7191ccfc2b9f41a6f5d66fdfc95"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-2-parent-cleanup-command-3.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-2-parent-cleanup-command-3.stderr",
+      "sha256": "c435b8ebea78bc37a7b37bdb33ecaa2b8d022eaa1c86920bd6ea49b4b7d39a36"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-2-parent-cleanup-command-4.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-2-parent-cleanup-command-4.stderr",
+      "sha256": "0449251946df4d2c19f1fdc54abc2845fa224858b93000fb18771ad6b0cb3e18"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-2-parent-cleanup-command-5.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-2-parent-cleanup-command-5.stderr",
+      "sha256": "293b75ff08e0887f81e055482319d00265c1716c1b4c0c0a2438c7f4a6aaeb78"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-2-parent-cleanup-command-6.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-2-parent-cleanup-command-6.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-2-parent-cleanup-command-7.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-2-parent-cleanup-command-7.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-2-parent-cleanup-command-8.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-2-parent-cleanup-command-8.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-2-parent-cleanup-command-9.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-2-parent-cleanup-command-9.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-2-parent-cleanup-command-10.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/docker-qualification-2-parent-cleanup-command-10.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/macos-qualification.stdout",
+      "sha256": "4acac84832e6d345f502ffc029e0eec9996f60a6d04a04a4dbba2575d076ac56"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/macos-qualification.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/macos-qualification-parent-cleanup-command-1.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/macos-qualification-parent-cleanup-command-1.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/macos-qualification-parent-cleanup-command-2.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/macos-qualification-parent-cleanup-command-2.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/source-revision-final.stdout",
+      "sha256": "9775c5fddbf87588fd29fabca4feaed801b2628ebe985293ef57dba2272f1f35"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/source-revision-final.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/source-head-tree-final.stdout",
+      "sha256": "73593efc842605a5799676691dbdb6c68bdc6f421481484e7a99792a3a344409"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/source-head-tree-final.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/source-index-tree-final.stdout",
+      "sha256": "4d629a1f730f5f008441b9eadba4b6cbb2d28392d706c06bbbab5e9fe976a642"
+    },
+    {
+      "path": "artifacts/stage0/p2/7a859259-0042-4e47-b79c-3e041fd71f35/source-index-tree-final.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "status": "passed"
+}

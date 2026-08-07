@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "prototype": "p3",
+  "runId": "98fd9dd8-7330-42ab-bb35-41730d310a13",
+  "commitSha": "df519d20f08bf0e68b197139bfe3a1266dca7535",
+  "startedAt": "2026-08-06T13:54:24.667Z",
+  "finishedAt": "2026-08-06T13:55:21.959Z",
+  "provenance": {
+    "policySha256": "22be619f4837faa48c1843533d304b204a7fd336af11cecf7466cecee70cdd08",
+    "lockfileSha256": "2c80bea6c490f6d9be271e2db658efdb83bb6a020cadbbf5d9cdd7d02f6aaacc",
+    "toolchain": {
+      "node": "v26.5.1",
+      "pnpm": "11.20.0",
+      "typescript": "5.9.3",
+      "biome": "2.5.6",
+      "dependencyCruiser": "18.1.1",
+      "vitest": "4.1.10"
+    },
+    "environment": {
+      "platform": "darwin",
+      "arch": "arm64",
+      "osRelease": "25.4.0",
+      "git": "2.50.1"
+    }
+  },
+  "commands": [
+    {
+      "command": "git",
+      "args": [
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "durationMs": 24,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git",
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "durationMs": 16,
+      "stdoutSha256": "5c56eeea78846d0ff006192dca6461fb6069510190e312b143e4cd5345cb13d2",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git",
+      "args": [
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "durationMs": 14,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git",
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "durationMs": 10,
+      "stdoutSha256": "5c56eeea78846d0ff006192dca6461fb6069510190e312b143e4cd5345cb13d2",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "assertions": [
+    {
+      "name": "all scenarios passed fsck",
+      "passed": true,
+      "detail": "Every captured fixture ran git fsck --strict with exit 0."
+    },
+    {
+      "name": "all scenarios isolate worktrees and indexes",
+      "passed": true,
+      "detail": "Every snapshot has three registered worktrees and three distinct existing indexes."
+    },
+    {
+      "name": "all scenarios record initial and final refs",
+      "passed": true,
+      "detail": "Each fixture records its initial refs plus final task and integration refs."
+    },
+    {
+      "name": "all scenarios record process ids and fencing tokens",
+      "passed": true,
+      "detail": "Scenario and owned-child process IDs plus every durable operation fencing token are present."
+    },
+    {
+      "name": "merge conflicts retain fenced durable preparation diagnostics",
+      "passed": true,
+      "detail": "Every merge-conflict snapshot retains one strict fenced preparation row for restart recovery."
+    },
+    {
+      "name": "all scenarios leave no lock files",
+      "passed": true,
+      "detail": "No captured fixture retained a Git lock file."
+    },
+    {
+      "name": "all task event histories are continuous and append-only",
+      "passed": true,
+      "detail": "170 task events start at version 1, advance without gaps, and reject UPDATE/DELETE."
+    },
+    {
+      "name": "all task projections rebuild exactly from events",
+      "passed": true,
+      "detail": "Every scenario deletes all task projections, rebuilds each task from events, and matches the original rows exactly."
+    },
+    {
+      "name": "each iteration ran the six required scenarios",
+      "passed": true,
+      "detail": "Each iteration uses the ordered six-scenario real-process matrix."
+    },
+    {
+      "name": "matrix completed the required fresh rounds",
+      "passed": true,
+      "detail": "10 rounds produced 60 distinct fixtures."
+    },
+    {
+      "name": "matrix records CAS winners losers crash and recovery",
+      "passed": true,
+      "detail": "Captured outcomes include a CAS conflict, post-CAS SIGKILL recovery, stale-token rejection, and dual recovery."
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "tmp/stage0/artifacts/stage0/p3/98fd9dd8-7330-42ab-bb35-41730d310a13/matrix.json",
+      "sha256": "9a3edec9943ceb38b966883fb9f22672bf4395adbcea5fe6edc41d82b24547f5"
+    },
+    {
+      "path": "tmp/stage0/artifacts/stage0/p3/98fd9dd8-7330-42ab-bb35-41730d310a13/summary.json",
+      "sha256": "dfb53ec3bb312518b2036a9eb4a0bf54664e1708663d170ed1b6264f615c05f5"
+    }
+  ],
+  "status": "passed"
+}

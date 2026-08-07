@@ -1,0 +1,31 @@
+{
+  "name": "sssf",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.20.0",
+  "engines": {
+    "node": "^24.15.0 || >=26.0.0"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.typecheck.json --pretty false",
+    "lint": "biome lint --error-on-warnings apps packages prototypes tooling vitest.config.ts && tsx tooling/quality/check-policy.ts",
+    "lint:imports": "depcruise --config .dependency-cruiser.json apps packages prototypes tooling vitest.config.ts",
+    "test": "vitest run",
+    "build": "tsc -p tsconfig.build.json --pretty false",
+    "prototype:p1": "tsx prototypes/p1-side-effects/src/harness.ts",
+    "prototypes:verify": "tsx tooling/prototypes/verify-evidence.ts",
+    "check": "pnpm typecheck && pnpm lint && pnpm lint:imports && pnpm test && pnpm build"
+  },
+  "dependencies": {
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.6",
+    "@types/node": "26.1.2",
+    "dependency-cruiser": "18.1.1",
+    "tsx": "4.23.8",
+    "typescript": "5.9.3",
+    "vitest": "4.1.10"
+  }
+}

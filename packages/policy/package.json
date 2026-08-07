@@ -1,0 +1,15 @@
+{
+  "name": "@sssf/policy",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@sssf/config": "workspace:*",
+    "@sssf/shared": "workspace:*",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "vitest": "4.1.10"
+  }
+}

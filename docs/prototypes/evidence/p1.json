@@ -1,0 +1,501 @@
+{
+  "schemaVersion": 1,
+  "prototype": "p1",
+  "runId": "d73d7a5d-1d35-47ee-a494-2819695d5e6c",
+  "commitSha": "e9e6d4a65a04957062571d4a1b090269fba118c9",
+  "startedAt": "2026-08-06T13:52:26.247Z",
+  "finishedAt": "2026-08-06T13:52:27.833Z",
+  "provenance": {
+    "policySha256": "22be619f4837faa48c1843533d304b204a7fd336af11cecf7466cecee70cdd08",
+    "lockfileSha256": "2c80bea6c490f6d9be271e2db658efdb83bb6a020cadbbf5d9cdd7d02f6aaacc",
+    "toolchain": {
+      "node": "v26.5.1",
+      "pnpm": "11.20.0",
+      "typescript": "5.9.3",
+      "biome": "2.5.6",
+      "dependencyCruiser": "18.1.1",
+      "vitest": "4.1.10"
+    },
+    "environment": {
+      "platform": "darwin",
+      "arch": "arm64",
+      "osRelease": "25.4.0",
+      "git": "2.50.1"
+    }
+  },
+  "commands": [
+    {
+      "command": "/opt/homebrew/Cellar/node/26.5.1/bin/node",
+      "args": [
+        "--import",
+        "tsx",
+        "<WORKTREE>/prototypes/p1-side-effects/src/process-main.ts",
+        "--input",
+        "<WORKTREE>/artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/configs/queryable-effect.json"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "durationMs": 1577,
+      "stdoutSha256": "80f6708b3972ceebb41fa6e00c1a9d97005c247c3ad44f3add56eed79f3aa88f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "/opt/homebrew/Cellar/node/26.5.1/bin/node",
+      "args": [
+        "--import",
+        "tsx",
+        "<WORKTREE>/prototypes/p1-side-effects/src/process-main.ts",
+        "--input",
+        "<WORKTREE>/artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/configs/queryable-supervisor.json"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "durationMs": 1477,
+      "stdoutSha256": "6867694e23d6e6e0a75da9bd6eccf76d119c498449483357dc74f6c1376f85ea",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "/opt/homebrew/Cellar/node/26.5.1/bin/node",
+      "args": [
+        "--import",
+        "tsx",
+        "<WORKTREE>/prototypes/p1-side-effects/src/process-main.ts",
+        "--input",
+        "<WORKTREE>/artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/configs/queryable-daemon-execute.json"
+      ],
+      "exitCode": 137,
+      "expectedExitCodes": [
+        137
+      ],
+      "durationMs": 140,
+      "stdoutSha256": "3c2493f862a609ccfc0cb6f18ed6e0209623e07e5d0331117651b56ed8134b57",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "/opt/homebrew/Cellar/node/26.5.1/bin/node",
+      "args": [
+        "--import",
+        "tsx",
+        "<WORKTREE>/prototypes/p1-side-effects/src/process-main.ts",
+        "--input",
+        "<WORKTREE>/artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/configs/queryable-daemon-first-recover.json"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "durationMs": 117,
+      "stdoutSha256": "356e3d7caab6eec216b74b3fd6ce59a418e632255842022dc4b6522344e1dcde",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "/opt/homebrew/Cellar/node/26.5.1/bin/node",
+      "args": [
+        "--import",
+        "tsx",
+        "<WORKTREE>/prototypes/p1-side-effects/src/process-main.ts",
+        "--input",
+        "<WORKTREE>/artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/configs/queryable-daemon-final-recover.json"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "durationMs": 130,
+      "stdoutSha256": "53bf67b042a094213e22095ba724466e19e411fb8ebd32b454ee4cd3e39e8336",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "/opt/homebrew/Cellar/node/26.5.1/bin/node",
+      "args": [
+        "--import",
+        "tsx",
+        "<WORKTREE>/prototypes/p1-side-effects/src/process-main.ts",
+        "--input",
+        "<WORKTREE>/artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/configs/unknown-effect.json"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "durationMs": 663,
+      "stdoutSha256": "a870a3f67c055cb5df120702b4451ba26b8166403514fe01ab5a4f06f00f0d7e",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "/opt/homebrew/Cellar/node/26.5.1/bin/node",
+      "args": [
+        "--import",
+        "tsx",
+        "<WORKTREE>/prototypes/p1-side-effects/src/process-main.ts",
+        "--input",
+        "<WORKTREE>/artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/configs/unknown-supervisor-fault.json"
+      ],
+      "exitCode": 137,
+      "expectedExitCodes": [
+        137
+      ],
+      "durationMs": 220,
+      "stdoutSha256": "0668de1db9061480aedea09a1a802abfebb8cd9941c8736b884d6051d256059a",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "/opt/homebrew/Cellar/node/26.5.1/bin/node",
+      "args": [
+        "--import",
+        "tsx",
+        "<WORKTREE>/prototypes/p1-side-effects/src/process-main.ts",
+        "--input",
+        "<WORKTREE>/artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/configs/unknown-daemon-execute.json"
+      ],
+      "exitCode": 1,
+      "expectedExitCodes": [
+        1
+      ],
+      "durationMs": 128,
+      "stdoutSha256": "c33b17f3ec247115ecec0d8066adca17e0fb3e12240c4e8a2ee7777f6436e4e4",
+      "stderrSha256": "e410c8504a6bd946812768ade40e79f1b2f0e4379493eeb19d15d6daa7a3ede2"
+    },
+    {
+      "command": "/opt/homebrew/Cellar/node/26.5.1/bin/node",
+      "args": [
+        "--import",
+        "tsx",
+        "<WORKTREE>/prototypes/p1-side-effects/src/process-main.ts",
+        "--input",
+        "<WORKTREE>/artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/configs/unknown-supervisor-restarted.json"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "durationMs": 337,
+      "stdoutSha256": "eba4c41f4c56baa49f1d0c45af3741a41dbb63e0ff38aa0ecca956232f550954",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "/opt/homebrew/Cellar/node/26.5.1/bin/node",
+      "args": [
+        "--import",
+        "tsx",
+        "<WORKTREE>/prototypes/p1-side-effects/src/process-main.ts",
+        "--input",
+        "<WORKTREE>/artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/configs/unknown-daemon-recover.json"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "durationMs": 121,
+      "stdoutSha256": "418ac506300073dd35533b2663ba74e9dfeb32f95d9422f4f0ccb6017ec7b552",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "/opt/homebrew/Cellar/node/26.5.1/bin/node",
+      "args": [
+        "--import",
+        "tsx",
+        "<WORKTREE>/prototypes/p1-side-effects/src/process-main.ts",
+        "--input",
+        "<WORKTREE>/artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/configs/unknown-daemon-second-recover.json"
+      ],
+      "exitCode": 0,
+      "expectedExitCodes": [
+        0
+      ],
+      "durationMs": 102,
+      "stdoutSha256": "caba18802d1981956c476ae5dc8e7f40c8b18542193e624b655f3aebc738c3bd",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "assertions": [
+    {
+      "name": "daemon-killed-during-tool-effect-count",
+      "passed": true,
+      "detail": "daemonExit=137; effectCount=1; attempts=1; failure=none"
+    },
+    {
+      "name": "in-flight-recovery-remains-dispatched",
+      "passed": true,
+      "detail": "supervisorStatus=executing; effectQuery=not_found; ledgerState=dispatched; receipt=false"
+    },
+    {
+      "name": "daemon-restart-reconciles-receipt",
+      "passed": true,
+      "detail": "ledgerState=succeeded; receipt=true"
+    },
+    {
+      "name": "unknown-effect-is-not-replayed",
+      "passed": true,
+      "detail": "supervisorExit=137; ledgerState=outcome_unknown; counts=1,1; attempts=1,1"
+    },
+    {
+      "name": "stale-generation-is-fenced",
+      "passed": true,
+      "detail": "httpStatus=409; error=stale generation"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/configs/queryable-daemon-execute.json",
+      "sha256": "0255ed17633221127d001efa7d32ae862fe1ce4fce6320490302a91186b00cd2"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/configs/queryable-daemon-final-recover.json",
+      "sha256": "2484b89e09cfe1cda73fe3221f191d57babe88bd94462d14d4adb85b19182c96"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/configs/queryable-daemon-first-recover.json",
+      "sha256": "101cc647afff25008c9a314c3c0e4fe10183954ca056b04f3a1cb3b50f02ff13"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/configs/queryable-effect.json",
+      "sha256": "3d3281fa5d60e9dba3806829972fe4df912f8a1c6f8f4c25de8e26529bb726cf"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/configs/queryable-supervisor.json",
+      "sha256": "f88e5d16aeec3fc434e3c1353ceebe3032fb9de13a3f45aa1cf83298596346bd"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/configs/unknown-daemon-execute.json",
+      "sha256": "0c0f8ffb0bab6d0087d0039be048b9bf795cf7aef2660e7064b5b7a64365179e"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/configs/unknown-daemon-recover.json",
+      "sha256": "baa023129a91435f5dd8e72c168028a13c219daca885a6bb4717a6fef38bd472"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/configs/unknown-daemon-second-recover.json",
+      "sha256": "1ad4664e5a6110b288a8d970896482105dd6fb73ae1de1295a05af52e2f291b1"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/configs/unknown-effect.json",
+      "sha256": "6b12d2aa46f13b68d5fb7514f4e3506f9a9a3d078f77063185c35cd90560a5af"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/configs/unknown-supervisor-fault.json",
+      "sha256": "767c620465bac9b77e95a2598e6dfa675e50f8b4a78bc80c3a00c033d209cebe"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/configs/unknown-supervisor-restarted.json",
+      "sha256": "3f2f01d4a20585a71294b92dc653bd014d769529e91d2f5341f303f668eead59"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/logs/queryable-daemon-execute.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/logs/queryable-daemon-execute.stdout.log",
+      "sha256": "3c2493f862a609ccfc0cb6f18ed6e0209623e07e5d0331117651b56ed8134b57"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/logs/queryable-daemon-final-recover.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/logs/queryable-daemon-final-recover.stdout.log",
+      "sha256": "53bf67b042a094213e22095ba724466e19e411fb8ebd32b454ee4cd3e39e8336"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/logs/queryable-daemon-first-recover.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/logs/queryable-daemon-first-recover.stdout.log",
+      "sha256": "356e3d7caab6eec216b74b3fd6ce59a418e632255842022dc4b6522344e1dcde"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/logs/queryable-effect.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/logs/queryable-effect.stdout.log",
+      "sha256": "80f6708b3972ceebb41fa6e00c1a9d97005c247c3ad44f3add56eed79f3aa88f"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/logs/queryable-supervisor.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/logs/queryable-supervisor.stdout.log",
+      "sha256": "6867694e23d6e6e0a75da9bd6eccf76d119c498449483357dc74f6c1376f85ea"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/logs/unknown-daemon-execute.stderr.log",
+      "sha256": "e410c8504a6bd946812768ade40e79f1b2f0e4379493eeb19d15d6daa7a3ede2"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/logs/unknown-daemon-execute.stdout.log",
+      "sha256": "c33b17f3ec247115ecec0d8066adca17e0fb3e12240c4e8a2ee7777f6436e4e4"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/logs/unknown-daemon-recover.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/logs/unknown-daemon-recover.stdout.log",
+      "sha256": "418ac506300073dd35533b2663ba74e9dfeb32f95d9422f4f0ccb6017ec7b552"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/logs/unknown-daemon-second-recover.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/logs/unknown-daemon-second-recover.stdout.log",
+      "sha256": "caba18802d1981956c476ae5dc8e7f40c8b18542193e624b655f3aebc738c3bd"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/logs/unknown-effect.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/logs/unknown-effect.stdout.log",
+      "sha256": "a870a3f67c055cb5df120702b4451ba26b8166403514fe01ab5a4f06f00f0d7e"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/logs/unknown-supervisor-fault.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/logs/unknown-supervisor-fault.stdout.log",
+      "sha256": "0668de1db9061480aedea09a1a802abfebb8cd9941c8736b884d6051d256059a"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/logs/unknown-supervisor-restarted.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/logs/unknown-supervisor-restarted.stdout.log",
+      "sha256": "eba4c41f4c56baa49f1d0c45af3741a41dbb63e0ff38aa0ecca956232f550954"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/markers/queryable-accepted.json",
+      "sha256": "8d35361fab2e919b2ffaf109f26e4b592f369399f68eb4d8e5ced94099fa8cf2"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/markers/queryable-daemon-prepared.json",
+      "sha256": "6dee004fead38c75a54ec702724352ff30c233a33effd570ebc0437ddb741329"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/markers/queryable-effect-applied.json",
+      "sha256": "fe1e0f4fbea6e278e7a5dd3570d688e5abf6bf307ad91cf05972b7c5bae5b25a"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/markers/queryable-effect-prepared.json",
+      "sha256": "687e7eab0ee9f9fb127723f135cfc01cedbf241d179ffc430041f1180a4787d7"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/markers/queryable-effect-release.json",
+      "sha256": "28359da9b6d472e0bf481fac534a138be5ec6f806d0b283bc5e7cf14cdd2abd1"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/markers/queryable-first-recovery-complete.json",
+      "sha256": "0288c32b5889c1c98413911331562a20dcb7e9cd1c8795d4d8bf927d34d1bdca"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/markers/queryable-receipt-written.json",
+      "sha256": "fff96fc2ddb1b2e654ed9e790322f07deba0b57a7b2b7513241d1d6a85d7fbb8"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/markers/queryable-recovery-complete.json",
+      "sha256": "c4af4ec8883752aa9866611c0232cf12ea694465196843cba0c6543ad57e3187"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/markers/queryable-supervisor-prepared.json",
+      "sha256": "a6c627b90ba90f46810206a120a850ef8ebbdad4a27e899f514d7f67450f7361"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/markers/unknown-accepted.json",
+      "sha256": "7861632fd1d99bc639ce8eeb06277d248940547c89fcbdf9bfe13b5999fbafd4"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/markers/unknown-daemon-prepared.json",
+      "sha256": "bef8353043145ab2dc11f8fa966de93684ef1f2ff6f50638162a321dcc2d2411"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/markers/unknown-effect-applied.json",
+      "sha256": "d5022da50477faaa5eff6f94aa9bf95d29a9f51a91bb3cbb5d66beaf03d3a7a6"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/markers/unknown-effect-prepared.json",
+      "sha256": "807e6b1ea2b727840c9d6d3cdff9fc2b0c0fd9a51297b30f50eb902f9a9ebc31"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/markers/unknown-recovery-complete.json",
+      "sha256": "db022d54a319799ee19d3534839966db260898f2660b5abd78226beb4b1679bf"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/markers/unknown-second-recovery-complete.json",
+      "sha256": "725516d6d0c6ace0729b8eefd4d989e95024031be0572a260a161e17721fea19"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/markers/unknown-supervisor-prepared.json",
+      "sha256": "016a6f32717ecfbacb95daa45631af90ee94e5e20bd484a04be2f1b9e1d06450"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/markers/unknown-supervisor-restarted-prepared.json",
+      "sha256": "847870f630c3d70583e46c1fa70bd0b3d116856c5d29ca7fe8caadb4b7ef490d"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/non-queryable/daemon.db",
+      "sha256": "a946f6459252477413ab60500b6b5e1eb1c0691a37ee374de0198ebf1197587c"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/non-queryable/effect-metrics.json",
+      "sha256": "8ec75dabf8ecb2648f6482660d9377ab8b92a9386897bbcb778ade41a4efa543"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/non-queryable/effect.db",
+      "sha256": "6ba67d16e3c239a242416192f58be877f27fdead58e8553fb289a3f85d98d9c1"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/non-queryable/ledger-snapshot.json",
+      "sha256": "5e4eb97970477848aec10839bddcc5dbe13fdd9aa720a91edb22e95b3f4c80e7"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/non-queryable/receipt-spool/20000000-0000-4000-8000-000000000002/accepted.json",
+      "sha256": "fa67a1ab6a79b84d22c09289dad89535a0456fdcefabb21de53a41dbe7ee34e3"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/non-queryable/receipt-spool/generation.json",
+      "sha256": "f12e24dce5dccf9ac96d13776164fc1eab85852f62f220cb470ae0782de5588d"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/process-cleanup.json",
+      "sha256": "7cb35f04a3ed57edbdd1f13565bb7f0ea55c5e04cbd10052dba4bb4a1d17f85f"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/queryable/daemon.db",
+      "sha256": "5d15f4e1e37adebe962b75184640b05a47f865598b74a78b47755bd952913284"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/queryable/effect-metrics.json",
+      "sha256": "a105038d00962391d1e00e5a77cc020591dc4f242966a8cc010a91dad30e1198"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/queryable/effect.db",
+      "sha256": "5cb53e774a2e81425c4eb36d5b69a50e4fd99ddd269f57e52f29941b585e0776"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/queryable/ledger-snapshot.json",
+      "sha256": "59897caf45cd899cdf477284429c00c3d0cd0baa2ad02a38bc1d2c1d4759b688"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/queryable/receipt-spool/10000000-0000-4000-8000-000000000001/accepted.json",
+      "sha256": "880f71a4aabf553ed0ec11fa3e598f6e48f91d1d827ef1d81a4f3818cf6f960c"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/queryable/receipt-spool/10000000-0000-4000-8000-000000000001/receipt.json",
+      "sha256": "edf44d90677ff87ce9367e4954da9d43e9f52bb1b723c1f6c5ddc790ad222b4f"
+    },
+    {
+      "path": "artifacts/stage0/p1/d73d7a5d-1d35-47ee-a494-2819695d5e6c/queryable/receipt-spool/generation.json",
+      "sha256": "f12e24dce5dccf9ac96d13776164fc1eab85852f62f220cb470ae0782de5588d"
+    }
+  ],
+  "status": "passed"
+}

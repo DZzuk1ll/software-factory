@@ -1,0 +1,32 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": ".build",
+    "declaration": true,
+    "sourceMap": true
+  },
+  "include": [
+    "apps/*/src/**/*.ts",
+    "apps/*/src/**/*.tsx",
+    "apps/*/src/**/*.mts",
+    "apps/*/src/**/*.cts",
+    "packages/*/src/**/*.ts",
+    "packages/*/src/**/*.tsx",
+    "packages/*/src/**/*.mts",
+    "packages/*/src/**/*.cts",
+    "prototypes/*/src/**/*.ts",
+    "prototypes/*/src/**/*.tsx",
+    "prototypes/*/src/**/*.mts",
+    "prototypes/*/src/**/*.cts",
+    "tooling/**/*.ts",
+    "tooling/**/*.tsx",
+    "tooling/**/*.mts",
+    "tooling/**/*.cts",
+    "*.ts",
+    "*.tsx",
+    "*.mts",
+    "*.cts"
+  ],
+  "exclude": ["**/*.test.ts", "**/*.type-test.ts", "node_modules", ".build", "artifacts"]
+}
