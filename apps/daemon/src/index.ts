@@ -5,8 +5,8 @@ export {
   type StartupRecoveryReport,
 } from "./runtime-daemon.js";
 export {
-  ProductSnapshotSchema,
   startProductServer,
+  type ProductPiRuntime,
   type ProductServerOptions,
   type StartedProductServer,
 } from "./product-server.js";
