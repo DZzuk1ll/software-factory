@@ -64,9 +64,9 @@ importers:
 
   apps/web:
     dependencies:
-      '@sssf/project-profile':
+      '@sssf/shared':
         specifier: workspace:*
-        version: link:../../packages/project-profile
+        version: link:../../packages/shared
       react:
         specifier: 19.2.8
         version: 19.2.8
