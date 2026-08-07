@@ -55,3 +55,5 @@ export function eventEnvelopeSchema<const Type extends string, Payload extends z
 export type EntityId = z.infer<typeof EntityIdSchema>;
 export type ContentId = z.infer<typeof ContentIdSchema>;
 export type ProtocolError = z.infer<typeof ProtocolErrorSchema>;
+
+export * from "./product.js";
