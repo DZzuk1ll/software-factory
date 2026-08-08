@@ -127,7 +127,11 @@ describe("alpha control center views", () => {
     expect(markup).toContain("下一步 · 等待确认");
     expect(markup).toContain("Worktree ·");
     expect(markup).toContain("/worktrees/alpha-control-center");
-    expect(markup).toContain("新任务");
+    expect(markup).not.toContain("＋ 新任务");
+    expect(markup).toContain('aria-label="生产队列汇总"');
+
+    const scopedMarkup = renderToStaticMarkup(createElement(FactoryBoard, { snapshot, scope: "attention", projectId, selectedTaskId: taskId }));
+    expect(scopedMarkup).not.toContain('aria-label="生产队列汇总"');
 
     const finishedSnapshot = FactorySnapshotSchema.parse({ ...snapshot, tasks: snapshot.tasks.map((task) => ({ ...task, status: "merged", currentStepId: null, stepRuns: task.stepRuns.map((run) => ({ ...run, status: "completed", progress: { ...run.progress, percent: 100, current: null, next: null }, finalSummary: run.stepId === secondStepId ? "实现完成" : run.finalSummary, finishedAt: now })) })) });
     const finishedMarkup = renderToStaticMarkup(createElement(FactoryBoard, { snapshot: finishedSnapshot, scope: "all", projectId, selectedTaskId: taskId }));
@@ -139,21 +143,32 @@ describe("alpha control center views", () => {
     const task = snapshot.tasks[0];
     expect(task).toBeDefined();
     if (task === undefined) return;
-    const markup = renderToStaticMarkup(createElement(TaskInspector, {
+    const props = {
       task,
       onAction: asyncNoop,
       onMerge: asyncNoop,
       loadMessages: async () => [],
-    }));
+    };
+    const markup = renderToStaticMarkup(createElement(TaskInspector, props));
 
     expect(markup).toContain("Profile");
     expect(markup).toContain("模型");
     expect(markup).toContain("思考等级");
+    expect(markup).toContain("Pi Session");
     expect(markup).toContain("展开完整会话");
-    expect(markup).toContain("合并到目标分支");
-    expect(markup).toContain("每步结果");
-    expect(markup).toContain("Agent 报告已验证");
-    expect(markup).toContain("下一步");
+    expect(markup).not.toContain("工作流进度");
+    expect(markup).not.toContain("交付摘要");
+
+    const workflowMarkup = renderToStaticMarkup(createElement(TaskInspector, { ...props, initialTab: "workflow" }));
+    expect(workflowMarkup).toContain("工作流进度");
+    expect(workflowMarkup).not.toContain("当前步骤");
+
+    const deliveryMarkup = renderToStaticMarkup(createElement(TaskInspector, { ...props, initialTab: "delivery" }));
+    expect(deliveryMarkup).toContain("合并到目标分支");
+    expect(deliveryMarkup).toContain("每步结果");
+    expect(deliveryMarkup).toContain("Agent 报告已验证");
+    expect(deliveryMarkup).toContain("下一步");
+    expect([...deliveryMarkup.matchAll(/交付 Alpha 控制台/g)]).toHaveLength(1);
 
     const terminalTask = FactorySnapshotSchema.parse({ ...snapshot, tasks: [{ ...task, status: "delivery_ready", currentStepId: null }] }).tasks[0];
     expect(terminalTask).toBeDefined();
@@ -165,6 +180,7 @@ describe("alpha control center views", () => {
       loadMessages: async () => [],
     }));
     expect(terminalMarkup).not.toContain("当前步骤");
+    expect(terminalMarkup).toContain("运行结果");
     expect(terminalMarkup).toContain("待交付");
   });
 

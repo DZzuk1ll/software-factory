@@ -39,7 +39,6 @@ export function ProjectsPage({ snapshot, projectId, onAddProject }: ProjectsPage
       <main className="content-page project-detail-page" data-page="project-detail">
         <PageHeader eyebrow="PROJECT / OVERVIEW" title={project.name} description="项目仓库、工作流和生产任务在这里形成一个真实的运行边界。">
           <a className="quiet-button" href={routeHref({ page: "workflows", mode: "library", projectId: project.id })}>项目工作流</a>
-          <a className="primary-button" href={routeHref({ page: "new-task", projectId: project.id })}>＋ 创建任务</a>
         </PageHeader>
         <section className="project-origin panel-block">
           <div><span className="signal good" /><div><small>CANONICAL REPOSITORY · {project.status.toUpperCase()}</small><strong>本地 Git 仓库已接入</strong><code>{project.canonicalPath}</code></div></div>

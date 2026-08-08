@@ -74,7 +74,7 @@ export function TaskInspector({ task, initialTab = "overview", onTabChange, onAc
       </div>
 
       <div key={tab} className="inspector-scroll" role="tabpanel" aria-label={tabLabel(tab)}>
-        {(tab === "overview" || tab === "workflow") && (
+        {tab === "workflow" && (
           <section className="workflow-panel">
             <div className="section-head"><h3>工作流进度</h3><span>{task.workflowSnapshot.name}</span></div>
             <ol className="workflow-rail">
@@ -96,12 +96,24 @@ export function TaskInspector({ task, initialTab = "overview", onTabChange, onAc
                 <div><dt>思考等级</dt><dd><code>{currentStep.thinking}</code></dd></div>
                 <div><dt>分支</dt><dd><code>{task.taskBranch}</code></dd></div>
                 <div><dt>Worktree</dt><dd><code>{task.worktreePath}</code></dd></div>
-                <div><dt>状态</dt><dd>{statusLabel(task.status)}</dd></div>
+                <div><dt>Pi Session</dt><dd><code>{currentRun?.piSessionId ?? "未连接"}</code></dd></div>
               </dl>
               <button className="wide-button" type="button" onClick={() => selectTab("conversation")}>展开完整会话</button>
             </section>
             <ActionPanel task={task} instruction={instruction} busy={busy} onInstruction={setInstruction} onAct={act} />
           </>
+        )}
+
+        {tab === "overview" && currentStep === undefined && (
+          <section className="current-panel">
+            <div className="section-head"><h3>运行结果</h3><span>{task.workflowSnapshot.steps.length} STEPS</span></div>
+            <p>{terminalOverviewCopy(task.status)}</p>
+            <dl className="runtime-facts">
+              <div><dt>分支</dt><dd><code>{task.taskBranch}</code></dd></div>
+              <div><dt>Worktree</dt><dd><code>{task.worktreePath}</code></dd></div>
+            </dl>
+            {task.deliverySummary !== null && <button className="wide-button" type="button" onClick={() => selectTab("delivery")}>查看交付物</button>}
+          </section>
         )}
 
         {tab === "conversation" && (
@@ -119,7 +131,7 @@ export function TaskInspector({ task, initialTab = "overview", onTabChange, onAc
           <section className="activity-panel"><h3>工具活动</h3>{task.stepRuns.flatMap((run) => run.toolTimeline.map((entry) => <p key={`${run.id}-${entry.occurredAt}-${entry.title}`}><time dateTime={entry.occurredAt}>{formatTime(entry.occurredAt)}</time>{entry.title}<b>{entry.status}</b></p>))}</section>
         )}
 
-        {(tab === "overview" || tab === "delivery") && <DeliveryPanel task={task} busy={busy} onMerge={async () => { setBusy("合并到目标分支"); try { await onMerge(); } finally { setBusy(undefined); } }} />}
+        {tab === "delivery" && <DeliveryPanel task={task} busy={busy} onMerge={async () => { setBusy("合并到目标分支"); try { await onMerge(); } finally { setBusy(undefined); } }} />}
       </div>
     </aside>
   );
@@ -183,7 +195,7 @@ function DeliveryPanel({ task, busy, onMerge }: Readonly<{ task: TaskRecord; bus
   return (
     <section className="delivery-panel">
       <div className="section-head"><h3>交付摘要</h3><span>{summary?.mergeStatus ?? "准备中"}</span></div>
-      <p>{summary?.taskGoal ?? "完成全部步骤后生成标准化交付摘要。"}</p>
+      {summary === null && <p>完成全部步骤后生成标准化交付摘要。</p>}
       {summary !== null && <><h4>每步结果</h4><ol className="delivery-steps">{summary.steps.map((step) => <li key={step.stepId}><strong>{task.workflowSnapshot.steps.find((candidate) => candidate.id === step.stepId)?.name ?? step.stepId}</strong><span>{stateLabel(step.status)}</span><p>{step.summary ?? "未提供摘要"}</p></li>)}</ol><dl><div><dt>最终分支</dt><dd><code>{summary.taskBranch}</code></dd></div><div><dt>Worktree</dt><dd><code>{summary.worktreePath}</code></dd></div><div><dt>Agent 报告已验证</dt><dd>{summary.agentReportedValidation.join(" · ") || "未报告"}</dd></div><div><dt>产物</dt><dd>{summary.artifactPaths.join(" · ") || "无"}</dd></div><div><dt>剩余问题</dt><dd>{summary.remainingIssues.join(" · ") || "无"}</dd></div><div><dt>风险</dt><dd>{summary.risks.join(" · ") || "无"}</dd></div><div><dt>下一步</dt><dd>{summary.nextSteps.join(" · ") || "无"}</dd></div></dl><button className="merge-button" type="button" disabled={task.status !== "delivery_ready" || busy !== undefined} onClick={() => void onMerge()}>{busy === "合并到目标分支" ? "合并到目标分支…" : "合并到目标分支"}</button></>}
     </section>
   );
@@ -195,6 +207,14 @@ function latestRun(runs: readonly StepRun[], stepId: string): StepRun | undefine
 
 function statusLabel(status: TaskRecord["status"]): string {
   return { draft: "草稿", running: "运行中", awaiting_user: "等待处理", interrupted: "已中断", delivery_ready: "待交付", merged: "已合并", failed: "失败", cancelled: "已终止" }[status];
+}
+
+function terminalOverviewCopy(status: TaskRecord["status"]): string {
+  if (status === "delivery_ready") return "全部步骤已完成；交付结果和验证记录已归档。";
+  if (status === "merged") return "交付结果已合并到目标分支，运行记录已归档。";
+  if (status === "failed") return "任务未完成；失败详情保留在操作记录中。";
+  if (status === "cancelled") return "任务已终止；已完成的运行记录仍可查看。";
+  return "当前没有可执行步骤；运行记录仍可查看。";
 }
 
 function stateLabel(status: StepRun["status"] | "pending"): string {

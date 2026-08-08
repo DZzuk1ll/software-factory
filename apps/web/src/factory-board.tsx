@@ -52,14 +52,13 @@ export function FactoryBoard({ snapshot, scope, projectId, selectedTaskId }: Fac
     <main className="factory-board" data-page={`tasks-${scope}`}>
       <header className="board-head page-header">
         <div><p className="eyebrow">{copy.eyebrow}</p><h1>{copy.title}</h1><p>{project === undefined ? copy.description : `${project.name} · ${copy.description}`}</p></div>
-        <a className="primary-button" href={routeHref({ page: "new-task", ...(projectId === undefined ? {} : { projectId }) })}>＋ 新任务</a>
       </header>
-      <section className="queue-metrics" aria-label="生产队列范围">
-        <QueueMetric href={queueHref("attention", projectId)} label="需要我处理" count={attention.length} note="批准、阻塞、中断或交付" tone="attention" active={scope === "attention"} />
-        <QueueMetric href={queueHref("running", projectId)} label="正在运行" count={running.length} note={`${String(countRunningSessions(scopedTasks))} 个 Pi session`} tone="running" active={scope === "running"} />
-        <QueueMetric href={queueHref("delivery", projectId)} label="等待交付" count={delivery.length} note="均未自动合并" tone="delivery" active={scope === "delivery"} />
-        <QueueMetric href={queueHref("all", projectId)} label="全部任务" count={scopedTasks.length} note={project === undefined ? `${String(snapshot.projects.length)} 个本地项目` : project.name} tone="all" active={scope === "all"} />
-      </section>
+      {scope === "all" && <section className="queue-metrics" aria-label="生产队列汇总">
+        <QueueMetric href={queueHref("attention", projectId)} label="需要我处理" count={attention.length} note="批准、阻塞、中断或交付" tone="attention" active={false} />
+        <QueueMetric href={queueHref("running", projectId)} label="正在运行" count={running.length} note={`${String(countRunningSessions(scopedTasks))} 个 Pi session`} tone="running" active={false} />
+        <QueueMetric href={queueHref("delivery", projectId)} label="等待交付" count={delivery.length} note="均未自动合并" tone="delivery" active={false} />
+        <QueueMetric href={queueHref("all", projectId)} label="全部任务" count={scopedTasks.length} note={project === undefined ? `${String(snapshot.projects.length)} 个本地项目` : project.name} tone="all" active />
+      </section>}
       <div className="queue-context"><span>{project === undefined ? "范围 · 全部项目" : `范围 · ${project.name}`}</span>{project !== undefined && <a href={routeHref({ page: "queue", scope, tab: "overview" })}>清除项目范围</a>}<span>按最近有效进展排序</span></div>
       <div className="queue-groups">
         {groups.map((group) => (
