@@ -8,6 +8,14 @@ SSSF_PI_PATH=/absolute/path/to/pi pnpm alpha:dev
 
 打开 `http://127.0.0.1:5173`。浏览器固定连接 `http://127.0.0.1:4777`，不需要查询参数，也不会静默替换为 mock 数据。Daemon 默认把 SQLite 写入 `tmp/product/alpha/factory.sqlite`，会话写入 `tmp/product/alpha/sessions/`，任务 worktree 写入 `tmp/product/alpha/worktrees/`。可分别用 `SSSF_DAEMON_DB`、`SSSF_DATA_DIR` 和 `SSSF_WORKTREE_ROOT` 覆盖这些位置。
 
+只审查前端基线时，可以只启动 Web：
+
+```bash
+pnpm --filter @sssf/web dev
+```
+
+然后打开 `http://127.0.0.1:5173/?preview=1`。`preview=1` 是明确选择的浏览器内存预览数据，所有导航、表单、任务动作和主题设置都可交互；它不会成为真实入口的静默 fallback，移除参数后仍只连接本地 Daemon。
+
 ## 操作流程
 
 1. 在“项目”入口添加包含 `.git` 的本地仓库；Pi 在任务 worktree 中遵循项目的 `AGENTS.md`，SSSF 不会向项目写入自身配置。

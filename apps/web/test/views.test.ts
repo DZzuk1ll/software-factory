@@ -1,7 +1,7 @@
+import { readFileSync } from "node:fs";
+import { type FactorySnapshot, FactorySnapshotSchema } from "@sssf/shared";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { FactorySnapshotSchema, type FactorySnapshot } from "@sssf/shared";
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import * as appModule from "../src/app.js";
 import { FactoryBoard } from "../src/factory-board.js";
@@ -106,20 +106,15 @@ const snapshot: FactorySnapshot = FactorySnapshotSchema.parse({
   drafts: [],
 });
 
-const noop = (): void => undefined;
 const asyncNoop = async (): Promise<void> => undefined;
 
 describe("alpha control center views", () => {
   it("renders attention-first factory groups", () => {
     const markup = renderToStaticMarkup(createElement(FactoryBoard, {
       snapshot,
-      selectedProjectId: projectId,
+      scope: "all",
+      projectId,
       selectedTaskId: taskId,
-      onSelectProject: noop,
-      onSelectTask: noop,
-      onAddProject: asyncNoop,
-      onCreateTask: asyncNoop,
-      onEditWorkflows: noop,
     }));
 
     expect(markup).toContain("需要我处理");
@@ -132,11 +127,10 @@ describe("alpha control center views", () => {
     expect(markup).toContain("下一步 · 等待确认");
     expect(markup).toContain("Worktree ·");
     expect(markup).toContain("/worktrees/alpha-control-center");
-    expect(markup).toContain("目标分支");
-    expect(markup).toContain("项目工作流");
+    expect(markup).toContain("新任务");
 
     const finishedSnapshot = FactorySnapshotSchema.parse({ ...snapshot, tasks: snapshot.tasks.map((task) => ({ ...task, status: "merged", currentStepId: null, stepRuns: task.stepRuns.map((run) => ({ ...run, status: "completed", progress: { ...run.progress, percent: 100, current: null, next: null }, finalSummary: run.stepId === secondStepId ? "实现完成" : run.finalSummary, finishedAt: now })) })) });
-    const finishedMarkup = renderToStaticMarkup(createElement(FactoryBoard, { snapshot: finishedSnapshot, selectedProjectId: projectId, selectedTaskId: taskId, onSelectProject: noop, onSelectTask: noop, onAddProject: asyncNoop, onCreateTask: asyncNoop, onEditWorkflows: noop }));
+    const finishedMarkup = renderToStaticMarkup(createElement(FactoryBoard, { snapshot: finishedSnapshot, scope: "all", projectId, selectedTaskId: taskId }));
     expect(finishedMarkup).toContain("Pi · pi-session · Run · completed");
     expect(finishedMarkup).toContain("最近完成 · 实现完成");
   });
@@ -160,6 +154,18 @@ describe("alpha control center views", () => {
     expect(markup).toContain("每步结果");
     expect(markup).toContain("Agent 报告已验证");
     expect(markup).toContain("下一步");
+
+    const terminalTask = FactorySnapshotSchema.parse({ ...snapshot, tasks: [{ ...task, status: "delivery_ready", currentStepId: null }] }).tasks[0];
+    expect(terminalTask).toBeDefined();
+    if (terminalTask === undefined) return;
+    const terminalMarkup = renderToStaticMarkup(createElement(TaskInspector, {
+      task: terminalTask,
+      onAction: asyncNoop,
+      onMerge: asyncNoop,
+      loadMessages: async () => [],
+    }));
+    expect(terminalMarkup).not.toContain("当前步骤");
+    expect(terminalMarkup).toContain("待交付");
   });
 
   it("renders native workflow editing and the explicit AI-save boundary without legacy concepts", () => {
@@ -181,13 +187,9 @@ describe("alpha control center views", () => {
       })),
       renderToStaticMarkup(createElement(FactoryBoard, {
         snapshot,
-        selectedProjectId: projectId,
+        scope: "all",
+        projectId,
         selectedTaskId: taskId,
-        onSelectProject: noop,
-        onSelectTask: noop,
-        onAddProject: asyncNoop,
-        onCreateTask: asyncNoop,
-        onEditWorkflows: noop,
       })),
     ].join("");
 
@@ -199,7 +201,7 @@ describe("alpha control center views", () => {
     expect(markup).toContain("新建项目工作流");
     expect(markup).not.toContain("执行合同");
     expect(markup).not.toContain("证据门禁");
-    expect(markup).not.toContain("自动合并");
+    expect(markup).toContain("均未自动合并");
   });
 
   it("derives project workflow ownership and selection without mutating the global starter", () => {
@@ -223,12 +225,13 @@ describe("alpha control center views", () => {
     expect(Reflect.apply(nextId, undefined, [[global], [global, snapshot.workflows[0]], projectId])).toBe(workflowId);
 
     const newMarkup = renderToStaticMarkup(createElement(WorkflowEditor, { projectId, workflow: undefined, workflows: snapshot.workflows, selectedWorkflowId: "new", draft: null, capabilities: null, onSave: asyncNoop, onImport: asyncNoop, onStartDraft: asyncNoop, onContinueDraft: asyncNoop, onSaveDraft: asyncNoop, onDiscardDraft: asyncNoop }));
-    expect(newMarkup).toContain('<option value="new" selected="">新工作流</option>');
+    expect(newMarkup).toContain("新工作流");
+    expect(newMarkup).toContain('aria-label="当前编辑工作流"');
   });
 
   it("renders a usable no-project workflow escape path and resets inspectors by task", () => {
     const source = String(Reflect.get(appModule, "NoProjectWorkflowView") ?? "");
-    expect(source).toContain("返回任务控制台");
+    expect(source).toContain("返回项目");
     expect(source).toContain("添加项目");
     expect(readFileSync(new URL("../src/app.tsx", import.meta.url), "utf8")).toContain("key={selectedTask.id}");
   });

@@ -1,32 +1,50 @@
 import {
   calculateTaskProgress,
-  type TaskActionRequestSchema,
   type SessionMessage,
   type StepRun,
+  type TaskActionRequestSchema,
   type TaskRecord,
   type WorkflowStep,
 } from "@sssf/shared";
-import { useState, type ReactElement } from "react";
+import { type ReactElement, useEffect, useState } from "react";
 import type { z } from "zod";
+import { TASK_TABS, type TaskTab } from "./router.js";
+import { SelectControl } from "./select-control.js";
 
 type TaskAction = z.infer<typeof TaskActionRequestSchema>;
-type Tab = "overview" | "workflow" | "conversation" | "delivery" | "activity";
-
 export interface TaskInspectorProps {
   readonly task: TaskRecord;
+  readonly initialTab?: TaskTab;
+  readonly onTabChange?: (tab: TaskTab) => void;
   readonly onAction: (action: TaskAction) => Promise<void>;
   readonly onMerge: () => Promise<void>;
   readonly loadMessages: (stepRunId: string) => Promise<readonly SessionMessage[]>;
 }
 
-export function TaskInspector({ task, onAction, onMerge, loadMessages }: TaskInspectorProps): ReactElement {
-  const [tab, setTab] = useState<Tab>("overview");
+export function TaskInspector({ task, initialTab = "overview", onTabChange, onAction, onMerge, loadMessages }: TaskInspectorProps): ReactElement {
+  const [tab, setTab] = useState<TaskTab>(initialTab);
   const [messages, setMessages] = useState<readonly SessionMessage[]>();
+  const [messageError, setMessageError] = useState<string>();
   const [instruction, setInstruction] = useState("");
   const [busy, setBusy] = useState<string>();
   const progress = calculateTaskProgress(task);
-  const currentStep = task.workflowSnapshot.steps.find((step) => step.id === task.currentStepId) ?? task.workflowSnapshot.steps[0];
+  const currentStep = task.currentStepId === null ? undefined : task.workflowSnapshot.steps.find((step) => step.id === task.currentStepId);
   const currentRun = currentStep === undefined ? undefined : latestRun(task.stepRuns, currentStep.id);
+  const [selectedRunId, setSelectedRunId] = useState(currentRun?.id ?? task.stepRuns.at(-1)?.id ?? "");
+
+  useEffect(() => {
+    setTab(initialTab);
+  }, [initialTab]);
+  useEffect(() => {
+    if (tab !== "conversation" || selectedRunId.length === 0) return;
+    let active = true;
+    setMessages(undefined);
+    setMessageError(undefined);
+    loadMessages(selectedRunId)
+      .then((next) => { if (active) setMessages(next); })
+      .catch(() => { if (active) setMessageError("当前会话暂时无法读取，请稍后重试。"); });
+    return () => { active = false; };
+  }, [loadMessages, selectedRunId, tab]);
 
   const act = async (label: string, action: TaskAction): Promise<void> => {
     setBusy(label);
@@ -37,9 +55,9 @@ export function TaskInspector({ task, onAction, onMerge, loadMessages }: TaskIns
       setBusy(undefined);
     }
   };
-  const openConversation = async (): Promise<void> => {
-    setTab("conversation");
-    if (messages === undefined && currentRun !== undefined) setMessages(await loadMessages(currentRun.id));
+  const selectTab = (next: TaskTab): void => {
+    setTab(next);
+    onTabChange?.(next);
   };
 
   return (
@@ -49,13 +67,13 @@ export function TaskInspector({ task, onAction, onMerge, loadMessages }: TaskIns
         <h2>{task.goal}</h2>
         <div className="inspector-status"><span className={`state-dot ${task.status}`} />{statusLabel(task.status)}<strong>{progress}%</strong></div>
       </header>
-      <nav className="inspector-tabs" aria-label="任务详情视图">
-        {([ ["overview", "概况"], ["workflow", "工作流"], ["conversation", "会话"], ["delivery", "交付物"], ["activity", "操作记录"] ] as const).map(([id, label]) => (
-          <button type="button" className={tab === id ? "active" : ""} key={id} onClick={id === "conversation" ? () => void openConversation() : () => setTab(id)}>{label}</button>
+      <div className="inspector-tabs" role="tablist" aria-label="任务详情视图">
+        {TASK_TABS.map((id) => (
+          <button type="button" role="tab" aria-selected={tab === id} className={tab === id ? "active" : ""} key={id} onClick={() => selectTab(id)}>{tabLabel(id)}</button>
         ))}
-      </nav>
+      </div>
 
-      <div className="inspector-scroll">
+      <div key={tab} className="inspector-scroll" role="tabpanel" aria-label={tabLabel(tab)}>
         {(tab === "overview" || tab === "workflow") && (
           <section className="workflow-panel">
             <div className="section-head"><h3>工作流进度</h3><span>{task.workflowSnapshot.name}</span></div>
@@ -80,7 +98,7 @@ export function TaskInspector({ task, onAction, onMerge, loadMessages }: TaskIns
                 <div><dt>Worktree</dt><dd><code>{task.worktreePath}</code></dd></div>
                 <div><dt>状态</dt><dd>{statusLabel(task.status)}</dd></div>
               </dl>
-              <button className="wide-button" type="button" onClick={() => void openConversation()}>展开完整会话</button>
+              <button className="wide-button" type="button" onClick={() => selectTab("conversation")}>展开完整会话</button>
             </section>
             <ActionPanel task={task} instruction={instruction} busy={busy} onInstruction={setInstruction} onAct={act} />
           </>
@@ -88,10 +106,12 @@ export function TaskInspector({ task, onAction, onMerge, loadMessages }: TaskIns
 
         {tab === "conversation" && (
           <section className="conversation-panel">
-            <h3>完整会话</h3>
-            {messages === undefined && <p className="muted">正在读取当前步骤会话…</p>}
+            <div className="section-head"><h3>完整会话</h3><span>{task.stepRuns.length} ATTEMPTS</span></div>
+            <div className="conversation-picker field-control"><span>步骤与 Attempt</span><SelectControl ariaLabel="步骤与 Attempt" value={selectedRunId} onChange={setSelectedRunId} options={task.workflowSnapshot.steps.flatMap((step) => task.stepRuns.filter((run) => run.stepId === step.id).map((run) => ({ value: run.id, label: `${step.name} · Attempt ${String(run.attempt)} · ${stateLabel(run.status)}` })))} /></div>
+            {messages === undefined && messageError === undefined && <p className="muted">正在读取所选会话…</p>}
+            {messageError !== undefined && <p className="inline-error" role="alert">{messageError}</p>}
             {messages?.map((message) => <article className={`message ${message.role}`} key={message.id}><strong>{message.role === "assistant" ? "AI" : message.role === "user" ? "你" : "系统"}</strong><p>{message.content}</p></article>)}
-            {messages?.length === 0 && <p className="muted">当前步骤还没有会话消息。</p>}
+            {messages?.length === 0 && <p className="muted">所选 Attempt 还没有会话消息。</p>}
           </section>
         )}
 
@@ -105,12 +125,16 @@ export function TaskInspector({ task, onAction, onMerge, loadMessages }: TaskIns
   );
 }
 
+function tabLabel(tab: TaskTab): string {
+  return { overview: "概况", workflow: "工作流", conversation: "会话", delivery: "交付物", activity: "操作记录" }[tab];
+}
+
 function WorkflowNode({ step, index, run, current }: Readonly<{ step: WorkflowStep; index: number; run: StepRun | undefined; current: boolean }>): ReactElement {
   const state = run?.status ?? "pending";
   return (
     <li className={`${state}${current ? " current" : ""}`}>
       <span className="rail-node">{run?.status === "completed" ? "✓" : index + 1}</span>
-      <span><strong>{step.name}</strong><small>{run?.progress?.current ?? step.purpose}</small></span>
+      <span className="workflow-node-copy"><strong>{step.name}</strong><small>{run?.progress?.current ?? step.purpose}</small></span>
       <b>{stateLabel(state)}</b>
     </li>
   );
